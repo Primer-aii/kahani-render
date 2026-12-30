@@ -39,8 +39,26 @@ def torch(c,r):
         c.move_to(q[0][0]*r,q[0][1]*r);[c.line_to(x*r,y*r) for x,y in q[1:]];c.close_path();c.set_source_rgb(*co);c.fill_preserve();c.set_source_rgb(*ink);c.set_line_width(w*r);c.set_line_join(1);c.stroke()
     P([(-1.6,-.5),(1.5,-.5),(1.5,.5),(-1.6,.5)],(.36,.40,.55));P([(1.5,-.5),(2.6,-1.05),(2.6,1.05),(1.5,.5)],(.55,.60,.75));P([(2.6,-1.05),(3.0,-1.05),(3.0,1.05),(2.6,1.05)],(1.,.93,.55))
 def lunch(c,r):
-    ink=(.135,.02,.40)
-    for q,co in(([(-.6,-1.7),(2.6,-1.7),(2.6,1.7),(-.6,1.7)],(.90,.32,.30)),([(1.7,-1.7),(2.6,-1.7),(2.6,1.7),(1.7,1.7)],(1.,.80,.30))):c.move_to(q[0][0]*r,q[0][1]*r);[c.line_to(x*r,y*r) for x,y in q[1:]];c.close_path();c.set_source_rgb(*co);c.fill_preserve();c.set_source_rgb(*ink);c.set_line_width(.17*r);c.stroke()
+    """the red lunch box, hanging from the hand by its handle (same look as the 3D one)"""
+    ink=(.135,.02,.40);c.set_line_join(1)
+    c.move_to(-.9*r,-1.1*r);c.curve_to(.5*r,-1.0*r,.5*r,1.0*r,-.9*r,1.1*r);c.set_source_rgb(*ink);c.set_line_width(.42*r);c.stroke()
+    for a,b,co in((-1.1,-5.2,(.90,.22,.23)),(-.9,-2.2,(1.,.76,.10))):c.rectangle(b*r,-2.9*r,(a-b)*r,5.8*r);c.set_source_rgb(*co);c.fill_preserve();c.set_source_rgb(*ink);c.set_line_width(.20*r);c.stroke()
+def aadha():
+    """only the front half of the soup bowl"""
+    T=Thing();P=[(.09,0),(.19,.05),(.215,.13)];A=np.linspace(PI,2*PI,19)
+    for (r0,z0),(r1,z1) in zip(P,P[1:]):
+        for a,b in zip(A,A[1:]):T.add([(r0*math.cos(a),r0*math.sin(a),z0),(r0*math.cos(b),r0*math.sin(b),z0),(r1*math.cos(b),r1*math.sin(b),z1),(r1*math.cos(a),r1*math.sin(a),z1)],[[0,1,2],[0,2,3]],'#ffffff')
+    T.tube([(.215*math.cos(a),.215*math.sin(a),.13) for a in A],.010,'#ffffff',6);return T
+def nishan(im,tex,cx,cy,w):
+    """flat sign on the screen, centre and width in 1920 units"""
+    import cv2;H,W=im.shape[:2];f=W/1920;w=int(w*f);h=int(w*tex.shape[0]/tex.shape[1])
+    if w<8:return im
+    x,y=int(cx*f-w/2),int(cy*f-h/2);q=cv2.resize(tex,(w,h),interpolation=cv2.INTER_AREA);yy,xx=np.mgrid[0:h,0:w];R=h*.30;d=np.hypot(np.maximum(np.abs(xx-w/2+.5)-(w/2-R),0),np.maximum(np.abs(yy-h/2+.5)-(h/2-R),0));m=np.clip(R-d,0,1)[...,None];b=np.clip(d-(R-max(2,h*.05)),0,1)[...,None]*(d>0)[...,None];q=q*(1-b)+255*b
+    x0,y0,x1,y1=max(x,0),max(y,0),min(x+w,W),min(y+h,H)
+    if x1<=x0 or y1<=y0:return im
+    im=im.copy();s_=np.s_[y0-y:y1-y,x0-x:x1-x];im[y0:y1,x0:x1]=(im[y0:y1,x0:x1]*(1-m[s_])+q[s_]*m[s_]).astype(np.uint8);return im
+PEHLE=lambda c_,col:(c_[:,1]<.2)&(c_[:,2]>.03)&(c_[:,2]<1.6)                 # furniture in the front half
+KHAMBA=lambda c_,col:(c_[:,1]<7.6)&(c_[:,1]>-6)&(np.abs(c_[:,0])<9)&(c_[:,2]>.25)     # flood-light poles in front of the tower
 def katora():T=Thing();T.lathe(0,0,0,[(.09,0),(.19,.05),(.21,.12),(.19,.12)],'#ffffff',n=26);T.cyl(0,0,.108,.186,.014,'#ff8f2e',n=26,em=.15);[T.ball(.10*math.cos(i*2.1),.10*math.sin(i*2.1),.122,.022,('#57b53a','#fff0b0','#e5383b')[i%3],sub=2,sq=(1,1,.4)) for i in range(5)];return T
 def darwaza(col='#3f8f7a'):
     """a door in a frame, looks toward -y"""
@@ -99,8 +117,8 @@ def palna():
     T=Thing();c_='#ffd9a0';T.box(0,0,.30,1.0,.60,.12,'#dff1ff','cloth',.04);[T.box(0,q*.31,z,1.06,.05,.05,c_,bevel=.02) for q in(-1,1) for z in(.24,.72)];[T.box(q*.52,0,z,.05,.62,.05,c_,bevel=.02) for q in(-1,1) for z in(.24,.72)];[T.tube([(-.5+i*.125,q*.31,.24),(-.5+i*.125,q*.31,.74)],.016,'#fff6e8',7) for i in range(9) for q in(-1,1)];[T.box(a*.52,b*.31,0,.06,.06,.80,c_,bevel=.02) for a in(-1,1) for b in(-1,1)];return T
 def patloon():
     """a pair of trousers hung over an edge, top at the origin"""
-    T=Thing();c_='#4d5f78';T.box(0,0,-.10,.34,.10,.12,c_,'cloth',.03);T.box(0,-.01,-.03,.36,.115,.045,'#5a3524',bevel=.01);T.box(0,-.07,-.03,.06,.02,.05,'#ffcf3a',bevel=.008);[T.box(q*.09,0,-.62,.15,.10,.54,c_,'cloth',.04) for q in(-1,1)];return T
-def botan(text='SUBSCRIBE',col=(43,43,230)):
+    T=Thing();c_='#6f97d8';T.box(0,0,-.10,.34,.10,.12,c_,'cloth',.03);T.box(0,-.01,-.03,.36,.115,.045,'#5a3524',bevel=.01);T.box(0,-.07,-.03,.06,.02,.05,'#ffcf3a',bevel=.008);[T.box(q*.09,0,-.62,.15,.10,.54,c_,'cloth',.04) for q in(-1,1)];return T
+def botan(text='SUBSCRIBE',col=(230,43,43)):
     """a red button picture"""
     import cv2;im=np.full((150,560,3),col,np.uint8);w=cv2.getTextSize(text,0,2.3,9)[0][0];cv2.putText(im,text,((560-w)//2,100),0,2.3,(255,255,255),9,cv2.LINE_AA);return im
 def roshni(im,a,b,wa,wb,k=.75,col=(1.,.93,.66)):
