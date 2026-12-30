@@ -102,6 +102,8 @@ jobs:
 
   jodo:
     needs: [tayyari, render]
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -121,3 +123,14 @@ jobs:
           path: out/*.mp4
           retention-days: 14
           compression-level: 0
+      # chhoti copy "preview" branch mein, taake jaanch ho sake
+      - name: preview
+        run: |
+          python tools/render.py preview "$FILM" "$SIZE"
+          git config user.name render-bot
+          git config user.email render-bot@users.noreply.github.com
+          git checkout -q --orphan preview
+          git rm -rqf --cached .
+          git add -f preview
+          git commit -qm "preview $FILM $SIZE run ${{ github.run_id }}"
+          git push -qf origin preview

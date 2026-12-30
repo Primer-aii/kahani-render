@@ -4,6 +4,7 @@ FILM may be several parts in order, with commas:  watchman-1,watchman-2,watchman
   plan  FILM SIZE PIECES   checks every part, writes matrix + places for the workflow
   prep  FILM               builds the places once, makes voice and sound if missing
   piece PART SIZE i/n      draws piece i of n of one part -> pieces/PART-0001.mp4
+  preview FILM SIZE        small 640x360 copy of the finished film -> preview/
   join  FILM SIZE          joins the pieces of each part, adds its sound, then joins the parts -> out/"""
 import sys,os,re,json,glob,math,subprocess
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));SCR=os.path.join(ROOT,'toi-histoire','scripts');sys.path.insert(0,SCR)
@@ -15,9 +16,12 @@ def folder(film):
     return d
 def load(film):
     import kahani;m=kahani.load(folder(film));F=m.Kahani;end=getattr(F,'END',0) or F.cuts[-1][1];return m,int(round(end*FPS))
+def shared(d):
+    """folders films/*_shared that this film uses (own places, props and cast for all parts)"""
+    src=open(os.path.join(d,'film.py'),encoding='utf-8').read();return [p for p in sorted(glob.glob(ROOT+'/films/*_shared')) if os.path.basename(p) in src]
 def places(d):
-    src=open(os.path.join(d,'film.py'),encoding='utf-8').read();known=[os.path.basename(p)[:-3] for p in glob.glob(SCR+'/sets/*.py')]+[os.path.basename(p)[:-3] for p in glob.glob(d+'/*.py')]
-    return [p for p in sorted(set(known)-{'__init__','parts','film','lines'}) if re.search(r'''['"]%s['"]'''%re.escape(p),src)]
+    sh=shared(d);own=[p for q in [d]+sh for p in glob.glob(q+'/*.py') if os.path.basename(p)!='film.py'];known=[os.path.basename(p)[:-3] for p in glob.glob(SCR+'/sets/*.py')]+[os.path.basename(p)[:-3] for p in own if re.search(r'^def build',open(p,encoding='utf-8').read(),re.M)]
+    src=open(os.path.join(d,'film.py'),encoding='utf-8').read();return [p for p in sorted(set(known)-{'__init__'}) if re.search(r'''['"]%s['"]'''%re.escape(p),src)]
 def run(*c,cwd=None):
     print('+',*c,flush=True);r=subprocess.run(c,cwd=cwd)
     if r.returncode:sys.exit(r.returncode)
@@ -77,6 +81,10 @@ def join(film,size):
     a,b=count(full),sum(count(o) for o in out)
     if a!=b:sys.exit(f'Poori film mein {a} frames, {b} hone chahiye')
     print(f'POORI FILM: {full} | {a/FPS:.1f} s | {os.path.getsize(full)/1e6:.1f} MB')
+def preview(film,size):
+    """small copy (640x360) of the finished film, for checking"""
+    P=parts(film);n=P[0] if len(P)==1 else P[0]+'-full';os.makedirs(ROOT+'/preview',exist_ok=True)
+    run(ff(),'-y','-v','error','-i',f'{ROOT}/out/{n}-{size}.mp4','-vf','scale=640:-2','-c:v','libx264','-preset','medium','-crf','24','-c:a','aac','-b:a','128k','-movflags','+faststart',f'{ROOT}/preview/{n}.mp4')
 def _join(film,size):
     d=folder(film);m,T=load(film);P=sorted(glob.glob(f'{ROOT}/pieces/{film}-[0-9][0-9][0-9][0-9].mp4'));got=sum(map(count,P))
     if got!=T:sys.exit(f'{film}: {got} frames mile, {T} hone chahiye. Koi hissa kam hai.')
@@ -86,5 +94,5 @@ def _join(film,size):
     open(f'{ROOT}/pieces/{film}.done','w').write(out);print(f'PART TAYYAR: {out} | {T/FPS:.1f} s | {os.path.getsize(out)/1e6:.1f} MB')
 if __name__=='__main__':
     a=sys.argv[1:]
-    if len(a)<2 or a[0] not in('plan','prep','piece','join','_len','_prep','_join') or (len(a)>2 and a[2] not in SIZES):sys.exit(__doc__)
+    if len(a)<2 or a[0] not in('plan','prep','piece','join','preview','_len','_prep','_join') or (len(a)>2 and a[2] not in SIZES):sys.exit(__doc__)
     globals()[a[0]](*a[1:])
