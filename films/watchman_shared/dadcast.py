@@ -7,6 +7,7 @@ def cast():
      leo=Toon('leo',size=.84),                                            # one curl, marigold hoodie
      leo5=Toon('leo5',size=.66,top='coat',top_col='#b98a55',trim='#7a4f28',inner='#ff9f1c'),
      dad=Toon('dad',size=1.04,hair='side',hair_col='#5a3524',top='coat',top_col='#9a6b3f',trim='#5f3d22',inner='#f3e3c0',bottom='suit',bottom_col='#4d5f78',mooch='badi',mooch_col='#5a3524',shoe='#5f3d22',hat='hat',hat_col='#5f3d22',wide=1.05),
+     dadz=Toon('dadz',size=1.04,hair='side',hair_col='#5a3524',top='coat',top_col='#9a6b3f',trim='#5f3d22',inner='#a97746',bottom='suit',bottom_col='#4d5f78',mooch='badi',mooch_col='#5a3524',shoe='#5f3d22',hat='hat',hat_col='#5f3d22',wide=1.05),
      dadp=Toon('dadp',size=1.04,hair='side',hair_col='#5a3524',top='shirt',top_col='#dfe8f7',pattern='dhari_khadi',pat_col='#6f8fc4',bottom='pyjama',bottom_col='#dfe8f7',mooch='badi',mooch_col='#5a3524',wide=1.05),
      dads=Toon('dads',size=1.04,hair='side',hair_col='#5a3524',top='coat',top_col='#9a6b3f',trim='#ffffff',inner='#e5383b',bottom='suit',bottom_col='#4d5f78',mooch='badi',mooch_col='#5a3524',shoe='#5f3d22',hat='oon',hat_col='#e5383b',wide=1.05,acc=('gamcha',)),
      leob=Toon('leob',size=.84,acc=('basta',)),
