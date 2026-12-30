@@ -9,7 +9,7 @@ def cast5():
     P=cast4();old=dict(size=1.04,hair='side',hair_col='#5a3524',bottom='suit',bottom_col='#4d5f78',mooch='badi',mooch_col='#5a3524',shoe='#5f3d22',wide=1.05)
     P['dadn']=Toon('dadn',top='coat',top_col='#9a6b3f',trim='#5f3d22',inner='#f3e3c0',**old);P['dadc']=Toon('dadc',top='sweater',top_col='#f3e3c0',trim='#c9b48c',hat='hat',hat_col='#5f3d22',**old)
     P['novakg']=Toon('novakg',size=.95,hair='ganja',hair_col='#cfcade',age='boodha',top='tshirt',top_col='#eef1f7',trim='#9fb4d0',bottom='pyjama',bottom_col='#9fb4d0',mooch='badi',mooch_col='#cfcade',glasses='#ff7a1f')
-    P['bell2']=Toon('bell2',size=.88,hair='juda',hair_col='#d9d2ea',age='boodha',top='shirt',top_col='#8fe0b8',bottom='skirt',bottom_col='#4d6f8a',lash=True);P['cranec']=Toon('cranec',size=1.08,hair='side',hair_col='#1f1a33',top='coat',top_col='#9a6b3f',trim='#5f3d22',inner='#ffffff',bottom='suit',bottom_col='#2b3350',shoe='#1f1a33')
+    P['rose2']=Toon('rose2',size=.88,hair='juda',hair_col='#d9d2ea',age='boodha',top='shirt',top_col='#8fe0b8',bottom='skirt',bottom_col='#4d6f8a',lash=True);P['bell2']=Toon('bell2',size=.90,hair='bowl',hair_col='#c3b2d2',age='boodha',top='shirt',top_col='#ffd9a0',acc=('apron',),bottom='skirt',bottom_col='#8a5a3c',lash=True);P['amma']=Toon('amma',hair='lambe',hair_col='#1f1a33',top='tshirt',top_col='#57b5a0',bottom='pyjama',bottom_col='#e58fb1',lash=True);P['cranec']=Toon('cranec',size=1.08,hair='side',hair_col='#1f1a33',top='coat',top_col='#9a6b3f',trim='#5f3d22',inner='#ffffff',bottom='suit',bottom_col='#2b3350',shoe='#1f1a33')
     P['momp']=Toon('momp',size=1.,hair='ponytail',hair_col='#b5562a',top='coat',top_col='#2f9e8f',trim='#f3e3c0',inner='#f3e3c0',bottom='jeans',lash=True,wide=1.38);P['momp2']=Toon('momp2',size=1.,hair='ponytail',hair_col='#b5562a',top='sweater',top_col='#2f9e8f',trim='#f3e3c0',bottom='jeans',lash=True,wide=1.1)
     P['tyler6']=Toon('tyler6',size=.62,hair='spiky',hair_col='#f2c14e',top='jersey',top_col='#e5383b',trim='#ffffff',bottom='shorts',bottom_col='#33304a')
     for n,b,c_ in(('leomk','leom','#3f8fae'),('mayak','maya','#e5a53c'),('tylerk','tylerp','#c8643c'),('novakk','novak','#7a5bb0'),('fisherk','fisher','#57936b'),('mum2k','mum2','#3f6fc4'),('teacherk','teacher','#8a6bc0'),('momk','mom','#d9704a')):P[n]=odha(P[b],c_)
@@ -25,9 +25,22 @@ def chadar_rassi(n=5,L=.62):
     T=Thing();C_=('#fff6ec','#ff9fb8','#8fc3e6','#ffe08a','#bfe6b0')
     for i in range(n):z=-i*L;T.tube([(0,0,z),(.03*(-1)**i,-.02,z-L*.5),(0,0,z-L)],.070,C_[i%5],10,'cloth');T.ball(0,0,z-L,.095,C_[(i+1)%5],sub=3,sq=(1,1,.8))
     return T
+def kot():
+    """dad's coat, held up by the shoulders; the origin is the middle of the collar"""
+    T=Thing();c_='#9a6b3f';d_='#5f3d22'
+    for i in range(6):w=.50+.035*i;T.box(0,0,-.16-.14*i,w,.10,.16,c_,'cloth',.03)
+    T.box(0,-.055,-.86,.12,.015,.84,'#f3e3c0','cloth',.004);[T.tube([(q*.24,0,-.06),(q*.36,-.02,-.30),(q*.38,-.03,-.56)],.085,c_,10,'cloth') for q in(-1,1)];[T.tube([(q*.38,-.03,-.52),(q*.38,-.03,-.60)],.092,d_,10,'cloth') for q in(-1,1)];[T.box(q*.10,-.07,-.20,.13,.04,.20,d_,'cloth',.015,ry=q*.35) for q in(-1,1)];return T
+def lehar(v,y0=4.3):
+    """the water that rushes out of the door: a low wide wave with a white edge, v = seconds since the door opened"""
+    T=Thing();f=3.6*(1-math.exp(-1.5*v));h=math.exp(-.38*v);C_=('#4a86dc','#5f9be8','#7db4f2');n=9
+    for j in range(n):
+        u=j/(n-1);y=y0-f*u;w=.52+1.15*f*u*.55;z=h*(1.05*(1-u)+.38*u)+.06*S_(v*9+j*1.3);T.ball(.06*S_(j*2.1+v*5),y,.18,1.,C_[j%3],sub=4,sq=(w,.34+.12*f*u,max(z,.12)),rough=.03)
+    r=np.random.default_rng(3);w=.52+1.15*f*.55
+    for i in range(34):a=PI+PI*i/33;T.ball(math.cos(a)*w*1.02+r.uniform(-.05,.05),y0-f+math.sin(a)*.42*(1+.3*f)+.05*S_(v*11+i),.30+.26*h*abs(S_(i*1.7+v*7)),r.uniform(.05,.11)*(.5+.5*h),'#e4f0ff',sub=2)
+    return T.at()
 class Base5(Base4):
     def people(s):
-        super().people();s.topi=topi3();s.rassi=chadar_rassi();return cast5()
+        super().people();s.kot=kot();s.topi=topi3();s.rassi=chadar_rassi();return cast5()
     def shehr(s,back=False):
         """places of the lights in the city's windows (seen from the tower toward +y; back: toward -y)"""
         k='_sh%d'%back

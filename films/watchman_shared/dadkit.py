@@ -159,9 +159,10 @@ class Base(Film):
                     hk={'hat':.56,'oon':.50,'cap':.25,'topi':.7}.get(s.T[a[0]].hat,.17 if s.T[a[0]].hair in('kuch_nahi','spiky','afro','juda') else .05);B.append((r_,t0-hk*r_,b,z,2*r_+hk*r_))
             if not B:break
             q=max(B,key=lambda v:v[0]);v=e-l
-            if q[4]>.90:e=e+v/np.linalg.norm(v)*q[3]*(q[4]/.90-1);continue
+            if q[4]>.9005:e=e+v/np.linalg.norm(v)*q[3]*(q[4]/.90-1);continue
             tp=min(p[1] for p in B if p[0]>q[0]*.6)
-            if tp<.025 and q[2]-(.025-tp)*-1<1.10:l=l+[0,0,(.030-tp)*H/C_['F']*np.linalg.norm(v)*1.03]
+            up=min(.030-tp,1.12-q[2])
+            if tp<.025 and up>.003:l=l+[0,0,up*H/C_['F']*np.linalg.norm(v)*1.03]
             else:break
         return e,l,fv,ro
     def m(s,i):return s.mouth(s.now,i)
