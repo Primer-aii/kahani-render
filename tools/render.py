@@ -54,7 +54,7 @@ def plan(film,size,pieces):
         m=[]
         for k,(w,a,b) in enumerate(pt['segments']):
             if w!='new':continue
-            n=max(1,round((b-a)/45));m+=[dict(part=film,piece=f'{a+(b-a)*i//n}:{a+(b-a)*(i+1)//n}',id=f'{film}-{k:02d}-{i:02d}') for i in range(n)]
+            n=max(1,round((b-a)/110));m+=[dict(part=film,piece=f'{a+(b-a)*i//n}:{a+(b-a)*(i+1)//n}',id=f'{film}-{k:02d}-{i:02d}') for i in range(n)]
         if len(m)>40:sys.exit('Patch bohat bara hai, poora render karo')
         pl=places(folder(film));print('PATCH',pt['segments'],len(m),'machines');open(os.environ['GITHUB_OUTPUT'],'a').write(f'matrix={json.dumps(m)}\nplaces={"-".join(pl) or "none"}\nname={film}\nold={pt["run"]}\n');return
     P=parts(film);T=[frames(p) for p in P];k=max(len(P),min(20,int(pieces) if pieces.isdigit() and int(pieces)>0 else 20));n=share(T,k)
