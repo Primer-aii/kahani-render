@@ -392,7 +392,7 @@ class Toon:
             if not s.hat:p.line(pts,R*.085);p.line(pts,R*.085-L*1.1,s.hc)
         if f.get('sweat'):
             k=f['sweat'];r,u,d=rv(rx(.72,.38-.25*(k%1.)))
-            for ox,oy,z in((0,0,1.),(-1.45,.12,.7)):
+            for ox,oy,z in((0,0,1.),):
                 X,Y,z=r*R*(1 if ox==0 else -1.),-u*R+oy*R,z*R*.10;c.move_to(X,Y-z*1.5);c.curve_to(X+z*1.1,Y-z*.1,X+z*.8,Y+z*.9,X,Y+z*.9);c.curve_to(X-z*.8,Y+z*.9,X-z*1.1,Y-z*.1,X,Y-z*1.5);c.set_source_rgb(.62,.88,1);c.fill_preserve();c.set_source_rgb(*p.ink);c.set_line_width(L*.7);c.stroke()
         if f['eyes']=='cry':
             t=f.get('t',0.)
