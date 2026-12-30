@@ -134,7 +134,7 @@ class Base2(Base):
     def tq(s,q,k=1.):
         """dad holds the flashlight forward and down"""
         return {**q,'hR':dict(p=(.30,.42,.92),hand='hold',dir=(.05,1,-.12),z='top',over=torch)}
-    def tl(s,im,p,h,k=.8,L=2.4):return roshni(im,s.px(own(p,h,.31,.62,.90)),s.px(own(p,h,.36,L,.05)),40,400,k)
+    def tl(s,im,p,h,k=.8,L=2.4):return roshni(im,s.px(own(p,h,.32,.60,.94)),s.px(own(p,h,.36,L,.05)),40,400,k)
     def tasveer(s,name,f):
         """draws a picture once and keeps it"""
         if not hasattr(s,'_tas'):s._tas={}
