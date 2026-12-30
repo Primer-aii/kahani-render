@@ -29,7 +29,8 @@ def durbeen(c,r):
 def durbeen3():
     T=Thing();[(T.cyl(q*.075,.0,0,.055,.17,'#33304a',axis='y',n=20,bevel=.01),T.cyl(q*.075,-.095,0,.066,.03,'#4a4668',axis='y',n=20),T.cyl(q*.075,-.113,0,.052,.012,'#8fd8ff',axis='y',n=20,em=.4)) for q in(-1,1)];T.box(0,0,-.02,.08,.07,.04,'#4a4668',bevel=.01);return T
 def sandwich():
-    T=Thing();B_=[(-.17,-.10),(.17,-.10),(0,.17)];b=[(x*1.09,z*1.09) for x,z in B_];T.poly(B_,.05,'#f2cd92',y=-.10);T.poly(b,.02,'#7bc950',y=-.045);T.poly(b,.02,'#ffc21a',y=-.02);T.poly(b,.02,'#e5383b',y=.005);T.poly(B_,.05,'#f2cd92',y=.065);return T
+    """thick square sandwich, centre at the origin"""
+    T=Thing();T.box(0,0,-.115,.34,.26,.065,'#e8b56a',bevel=.02);T.box(0,0,-.050,.38,.30,.028,'#7bc950',bevel=.01);T.box(0,0,-.022,.35,.27,.030,'#e5383b',bevel=.01);T.box(0,0,.008,.37,.29,.022,'#ffd23a',bevel=.006);T.box(0,0,.030,.34,.26,.075,'#e8b56a',bevel=.03);T.box(0,0,.098,.29,.21,.012,'#f6d9a0',bevel=.005);return T
 def copy(lines=4,fill=0):
     """Maya's notebook, standing, seen from -y"""
     T=Thing();T.box(0,.012,0,.34,.018,.44,'#8e5fc0',bevel=.008);T.box(0,0,.012,.31,.012,.415,'#fffdf4',bevel=0);[T.tube([(-.12+i*.06,-.012,.43),(-.12+i*.06,.02,.455),(-.12+i*.06,.03,.42)],.006,'#cfd6e2',5) for i in range(5)];[T.box(0,-.009,.06+.075*i,.25,.004,.010,'#b9b2d6',bevel=0) for i in range(lines)];return T
@@ -41,9 +42,9 @@ def cat_(col='#8d93a8',shut=False):
     T.ball(0,-.225,.445,.020,'#ff8fa3',sub=2,sq=(1.3,.7,.8));T.tube([(-.035,-.222,.40),(0,-.226,.412),(.035,-.222,.40)],.006,'#33304a',5);[T.box((i-1)*.07,-.06,.625-.012*abs(i-1),.022,.14,.02,d,bevel=.006) for i in range(3)];T.tube([(.15,.14,.10),(.33,.16,.14),(.38,.12,.30),(.32,.10,.42)],.042,col,9);T.cyl(0,-.06,.335,.115,.035,'#e5383b',n=20);T.ball(0,-.175,.33,.028,'#ffcf3a',sub=2);return T
 def bowl():
     """goldfish bowl, foot at the origin"""
-    T=Thing();T.cyl(0,0,0,.10,.02,'#dff3ff',n=22);T.ball(0,0,.155,.155,'#9fdcf6',sub=4,sq=(1,1,.92),em=.10);T.tube([(math.cos(a)*.105,math.sin(a)*.105,.275) for a in np.linspace(0,2*PI,25)],.010,'#ffffff',6);T.ball(-.06,-.125,.21,.018,'#ffffff',sub=2,em=.5);[T.ball((i-1.5)*.05,-.125,.055+.01*(i%2),.018,('#ffc21a','#ff8fa3')[i%2],sub=2) for i in range(4)];return T
+    T=Thing();T.cyl(0,0,0,.10,.02,'#dff3ff',n=22);T.ball(0,0,.155,.155,'#9fdcf6',sub=4,sq=(1,1,.92),em=.10);T.tube([(math.cos(a)*.105,math.sin(a)*.105,.275) for a in np.linspace(0,2*PI,25)],.010,'#ffffff',6);T.ball(-.06,-.125,.21,.018,'#ffffff',sub=2,em=.5);[T.ball((i-1.5)*.036,-.118,.050+.01*(i%2),.016,('#ffc21a','#ff8fa3')[i%2],sub=2) for i in range(4)];return T
 def sunehri():
-    T=Thing();T.ball(0,0,0,.045,'#ff8a2a',sub=3,sq=(1.35,.6,.9),em=.15);[T.ball(-.075,0,q*.018,.028,'#ffb52e',sub=2,sq=(1,.35,.8),em=.15) for q in(-1,1)];T.ball(.035,-.026,.012,.010,'#ffffff',sub=2);T.ball(.038,-.034,.012,.006,'#1a1030',sub=1);return T
+    T=Thing();T.ball(0,0,0,.045,'#ff8a2a',sub=3,sq=(1.35,.6,.9),em=.15);[T.ball(-.058,0,q*.018,.028,'#ffb52e',sub=2,sq=(1,.35,.8),em=.15) for q in(-1,1)];T.ball(.035,-.026,.012,.010,'#ffffff',sub=2);T.ball(.038,-.034,.012,.006,'#1a1030',sub=1);return T
 def balb(on=True):
     """light bulb, its screw at the origin, hangs down"""
     T=Thing();T.cyl(0,0,-.05,.030,.06,'#b8c4d6',n=16);T.ball(0,0,-.12,.075,'#fff3b8' if on else '#c9c4d6',sub=4,sq=(1,1,1.1),em=1.6 if on else 0.);return T
@@ -94,7 +95,7 @@ def eye_card(W=300,H=220):
     im=np.zeros((H,W,3),np.uint8);im[:]=(24,34,66);c0=(W//2,H//2);[cv2.circle(im,c0,int(r),c_,-1,cv2.LINE_AA) for r,c_ in((H*.36,(111,216,255)),(H*.30,(24,34,66)),(H*.20,(111,216,255)),(H*.10,(255,255,255)))];return im
 def split3(ims,W,H,k):
     """three slanted panels side by side; k = 0..3 how many have slid in"""
-    out=np.full((H,W,3),(34,26,74),np.uint8);g=int(W*.006);sl=int(W*.05)
+    out=(cv2.GaussianBlur(ims[0],(0,0),W/50)*np.array([.42,.40,.62])).astype(np.uint8) if ims and ims[0] is not None else np.full((H,W,3),(34,26,74),np.uint8);g=int(W*.006);sl=int(W*.05)
     for i,im in enumerate(ims):
         u=float(E3(min(max(k-i,0),1)))
         if u<=0 or im is None:continue
