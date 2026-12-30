@@ -245,6 +245,12 @@ class Toon:
             if k in('check','dhari'):
                 for i in range(1,8):q=t+(b-t)*i/7.5;c.move_to(*(q-nn*wb*1.3));c.line_to(*(q+nn*wb*1.3));c.set_line_width(.020*Sk if i%2 else .008*Sk);c.stroke()
             if k=='patti':q=t+(b-t)*.42;c.move_to(*(q-nn*wb*1.4));c.line_to(*(q+nn*wb*1.4));c.set_line_width(.085*Sk);c.stroke()
+            if k=='rocket':
+                for i in range(4):
+                    for j in range(-2,3):
+                        q=t+(b-t)*(i+.7)/4.4+nn*ws*(j+.5*(i%2))/1.75;r=.036*Sk;c.save();c.translate(*q);c.rotate(.5);c.move_to(0,-1.5*r);c.curve_to(.8*r,-.7*r,.6*r,.4*r,.5*r,.9*r);c.line_to(-.5*r,.9*r);c.curve_to(-.6*r,.4*r,-.8*r,-.7*r,0,-1.5*r);c.set_source_rgb(1,1,1);c.fill()
+                        for g in(-1,1):c.move_to(g*.5*r,.2*r);c.line_to(g*1.05*r,1.1*r);c.line_to(g*.45*r,.9*r);c.close_path();c.set_source_rgb(.90,.22,.23);c.fill()
+                        c.arc(0,-.35*r,.24*r,0,7);c.set_source_rgb(.25,.62,.95);c.fill();c.move_to(-.3*r,.95*r);c.line_to(0,1.65*r);c.line_to(.3*r,.95*r);c.close_path();c.set_source_rgb(1,.76,.1);c.fill();c.restore()
             if k in('bindi','phool'):
                 for i in range(6):
                     for j in range(-3,4):
