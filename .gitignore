@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+frames*/
+frames-*/
+pieces/
+*.mp4
+stems.json
+sfx.json
+*.jpg

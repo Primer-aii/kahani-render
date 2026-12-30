@@ -1,0 +1,123 @@
+name: Video render
+
+on:
+  workflow_dispatch:
+    inputs:
+      film:
+        description: "Folder ka naam. Kai parts: comma ke saath, tarteeb se"
+        required: true
+        default: paanch-minute-aur
+      size:
+        description: "Quality"
+        type: choice
+        options: [1080p, 4k, test-360p]
+        default: 1080p
+      pieces:
+        description: "Kitne parallel hisse (1 se 20)"
+        default: "20"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ inputs.film }}-${{ inputs.size }}
+  cancel-in-progress: true
+
+env:
+  KAHANI_CACHE: ${{ github.workspace }}/.kahani
+  FILM: ${{ inputs.film }}
+  SIZE: ${{ inputs.size }}
+  PIECES: ${{ inputs.pieces }}
+
+jobs:
+  tayyari:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      name: ${{ steps.plan.outputs.name }}
+      key: ${{ steps.key.outputs.key }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12", cache: pip }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libcairo2-dev pkg-config
+      - run: pip install -q -r requirements.txt
+      - id: plan
+        run: python tools/render.py plan "$FILM" "$SIZE" "$PIECES"
+      - id: key
+        env:
+          PLACES: ${{ steps.plan.outputs.places }}
+          H: ${{ hashFiles('toi-histoire/scripts/sets/**', 'toi-histoire/scripts/engine/**', 'films/**/*.py') }}
+        run: echo "key=jagah-$PLACES-$H" >> "$GITHUB_OUTPUT"
+      # jaghein (kamra, sadak...) sirf pehli baar banti hain, phir cache se aati hain
+      - uses: actions/cache@v6
+        with:
+          path: |
+            .kahani/*.npz
+            .kahani/*.npy
+          key: ${{ steps.key.outputs.key }}
+          restore-keys: jagah-
+      - run: python tools/render.py prep "$FILM"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sound
+          path: |
+            films/*/mix.wav
+            films/*/awaaz.json
+          retention-days: 1
+
+  render:
+    name: render ${{ matrix.job.id }}
+    needs: tayyari
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        job: ${{ fromJSON(needs.tayyari.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12", cache: pip }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libcairo2-dev pkg-config
+      - run: pip install -q -r requirements.txt
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            .kahani/*.npz
+            .kahani/*.npy
+          key: ${{ needs.tayyari.outputs.key }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v8
+        with: { name: sound, path: films }
+      - run: python tools/render.py piece "${{ matrix.job.part }}" "$SIZE" "${{ matrix.job.piece }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: piece-${{ matrix.job.id }}
+          path: pieces/*.mp4
+          retention-days: 1
+          compression-level: 0
+
+  jodo:
+    needs: [tayyari, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12", cache: pip }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libcairo2-dev pkg-config
+      - run: pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v8
+        with: { name: sound, path: films }
+      - uses: actions/download-artifact@v8
+        with: { pattern: "piece-*", path: pieces, merge-multiple: true }
+      - run: python tools/render.py join "$FILM" "$SIZE"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: FINAL-${{ needs.tayyari.outputs.name }}-${{ inputs.size }}
+          path: out/*.mp4
+          retention-days: 14
+          compression-level: 0
