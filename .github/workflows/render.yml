@@ -15,6 +15,11 @@ on:
       pieces:
         description: "Kitne parallel hisse (1 se 20)"
         default: "20"
+      patch:
+        description: "Sirf badle hue shots (films/X/patch.json)"
+        type: choice
+        options: ["no", "yes"]
+        default: "no"
 
 permissions:
   contents: read
@@ -28,6 +33,7 @@ env:
   FILM: ${{ inputs.film }}
   SIZE: ${{ inputs.size }}
   PIECES: ${{ inputs.pieces }}
+  PATCH: ${{ inputs.patch }}
 
 jobs:
   tayyari:
@@ -36,6 +42,7 @@ jobs:
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       name: ${{ steps.plan.outputs.name }}
+      old: ${{ steps.plan.outputs.old }}
       key: ${{ steps.key.outputs.key }}
     steps:
       - uses: actions/checkout@v7
@@ -104,6 +111,7 @@ jobs:
     needs: [tayyari, render]
     permissions:
       contents: write
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -116,6 +124,13 @@ jobs:
         with: { name: sound, path: films }
       - uses: actions/download-artifact@v8
         with: { pattern: "piece-*", path: pieces, merge-multiple: true }
+      - if: needs.tayyari.outputs.old != ''
+        uses: actions/download-artifact@v8
+        with:
+          name: FINAL-${{ needs.tayyari.outputs.name }}-${{ inputs.size }}
+          path: old
+          run-id: ${{ needs.tayyari.outputs.old }}
+          github-token: ${{ github.token }}
       - run: python tools/render.py join "$FILM" "$SIZE"
       - uses: actions/upload-artifact@v7
         with:
@@ -133,4 +148,4 @@ jobs:
           git rm -rqf --cached .
           git add -f preview
           git commit -qm "preview $FILM $SIZE run ${{ github.run_id }}"
-          git push -qf origin preview
+          git push -qf origin preview:preview-${{ needs.tayyari.outputs.name }}

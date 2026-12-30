@@ -95,7 +95,7 @@ def render(d):
             a=b
     need=T
     if '--tukda' in sys.argv:        # only piece i of k, for several machines at once:  --tukda 2/8
-        i,k=map(int,opt('--tukda').split('/'));lo,hi=T*(i-1)//k,T*i//k;os.environ['TUKDA']=f'{lo}:{hi}';need=hi-lo
+        q=opt('--tukda');lo,hi=map(int,q.split(':')) if ':' in q else [T*(int(q.split('/')[0])-x)//int(q.split('/')[1]) for x in(1,0)];os.environ['TUKDA']=f'{lo}:{hi}';need=hi-lo
     have=lambda:sum(os.path.exists(f'{out}/{i:06d}.jpg') for i in range(*[int(x) for x in os.environ.get('TUKDA',f'0:{T}').split(':')]))
     dead=time.time()+bud;t0=time.time();n0=have()
     while time.time()<dead and have()<need:

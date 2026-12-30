@@ -151,3 +151,9 @@ def khare_baal(t=0.,k=1.):
         for i in range(1,n-1,2):a=-.92+1.84*(i+.5)/n;c.move_to(a*.9*R,-.95*R);c.line_to(a*1.0*R,-(1.45+.12*S_(i))*R);c.set_source_rgb(*hx('#8a5236'));c.set_line_width(L*.9);c.set_line_cap(1);c.stroke()
         c.restore()
     return f
+
+def mug(c,r):
+    """red coffee mug held in the hand (hand 'over')"""
+    ink=(.135,.02,.40);c.set_line_join(1)
+    c.move_to(.1*r,1.5*r);c.curve_to(.2*r,3.1*r,2.2*r,3.1*r,2.3*r,1.5*r);c.set_source_rgb(*ink);c.set_line_width(.62*r);c.stroke_preserve();c.set_source_rgb(.90,.22,.23);c.set_line_width(.30*r);c.stroke()
+    for a,b,co in((-1.0,3.0,(.90,.22,.23)),(2.5,3.0,(1.,.97,.92))):c.rectangle(a*r,-1.7*r,(b-a)*r,3.4*r);c.set_source_rgb(*co);c.fill_preserve();c.set_source_rgb(*ink);c.set_line_width(.20*r);c.stroke()

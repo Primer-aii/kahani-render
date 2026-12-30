@@ -39,7 +39,7 @@ P[1]=[
 ('N',"He looked at the gate. He looked at his coat. And he smiled.",.35),
 ('DAD',"Good idea. The view's better from here anyway.",.25),
 ('N',"When you got to the gate, you turned around. He was still there, on the corner. Holding up his pants, and waving.",.3),
-('N',"That night, he comes home and drops the ring on the kitchen table. Key number three thousand, six hundred and forty-two.",.5),
+('N',"But that night, somebody needed him early. He comes home at eleven, and drops the ring on the kitchen table. Key number three thousand, six hundred and forty-two.",.5),
 ('N',"You go to add it to your notebook. And you stop. Because this key is still wet. And for the first time ever, there's a little tag on it.",.25),
 ('N',"Four words, in shaky handwriting.",.3),
 ('LEO',"Thank you... for tonight.",.3),

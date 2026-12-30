@@ -45,7 +45,18 @@ def share(T,k):
         if T[i]/n[i]<=15:break
         n[i]+=1
     return n
+def patch_of(film):
+    """films/X/patch.json with PATCH=yes: draw only the changed frames, take the rest from the finished film of an earlier run"""
+    f=os.path.join(folder(film),'patch.json') if ',' not in film else '';return json.load(open(f)) if f and os.environ.get('PATCH')=='yes' and os.path.exists(f) else None
 def plan(film,size,pieces):
+    pt=patch_of(film)
+    if pt:
+        m=[]
+        for k,(w,a,b) in enumerate(pt['segments']):
+            if w!='new':continue
+            n=max(1,round((b-a)/45));m+=[dict(part=film,piece=f'{a+(b-a)*i//n}:{a+(b-a)*(i+1)//n}',id=f'{film}-{k:02d}-{i:02d}') for i in range(n)]
+        if len(m)>40:sys.exit('Patch bohat bara hai, poora render karo')
+        pl=places(folder(film));print('PATCH',pt['segments'],len(m),'machines');open(os.environ['GITHUB_OUTPUT'],'a').write(f'matrix={json.dumps(m)}\nplaces={"-".join(pl) or "none"}\nname={film}\nold={pt["run"]}\n');return
     P=parts(film);T=[frames(p) for p in P];k=max(len(P),min(20,int(pieces) if pieces.isdigit() and int(pieces)>0 else 20));n=share(T,k)
     m=[dict(part=p,piece=f'{i}/{c}',id=f'{p}-{i:02d}') for p,c in zip(P,n) for i in range(1,c+1)];pl=sorted({x for p in P for x in places(folder(p))})
     for p,t,c in zip(P,T,n):print(f'{p}: {t/FPS:.1f} second, {t} frames, {c} hisse')
@@ -61,7 +72,7 @@ def _prep(film):
         if not os.path.exists(d+'/awaaz.json'):run(sys.executable,KAHANI,'awaaz',d)
         run(sys.executable,KAHANI,'sound',d)
 def piece(film,size,part):
-    d=folder(film);i,n=map(int,part.split('/'));m,T=load(film);H=int(SIZES[size].split('x')[1]);lo,hi=T*(i-1)//n,T*i//n;fr=f'{d}/frames{H}';need=lambda:[f for f in range(lo,hi) if not os.path.exists(f'{fr}/{f:06d}.jpg')]
+    d=folder(film);m,T=load(film);H=int(SIZES[size].split('x')[1]);lo,hi=map(int,part.split(':')) if ':' in part else (T*(int(part.split('/')[0])-1)//int(part.split('/')[1]),T*int(part.split('/')[0])//int(part.split('/')[1]));i=lo if ':' in part else int(part.split('/')[0]);fr=f'{d}/frames{H}';need=lambda:[f for f in range(lo,hi) if not os.path.exists(f'{fr}/{f:06d}.jpg')]
     for _ in range(3):
         if not need():break
         run(sys.executable,KAHANI,'render',d,'--size',SIZES[size],'--tukda',part,'--budget','19000')
@@ -71,7 +82,24 @@ def count(f):
     import cv2;c=cv2.VideoCapture(f);g=0
     while c.grab():g+=1
     return g
+def _patch(film,size,pt):
+    d=folder(film);m,T=load(film);old=glob.glob(ROOT+'/old/*.mp4')[0];P=sorted(glob.glob(f'{ROOT}/pieces/{film}-[0-9][0-9][0-9][0-9].mp4'));I=[];F=[];tot=0
+    for w,a,b in pt['segments']:
+        L=[(old,a,b)] if w=='old' else [];
+        if w=='new':
+            for p in P:
+                lo=int(p[-8:-4]);c=count(p)
+                if a<=lo<b:L.append((p,0,c))
+            if sum(x[2] for x in L)!=b-a:sys.exit(f'{film}: naye hisse {a}-{b} poore nahi')
+        for f,x,y in L:F.append(f'[{len(I)}:v]trim=start_frame={x}:end_frame={y},setpts=PTS-STARTPTS,setsar=1[v{len(I)}]');I.append(f);tot+=y-x
+    if tot!=T:sys.exit(f'{film}: {tot} frames, {T} hone chahiye')
+    os.makedirs(ROOT+'/out',exist_ok=True);out=f'{ROOT}/out/{film}-{size}.mp4';n=len(I);c=[ff(),'-y','-v','error'];[c.extend(['-i',f]) for f in I]
+    run(*c,'-i',d+'/mix.wav','-filter_complex',';'.join(F)+';'+''.join(f'[v{k}]' for k in range(n))+f'concat=n={n}:v=1:a=0[v]','-map','[v]','-map',f'{n}:a','-r',str(FPS),'-c:v','libx264','-preset','medium','-crf','15','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-video_track_timescale','15360','-c:a','aac','-b:a','256k','-t',f'{T/FPS:.4f}','-movflags','+faststart',out)
+    if count(out)!=T:sys.exit(f'{film}: {count(out)} frames, {T} hone chahiye')
+    print('PATCH TAYYAR',out,T/FPS)
 def join(film,size):
+    pt=patch_of(film)
+    if pt:return _patch(film,size,pt)
     P=parts(film);out=[]
     for p in P:
         run(sys.executable,os.path.abspath(__file__),'_join',p,size);out.append(open(f'{ROOT}/pieces/{p}.done').read())
