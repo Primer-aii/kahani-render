@@ -316,6 +316,8 @@ class Toon:
             for sg in(-1,1):a=m+nn*sg*.012*Sk;p.poly([a-ax*.02*Sk,a+nn*sg*.115*Sk*(.4+.6*cs)-ax*.02*Sk,a+nn*sg*.090*Sk*(.4+.6*cs)+ax*.052*Sk,a+ax*.030*Sk+nn*sg*.012*Sk],cc,.8)
         elif s.top in('kurta','kurti'):p.poly([m-nn*.085*Sk-ax*.03*Sk,m+nn*.085*Sk-ax*.03*Sk,m+nn*.075*Sk+ax*.026*Sk,m-nn*.075*Sk+ax*.026*Sk],s.tr,.8)
         elif s.top in('jersey','sweater','tshirt','frock'):p.line([m-nn*.115*Sk*cs-ax*.01*Sk,m+ax*.055*Sk,m+nn*.115*Sk*cs-ax*.01*Sk],.030*Sk,s.tr);p.line([m-nn*.115*Sk*cs+ax*.006*Sk,m+ax*.071*Sk,m+nn*.115*Sk*cs+ax*.006*Sk],p.lw*.6)
+        if 'kambal' in s.acc:
+            kc=hx(getattr(s,'kcol','#c8643c'));[p.limb([m+g*nn*.13*Sk+ax*.02*Sk,m+g*nn*.17*Sk+ax*.26*Sk,m+g*nn*.15*Sk+ax*.52*Sk],.20*Sk,kc,'round',1.,1.,True) for g in(-1,1)];p.limb([m-nn*.22*Sk,m+ax*.03*Sk,m+nn*.22*Sk],.15*Sk,kc,'round',1.,1.,True)
         if 'gamcha' in s.acc:p.limb([m-nn*.15*Sk,m+ax*.05*Sk,m+nn*.15*Sk],.075*Sk,hx('#d6433b'),'round',.6,.6,True);p.limb([m+nn*.07*Sk+ax*.03*Sk,m+nn*.085*Sk+ax*.20*Sk],.062*Sk,hx('#d6433b'),'butt',.5,.5)
         if 'medal' in s.acc or 'pehchan' in s.acc:
             e=m+ax*.21*Sk;p.line([m-nn*.07*Sk,e],.016*Sk,hx('#d6433b'),1,False);p.line([m+nn*.07*Sk,e],.016*Sk,hx('#d6433b'),1,False)
