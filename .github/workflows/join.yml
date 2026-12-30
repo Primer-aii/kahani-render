@@ -1,0 +1,37 @@
+name: join
+# Joins finished parts (FINAL artifacts of earlier runs) into one film. Nothing is drawn again.
+on:
+  workflow_dispatch:
+    inputs:
+      name: { description: 'name of the whole film', required: true, default: 'night-watchman' }
+      parts: { description: 'film:run in order, with commas between', required: true }
+      size: { description: 'size', required: true, default: '1080p' }
+permissions: { contents: write, actions: read }
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NAME: ${{ inputs.name }}
+      PARTS: ${{ inputs.parts }}
+      SIZE: ${{ inputs.size }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: get the parts
+        run: |
+          i=0; IFS=,; for p in $PARTS; do i=$((i+1)); gh run download "${p##*:}" -R "$GITHUB_REPOSITORY" -n "FINAL-${p%%:*}-$SIZE" -D "in/$i"; done; ls -lR in
+      - run: python3 tools/join.py in out "$NAME-FULL-$SIZE.mp4"
+      - uses: actions/upload-artifact@v7
+        with: { name: "FULL-${{ inputs.name }}-${{ inputs.size }}", path: "out/*.mp4", retention-days: 90, compression-level: 0 }
+      - name: preview
+        run: |
+          mkdir -p preview; ffmpeg -v error -y -i out/*.mp4 -vf scale=640:-2 -c:v libx264 -preset medium -crf 29 -c:a aac -b:a 96k -movflags +faststart "preview/$NAME-full.mp4"; cp out/info.txt preview/
+          git config user.name render-bot
+          git config user.email render-bot@users.noreply.github.com
+          git checkout -q --orphan preview
+          git rm -rqf --cached .
+          git add -f preview
+          git commit -qm "preview $NAME full run ${{ github.run_id }}"
+          git push -qf origin "preview:preview-$NAME-full"
