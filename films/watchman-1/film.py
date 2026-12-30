@@ -272,6 +272,7 @@ class Kahani(Base):
         im=s.go(t,W,H,'ghar',look('ghar_raat',expo=1.32),[(0,((-.95,-2.45,1.0),(-.38,-.75,.98),44,.05)),(w-.30,((-.20,-2.45,1.08),(-.28,-.7,1.02),44,-.05))],[('leo',{**khada(t),'kat':1,'head':(.18,-.06,0),'hR':dict(p=(.52,.36,1.13),hand='fist',dir=(.15,.2,1),z='top'),'hL':dict(p=(-.24,.10,.74),hand='fist',dir=(1,.2,-.2))},face('hairan',look=(-.5,.5),mouth='line' if t<w else 'o'),p,PI)],props,hide=MEZ,free=True)
         return s.tagpic(im,e+[0,-.02,.0],sw+.10,.44,s.khali) if on else im
     def h5(s,t,T,W,H):
+        if not hasattr(s,'khali'):s.khali=likhai([])
         p=np.array([-1.0,-1.35,1.44]);u=E3(t/.22);im=s.go(t,W,H,'ghar',GR(),[(0,((-1.10,-2.35,1.28),(-1.0,-1.35,1.27),40,-.03))],[],[s.kw.at(p+[-.40,.02,.05],Ry(.5),.5)],hide=MEZ,free=True);a=.05+.05*S_(t*1.7);f=lambda x,z:p+np.array([(x*abs(math.cos(PI*u))*math.cos(a)+z*math.sin(a))*(1.0+.05*t),-.03,(-x*math.sin(a)+z*math.cos(a))*(1.0+.05*t)]);return chipka(s,im,s.note if u>.5 else s.khali,[f(-.27,.0),f(.27,.0),f(.27,-.31),f(-.27,-.31)],.95)
     def h6(s,t,T,W,H):
         m=s.m('leo5');p=(-.15,-.35);im=s.go(t,W,H,'ghar',GR(),[(0,((-.45,-2.35,1.12),(-.12,-.35,1.06),48,.02))],[('leo',{**khada(t),'head':(.12,-.05,0),'hR':dict(p=(.36,.30,.94),hand='hold',dir=(-.1,.3,1),z='top')},face('soch',look=(-.5,.5),**talk(m)),p,PI)],[]);return s.tagpic(im,own(p,PI,.47,.42,1.10),-.12+.03*S_(t*3),.80)
