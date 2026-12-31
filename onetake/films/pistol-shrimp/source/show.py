@@ -51,7 +51,7 @@ def penny_act(d,T,t):
     elif t<T0('last')-.05:f=dict(mouth='flat',lid=max(.50,blink(t)),brow=(.1,.1),gaze=(.55,.6));hd=[.0,-.18,0]
     elif t<T0('orwhat'):k=amp(t);f=merge(lips(t,'P','flat',.9),lid=max(.48,blink(t)),brow=(.1,.6),gaze=(.4,.5));hd=[-.22,-.14-.05*k,.05]
     elif t<T0('nope')-.05:f=dict(mouth='flat',lid=max(.5,blink(t)),brow=(.0,.3),gaze=(.55,.6));hd=[.0,-.16,0]
-    elif t<T0('thumb')+.1:f=merge(lips(t,'P','smirk',.9),lid=.45,brow=(.3,.2),gaze=(.0,.1));hd=[-.65+.0*t,-.02,-.10+.16*sin((t-T0('nope'))*9)*(t<T1('nope')+.2)]
+    elif t<T0('thumb')+.1:f=merge(lips(t,'P','smirk',.9),lid=.45,brow=(.3,.2),gaze=(.0,.1));z_=1-ramp(t,T1('nope'),T0('thumb')+.06);hd=[-.65+.05*(1-z_),-.02*z_,(-.10+.16*sin((t-T0('nope'))*9))*z_+.04*sin(t*3)*(1-z_)]
     elif t<T0('aims')-.2:
         a=ramp(t,W('claw',3)-.2,W('claw',4))*(1-ramp(t,T0('charge')-.2,T0('charge')));f=dict(mouth='smile',lid=max(.35,blink(t)),brow=(.5*a+.2,.1),gaze=(-.1+.6*a,-.2*a));hd=[-.6+.4*a,.05*a,.04*sin(t*3)];c=mix(c,V(.52,1.0,.62),a);rz+=.55*a+.05*sin(t*9)*a
     elif t<UNF:
@@ -258,6 +258,6 @@ def frame(t):
     st=dict(sun=(-.35,.88,.50),amb=tuple(V(.34,.48,.58)*(1-.18*f)),key=tuple(V(.98,.90,.72)*(1-.22*f)),mist=.030,fog=(.05,.38,.48),rad=1.9 if D<1.5 else 4.6,bank=bank,
         lamps=[(L0,V(.72,.56,.46)),(at+V(1.6,.6,-1.7),V(.25,.60,.80)),((-1.05,1.2,-1.2),(.8,.55,.25)),((1.05,1.2,-1.2),(.8,.55,.25)),(BUB+V(0,0,.25),V(1.3,.80,.30)*(gl+2.0*b)),(at-n*1.6+side*1.4+V(0,1.2,0),V(.50,.35,.50))],
         dof=.75 if D>1.4 else .30,motion=1.-.5*f,freeze=f*.40*(1-.8*ramp(t,REW,REW+.6)),flash=.40*exp(-max(0,t-SNAP)*24)*(t>=SNAP)+.75*exp(-max(0,t-BOOM)*9)*(t>=BOOM)+.35*exp(-max(0,t-UNF)*18)*(t>=UNF),ink=.0021)
-    if WAR+.35<t<HOME+.3:st.update(rad=11.,mist=.013,dof=.4,lamps=[(L0,V(.72,.56,.46)),(WP+V(0,2.4,3.),V(.9,.55,.45)),(WP+V(.7,9.6,2.6),V(.9,.65,.45)),(WP+V(-3,5,1),V(.3,.6,.8)),(WP+V(4,5,1),V(.4,.5,.8)),st['lamps'][5]])
+    if WAR+.35<t<HOME+.3:g_=ramp(t,WAR+.35,WAR+.75)*(1-ramp(t,HOME+.02,HOME+.3));st.update(rad=11.,mist=.030-.017*g_,dof=.4,lamps=[(L0,V(.72,.56,.46)),(WP+V(0,2.4,3.),V(.9,.55,.45)),(WP+V(.7,9.6,2.6),V(.9,.65,.45)),(WP+V(-3,5,1),V(.3,.6,.8)),(WP+V(4,5,1),V(.4,.5,.8)),st['lamps'][5]])
     elif D>6:st.update(rad=8.,dof=.4)
     return d,T,C,cam,st
