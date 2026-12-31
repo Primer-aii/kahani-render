@@ -1,0 +1,149 @@
+[
+ {
+  "id": "hook",
+  "who": "N",
+  "text": "This guy just told a man with an axe, to cut the only rope holding him up!"
+ },
+ {
+  "id": "thirty",
+  "who": "N",
+  "text": "Thirty feet up."
+ },
+ {
+  "id": "purpose",
+  "who": "N",
+  "text": "On purpose."
+ },
+ {
+  "id": "pancake",
+  "who": "B",
+  "text": "“You’re gonna be a pancake!”"
+ },
+ {
+  "id": "yells",
+  "who": "N",
+  "text": "yells the guy in the top hat."
+ },
+ {
+  "id": "eat",
+  "who": "B",
+  "text": "“If you live, I’ll eat my hat!”"
+ },
+ {
+  "id": "deal",
+  "who": "O",
+  "text": "“Deal.”"
+ },
+ {
+  "id": "year",
+  "who": "N",
+  "text": "It’s 1854,{eighteen fifty four} New York."
+ },
+ {
+  "id": "crates",
+  "who": "N",
+  "text": "Elevators haul crates, not people."
+ },
+ {
+  "id": "snap",
+  "who": "N",
+  "text": "Because ropes snap."
+ },
+ {
+  "id": "goes",
+  "who": "N",
+  "text": "And when the rope goes, everything goes.",
+  "pause": 0.45
+ },
+ {
+  "id": "breath",
+  "who": "N",
+  "text": "So Elisha Otis takes a deep breath, and yells:",
+  "pause": 0.4
+ },
+ {
+  "id": "cut",
+  "who": "O",
+  "text": "“Cut it!”"
+ },
+ {
+  "id": "freeze",
+  "who": "N",
+  "text": "Now freeze.",
+  "pause": 1.1
+ },
+ {
+  "id": "look",
+  "who": "N",
+  "text": "Look above his head."
+ },
+ {
+  "id": "tied",
+  "who": "N",
+  "text": "That rope isn't tied straight to the platform."
+ },
+ {
+  "id": "wagon",
+  "who": "N",
+  "text": "It’s pulling on an old wagon spring."
+ },
+ {
+  "id": "tight",
+  "who": "N",
+  "text": "Rope tight?"
+ },
+ {
+  "id": "bent",
+  "who": "N",
+  "text": "The spring stays bent, and two iron hooks stay tucked in."
+ },
+ {
+  "id": "gone",
+  "who": "N",
+  "text": "Rope gone?"
+ },
+ {
+  "id": "kicks",
+  "who": "N",
+  "text": "The spring snaps straight, and kicks both hooks into the teeth on the rails."
+ },
+ {
+  "id": "drops",
+  "who": "N",
+  "text": "He drops a few inches…",
+  "pause": 0.7
+ },
+ {
+  "id": "stops",
+  "who": "N",
+  "text": "and stops."
+ },
+ {
+  "id": "safe",
+  "who": "O",
+  "text": "“All safe, gentlemen. All safe.”",
+  "pause": 0.4
+ },
+ {
+  "id": "years",
+  "who": "N",
+  "text": "Three years later, his safety elevator was lifting shoppers on Broadway."
+ },
+ {
+  "id": "cities",
+  "who": "N",
+  "text": "And cities started growing up."
+ },
+ {
+  "id": "hat",
+  "who": "N",
+  "text": "Oh, and the hat?",
+  "pause": 0.4
+ },
+ {
+  "id": "salt",
+  "who": "B",
+  "text": "“Needs salt.”",
+  "pause": 0.9
+ }
+]

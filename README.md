@@ -24,3 +24,6 @@ Pehli dafa `test-360p` chalao, taake pata chal jaye sab theek hai.
 - Public repo mein script, awaaz aur video sab log dekh sakte hain. Password ya key kabhi na daalo.
 - GitHub ke rules Actions ko repo ke apne software project tak mehdood rakhte hain. Zyada istemal par account par pabandi lag sakti hai.
 - Licences: `toi-histoire/LICENCES.md`
+
+## OneTake Shorts (9:16, 3D)
+Alag workflow: **Actions > OneTake render > Run workflow**. `film` mein `onetake/films/` ke folder ka naam. Video khatam hone par **Releases** mein `onetake-<film>` ke andar seedhi mp4 milti hai.

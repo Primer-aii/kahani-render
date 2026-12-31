@@ -1,0 +1,91 @@
+name: OneTake render
+
+on:
+  workflow_dispatch:
+    inputs:
+      film:
+        description: "onetake/films/ mein folder ka naam"
+        required: true
+        default: all-safe
+      size:
+        description: "Quality"
+        type: choice
+        options: ["1440", "360"]
+        default: "1440"
+      pieces:
+        description: "Kitne parallel hisse (1 se 20)"
+        default: "20"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: onetake-${{ inputs.film }}-${{ inputs.size }}
+  cancel-in-progress: true
+
+env:
+  FILM: ${{ inputs.film }}
+  SIZE: ${{ inputs.size }}
+  PIECES: ${{ inputs.pieces }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { sparse-checkout: onetake }
+      - id: p
+        run: python3 onetake/tools/film.py plan "$FILM" "$PIECES"
+
+  render:
+    name: render ${{ matrix.job.id }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      SPAN: ${{ matrix.job.span }}
+      PID: ${{ matrix.job.id }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { sparse-checkout: onetake }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.11", cache: pip, cache-dependency-path: onetake/requirements.txt }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg libcairo2-dev pkg-config libegl1 libgl1 libgles2 libegl-mesa0 libgl1-mesa-dri
+      - run: pip install -q -r onetake/requirements.txt
+      - run: python onetake/tools/film.py piece "$FILM" "$SPAN" "pieces/p$PID.mp4" "$SIZE"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ot-piece-${{ matrix.job.id }}
+          path: pieces/*.mp4
+          retention-days: 1
+          compression-level: 0
+
+  join:
+    needs: [plan, render]
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN: ${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { sparse-checkout: onetake }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg
+      - uses: actions/download-artifact@v8
+        with: { pattern: "ot-piece-*", path: pieces, merge-multiple: true }
+      - run: python3 onetake/tools/film.py join "$FILM" "$SIZE"
+      # ek hi seedha download link, zip ke baghair
+      - run: |
+          gh release view "onetake-$FILM" >/dev/null 2>&1 || gh release create "onetake-$FILM" --title "OneTake: $FILM" --notes "Run $RUN"
+          gh release upload "onetake-$FILM" out/*.mp4 "preview/$FILM.mp4#preview" --clobber
