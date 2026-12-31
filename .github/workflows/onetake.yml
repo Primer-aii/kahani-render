@@ -58,7 +58,12 @@ jobs:
         with: { sparse-checkout: onetake }
       - uses: actions/setup-python@v7
         with: { python-version: "3.11", cache: pip, cache-dependency-path: onetake/requirements.txt }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg libcairo2-dev pkg-config libegl1 libgl1 libgles2 libegl-mesa0 libgl1-mesa-dri
+      # apt kabhi atak jata hai: 100 second ke baad dobara
+      - run: |
+          for n in 1 2 3; do
+            sudo timeout -k 5 100 apt-get update -qq && sudo timeout -k 5 160 apt-get install -y -qq --no-install-recommends ffmpeg libcairo2-dev pkg-config libegl1 libgl1 libgles2 libegl-mesa0 libgl1-mesa-dri && exit 0
+            sudo dpkg --configure -a || true; sleep 5
+          done; exit 1
       - run: pip install -q -r onetake/requirements.txt
       # kabhi kabhi koi machine atak jati hai: 6 minute ke baad dobara koshish
       - run: |
