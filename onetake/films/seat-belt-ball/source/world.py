@@ -100,6 +100,9 @@ def hill_static(b):
         b.b(0,-3.2,-1.4,21,6,8.6,'4E7A3C',0);b.b(0,-.18,0,21,.10,3.4,'55506A',0)
         for i in range(9):b.b(-9.4+i*2.3,-.12,0,1.1,.03,.12,'FFE08A',0)
         for s in(-1,1):b.b(0,-.12,s*1.85,21,.20,.34,'C9B8A8',0)
+    b.b(HX-6.5,2.2,HZ-1.4,7.,4.8,8.6,'4E7A3C',0)       # the hill meets the ground
+    b.ball(HX-9.6,0,HZ-1.4,10.5,14.2,12.,'4E7A3C',0);b.ball(HX-12.6,0,HZ-.2,8.5,7.,11.,'568442',0);b.ball(HX-8.2,0,HZ+2.4,9.,6.4,6.,'568442',0);b.ball(HX-2.5,0,HZ+3.,10.,3.6,4.6,'4E7A3C',0)
+    for i in range(14):a_=2.4*i;b.ball(HX-12.2+3.6*cos(a_)*hsh(i+500),2.9-1.2*hsh(i+500),HZ+3.6+1.2*hsh(i+510),1.1,.9,.9,['3F7A3E','5C9A4C'][i%2],CLOTH)
     for i in range(26):      # hedge, bushes and flowers on the near bank
         u=-9.6+i*.77;x=HX+u*cos(HT);y=3.4-u*sin(HT);b.ball(x,y-.05,HZ+2.35,.86,.62+.2*hsh(i),.62,['3F7A3E','4F8E46'][i%2],CLOTH);b.ball(x+.2,y+.24,HZ+2.62,.13,.13,.10,['FF9CB8','FFF3E0','FFD27A'][i%3],CLOTH)
     for i in range(34):
