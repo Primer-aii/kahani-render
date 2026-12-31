@@ -112,7 +112,7 @@ class Kahani(TB):
     def i3(s,t,T,W,H):
         j=.10*S_(t*7);return s.ks(t,W,H,[(0,((.9,-1.05,1.5),(.15,2.1,1.05),54,.04))],[('c8',{**khada(t),'lean':-.12,'head':(.3,0,0),'hL':dict(p=(-.30,.42,.98),hand='flat',dir=(-.2,1,.2))},face('dara'),(.02+j,2.15),PI*.5+.2),('c0',{**khada(t),'hL':dict(p=(-.12,.44,.98),hand='stop',dir=(0,1,.3),z='top'),'hR':dict(p=(.16,.44,.98),hand='stop',dir=(0,1,.3),z='top')},face('dara'),(.78+j,2.15),PI*.5+.1)])
     def i4(s,t,T,W,H):
-        k=.02*S_(t*50);return s.ks(t,W,H,[(0,((-.75,.35,1.32),(-.85,2.2,1.08),50,-.05))],[('c8',{**dar(t),'lean':.10,'hL':dict(world=(-.86+k,2.08,1.06+k),hand='open',dir=(-1,.3,0),z='top'),'hR':dict(p=(.13,.27,1.02),hand='fist',dir=(-.3,.2,1),z='top')},face('dara',mouth='grit',look=(-.6,.1)),(-.36,1.85),PI*.5+.45)])
+        k=.02*S_(t*50);return s.ks(t,W,H,[(0,((-.75,.35,1.32),(-.85,2.2,1.08),50,-.05))],[('c8',{**dar(t),'lean':.10,'hL':dict(world=(-.86+k,2.08,1.06+k),hand='open',dir=(-1,.3,0),z='top'),'hR':dict(p=(.13,.27,1.02),hand='fist',dir=(-.3,.2,1),z='top')},face('dara',mouth='grit',look=(-.6,.1)),(-.36,1.85),PI*.5+.45)],free=True)
     def i5(s,t,T,W,H):m=s.m('k3');return s.andar(t,W,H,face('ghamand',eyes='happy',**talk(m,'smirk')),{'head':(.05,.05,.06*m),'hR':dict(p=(.10,.28,1.06),hand='point',dir=(-.2,.1,1),z='top')})
     # ------------------------------------------------------------- barber, dentist
     BC=(0,.42,.14)
