@@ -70,7 +70,7 @@ for l in lines:
         if b-a<.02:continue
         if b-a<.05 or b-a>1.3 or rms(a,b)<loud*.06:bad.append(f"{a:6.2f}-{b:5.2f} {w}  (line {l['id']})")
 dur=lines[-1]['t1']+arg('--tail',1.75);n=int(dur*SR);v=np.zeros(n);v[:min(n,len(x))]=x[:n]
-ev=np.sqrt(np.convolve(v**2,np.ones(960)/960,'same'))+1e-5;v=v*np.minimum(1,(np.percentile(ev,95)*.9/ev))**.35;v*=.89/abs(v).max()
+ev=np.sqrt(np.convolve(v**2,np.ones(960)/960,'same'))+1e-5;v*=.89/abs(v).max()       # level only: no compression, no effects
 OUT.mkdir(exist_ok=True,parents=True);sf.write(OUT/'voice.wav',v.astype('f'),SR,subtype='PCM_16')
 json.dump(dict(duration=round(dur,3),lines=[dict(id=l['id'],t0=l['t0'],t1=l['t1'],who=l['who'],words=l['words']) for l in lines]),open(OUT/'timing.json','w'),indent=0,ensure_ascii=False)
 noise=20*np.log10(np.percentile(ev,5)/np.percentile(ev,95));rep=[f'words {len(tok)}  speech ends {lines[-1]["t1"]:.2f}s  film {dur:.2f}s  noise floor {noise:.0f} dB',f'suspicious words: {len(bad)}']+bad+([f'not heard, no caption: {", ".join(unheard)}'] if unheard else [])

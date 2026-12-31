@@ -47,22 +47,19 @@ def crowd(d,kind):
             c=env(filt(noise(.03),900,5200),.001,.028)*R.uniform(.2,1);i=int(R.uniform(.1,d-.2)*SR);p=R.uniform(0,1);k=np.clip((d-i/SR)/1.2,0,1);out[i:i+len(c),0]+=c*(1-p)*5*k;out[i:i+len(c),1]+=c*p*5*k
     return norm(out)
 # ---------------- ambience and foley
-add(norm(crowd(8.,'murmur')),0,.085,bus=amb)
-for s in(8.,16.):add(crowd(8.3,'murmur'),s-.15,.075,bus=amb)
-add(crowd(5.,'murmur'),AT(48.2),.06,bus=amb)
-add(norm(filt(noise(DUR),60,320)),0,.02,bus=amb)
+# no constant crowd or wind bed: synthetic murmur reads as hiss under a voice
 sp=np.load(S/'camera_speed.npy');i=0
 while i<len(sp):                                 # a whoosh for every fast camera move
-    if sp[i]>13:
+    if sp[i]>19:
         j=i
         while j<len(sp) and sp[j]>9:j+=1
-        pk=i+int(np.argmax(sp[i:j]));d=max(.38,min(.95,(j-i)/60+.28));x=np.r_[sweep(d*.55,260,1700),sweep(d*.6,1700,330)];m=len(x);x*=np.exp(-.5*((np.arange(m)/m-.5)/.19)**2);add(filt(x,120),pk/60-d*.57,.20+.16*min(1,sp[pk]/45),-.3 if (i//7)%2 else .3,raw=True);i=j
+        pk=i+int(np.argmax(sp[i:j]));d=max(.38,min(.95,(j-i)/60+.28));x=np.r_[sweep(d*.55,260,1700),sweep(d*.6,1700,330)];m=len(x);x*=np.exp(-.5*((np.arange(m)/m-.5)/.19)**2);add(filt(x,120),pk/60-d*.57,.10+.12*min(1,sp[pk]/45),-.3 if (i//7)%2 else .3,raw=True);i=j
     i+=1
 def swish(t,k=.3,f=900):add(env(sweep(.24,f*.5,f*3),.08,.1),t-.12,k)
 swish(AT(.95),.10);add(creak(.6,80),AT(3.0),.10);add(creak(.5,70),AT(3.75),.09);add(ding(2350,.8),AT(5.28),.10);swish(AT(8.2),.10);add(thud(150,.12,.8),W('eat',6)+.02,.18);swish(AT(10.86),.12);add(ding(1980,.9),AT(11.2),.16)
 add(creak(.7,65),AT(13.9),.13);add(creak(.5,120),AT(15.1),.18)
 def twang(f):t=tt(.5);return norm(np.sin(2*np.pi*f*t*(1+.02*np.exp(-t*9)))*np.exp(-t*9)+.6*filt(noise(.5),900,6500)*np.exp(-t*60))
-add(twang(118),SNAP2,.62);add(knock(700),SNAP2,.25);add(crowd(.9,'gasp'),SNAP2+.16,.30)
+add(twang(118),SNAP2,.62);add(knock(700),SNAP2,.25);add(filt(crowd(.9,'gasp'),None,2600),SNAP2+.16,.13)
 for k in range(4):add(creak(.12,200+40*k),AT(16.15)+k*.17,.12)
 add(twang(84),FALL,.72);t=tt((CRASH)-(FALL));add(env(np.sin(2*np.pi*np.cumsum(1650*np.exp(-t*1.05))/SR)*.5+.1*np.sin(4*np.pi*np.cumsum(1650*np.exp(-t*1.05))/SR),.05,.03),FALL,.15)
 add(thud(46,1.1,.8),CRASH,1.05);add(norm(filt(noise(.8),200,6500)*np.exp(-tt(.8)*8)),CRASH,.55)
@@ -82,12 +79,12 @@ add(boing(210,.4),KICK,.18);add(metal(520,.5,1.,8),TEETH,.30,.3)
 t=tt(.62);add(env(sweep(.62,180,2600)*np.linspace(.1,1,int(.62*SR))**2,.05,.01),CLANG-.62,.42)
 add(metal(148,2.4,1.3,2.),CLANG,1.0);add(metal(331,1.6,1.2,3.4),CLANG+.004,.55,.3);add(thud(42,1.2,.8),CLANG,1.15)
 for k,(a,b) in enumerate(((.30,.4),(.52,.26),(.70,.15))):add(knock(260+40*k),CLANG+a,b);add(thud(95,.2),CLANG+a,b)
-add(crowd(1.1,'gasp'),CLANG+.10,.42);add(creak(.9,58),AT(38.5),.20);add(creak(.5,75),AT(39.3),.10);add(ding(1480,.5),T0('stops')+.02,.07)
-add(crowd(5.2,'cheer'),T0('safe')+.30,.27)
+add(filt(crowd(1.1,'gasp'),None,2600),CLANG+.10,.16);add(creak(.9,58),AT(38.5),.20);add(creak(.5,75),AT(39.3),.10);add(ding(1480,.5),T0('stops')+.02,.07)
+add(filt(crowd(2.4,'cheer'),200,3800),T1('safe')+.02,.13)
 t=tt(3.2);add(env(norm(filt(np.sin(2*np.pi*(58*t+9*t*t))+.4*np.sin(2*np.pi*(117*t+18*t*t))+.25*noise(3.2),50,700)),.4,.5),AT(43.7),.11);add(ding(1568,1.3),AT(44.32),.19);add(ding(2093,1.3),AT(46.22),.19)
 for k in range(15):add(thud(R.uniform(48,90),.35,.6),T0('cities')-.12+k*.082+R.uniform(0,.03),.34-.012*k,R.uniform(-.8,.8));add(ding(880*2**([0,2,4,7,9,12,14,16,19,21,24,26,28,31,33][k]/12),.5),T0('cities')-.1+k*.085,.035)
 def crunch(d=.16):return norm(sum(np.pad(env(filt(noise(.022),500,5200),.001,.02),(int(R.uniform(0,d-.03)*SR),0))[:int(d*SR)] if True else 0 for _ in range(0)) if False else np.sum([np.r_[np.zeros(a:=int(R.uniform(0,d)*SR)),env(filt(noise(.02),500,5200),.001,.018),np.zeros(int((d+.05)*SR)-a)][:int((d+.05)*SR)]*R.uniform(.3,1) for _ in range(11)],axis=0))
-add(ding(3100,.6),AT(48.95),.11);add(crunch(.2),T0("hat")+.52,.95)
+add(ding(3100,.6),AT(48.95),.11);add(crunch(.2),T0("hat")+.52,.42)
 for k,q in enumerate(map(AT,(49.24,49.48,49.72))):add(crunch(.13),q,.6-.06*k)
 add(metal(1900,.4,.4,9),AT(51.25),.07);swish(T1('salt')+.24,.15)
 for k in range(8):add(env(filt(noise(.06),4500),.004,.05),T1("salt")+.56+k*.131,.5,-.35)
@@ -160,11 +157,17 @@ gate=lambda a,b_,k:np.interp(np.arange(n)/SR,[(a)-.04,(a),(b_),(b_)+.02],[1,k,k,
 mus=mus*gate(T0('cut')-.03,CHOP-.01,.0)*gate(CLANG+.55,T0('drops'),.35)
 # ---------------- mix
 v,sr=sf.read(S/'voice.wav');v=np.pad(v,(0,max(0,n-len(v))))[:n]
-ir=np.exp(-tt(.5)*11)*noise(.5)*.03;ir[0]=1;wet=fftconvolve(v,ir)[:n];wet=np.stack([wet,wet],1)
+wet=np.stack([v,v],1)          # the recording, dry: no echo, nothing added to it
 e=np.sqrt(np.convolve(v**2,np.ones(2400)/2400,'same'));k=np.clip(e/.05,0,1);k=np.maximum(k,np.r_[k[4800:],np.zeros(4800)]);k=np.convolve(k,np.hanning(7200)/np.hanning(7200).sum(),'same')[:,None]
-room=lambda x,g:x+g*np.stack([fftconvolve(x[:,c],np.exp(-tt(1.)*5)*noise(1.)*.02)[:len(x)] for c in(0,1)],1)
-fxs=room(fx,.9)[:n];am=amb[:n]*np.interp(np.arange(n)/SR,[0]+[(q) for q in(FZ,FZ+.1,CLANG,CLANG+.1,AT(43.6),AT(44.2),AT(48.),AT(48.5))]+[DUR],[1,1,.08,.08,1,1,.15,.15,1,1])[:,None]
-M=mus*.95*(1-.55*k);F=fxs*1.35*(1-.50*k);mixd=wet*1.0+M+F+am*(1-.3*k)
+def tail():
+    r=filt(np.exp(-tt(.45)*14)*noise(.45),250,3500);return r/np.sqrt((r**2).sum())
+room=lambda x,g:x+g*np.stack([fftconvolve(x[:,c],tail())[:len(x)] for c in(0,1)],1)
+fxs=room(fx,.16)[:n];am=amb[:n]*np.interp(np.arange(n)/SR,[0]+[(q) for q in(FZ,FZ+.1,CLANG,CLANG+.1,AT(43.6),AT(44.2),AT(48.),AT(48.5))]+[DUR],[1,1,.08,.08,1,1,.15,.15,1,1])[:,None]
+# ducking that follows the voice: while he speaks, music stays 16 dB and effects 13 dB under him, whatever the score does
+slow=lambda x:np.sqrt(np.convolve((x**2 if x.ndim==1 else (x**2).mean(1)),np.hanning(24000)/np.hanning(24000).sum(),'same'))+1e-6
+def under(x,db_):
+    g=np.minimum(1,10**(-db_/20)*slow(v)/slow(x));g=np.convolve(g,np.hanning(9600)/np.hanning(9600).sum(),'same')[:,None];return x*(1-k[:len(x)]*(1-g))
+M=under(mus*1.0,16);F=under(fxs*1.15,13);mixd=wet*1.0+M+F+am*(1-.3*k)
 mixd[-int(.10*SR):]*=np.linspace(1,0,int(.10*SR))[:,None]
 meter=pyln.Meter(SR)
 def master(x,target):
