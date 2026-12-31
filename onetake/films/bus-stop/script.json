@@ -1,0 +1,275 @@
+[
+ {
+  "id": "hook",
+  "who": "N",
+  "text": "She built a bus stop where no bus would ever come.",
+  "gap": 0.14,
+  "speed": 1.13
+ },
+ {
+  "id": "laugh",
+  "who": "N",
+  "text": "Everybody laughed.",
+  "gap": 0.2,
+  "speed": 1.13
+ },
+ {
+  "id": "forgot",
+  "who": "D",
+  "text": "“You forgot the bus,”",
+  "gap": 0.25,
+  "speed": 1.13
+ },
+ {
+  "id": "sd1",
+  "who": "N",
+  "text": "says Dale.",
+  "gap": 0.05,
+  "speed": 1.13
+ },
+ {
+  "id": "did",
+  "who": "R",
+  "text": "“Did I?”",
+  "gap": 0.3,
+  "speed": 1.13
+ },
+ {
+  "id": "sr1",
+  "who": "N",
+  "text": "says Rosie.",
+  "gap": 0.05,
+  "speed": 1.13
+ },
+ {
+  "id": "works",
+  "who": "N",
+  "text": "Rosie works at a nursing home in Germany.",
+  "gap": 0.25,
+  "speed": 1.13
+ },
+ {
+  "id": "vanish",
+  "who": "N",
+  "text": "And people keep vanishing.",
+  "gap": 0.14,
+  "speed": 1.13
+ },
+ {
+  "id": "dem",
+  "who": "N",
+  "text": "They have dementia.",
+  "gap": 0.25,
+  "speed": 1.13
+ },
+ {
+  "id": "walk",
+  "who": "N",
+  "text": "They walk out, trying to get home.",
+  "gap": 0.14,
+  "speed": 1.13
+ },
+ {
+  "id": "ago",
+  "who": "N",
+  "text": "A home from fifty years ago.",
+  "gap": 0.2,
+  "speed": 1.13
+ },
+ {
+  "id": "police",
+  "who": "N",
+  "text": "So the police search.",
+  "gap": 0.25,
+  "speed": 1.13
+ },
+ {
+  "id": "again",
+  "who": "N",
+  "text": "Again, and again.",
+  "gap": 0.14,
+  "speed": 1.13
+ },
+ {
+  "id": "lock",
+  "who": "D",
+  "text": "“Just lock the doors!”",
+  "gap": 0.25,
+  "speed": 1.13
+ },
+ {
+  "id": "sd2",
+  "who": "N",
+  "text": "says Dale.",
+  "gap": 0.05,
+  "speed": 1.13
+ },
+ {
+  "id": "scare",
+  "who": "N",
+  "text": "But locked doors only scare them more.",
+  "gap": 0.2,
+  "speed": 1.13
+ },
+ {
+  "id": "night",
+  "who": "N",
+  "text": "Then, one freezing night, Walter is gone.",
+  "gap": 0.45,
+  "speed": 1.05
+ },
+ {
+  "id": "park",
+  "who": "N",
+  "text": "Dale checks the park.",
+  "gap": 0.25,
+  "speed": 1.13
+ },
+ {
+  "id": "bridge",
+  "who": "N",
+  "text": "The bridge.",
+  "gap": 0.2,
+  "speed": 1.13
+ },
+ {
+  "id": "station",
+  "who": "N",
+  "text": "The train station.",
+  "gap": 0.2,
+  "speed": 1.13
+ },
+ {
+  "id": "nothing",
+  "who": "N",
+  "text": "Nothing.",
+  "gap": 0.4,
+  "speed": 1.0
+ },
+ {
+  "id": "outside",
+  "who": "N",
+  "text": "Rosie just walks outside.",
+  "gap": 0.45,
+  "speed": 1.13
+ },
+ {
+  "id": "there",
+  "who": "N",
+  "text": "And there he is.",
+  "gap": 0.9,
+  "speed": 0.98
+ },
+ {
+  "id": "sitting",
+  "who": "N",
+  "text": "Sitting at her bus stop.",
+  "gap": 0.2,
+  "speed": 1.0
+ },
+ {
+  "id": "calm",
+  "who": "N",
+  "text": "Calm.",
+  "gap": 0.2,
+  "speed": 0.9
+ },
+ {
+  "id": "why",
+  "who": "N",
+  "text": "Here’s why.",
+  "gap": 0.5,
+  "speed": 1.0
+ },
+ {
+  "id": "new",
+  "who": "N",
+  "text": "Dementia often takes new memories first.",
+  "gap": 0.2,
+  "speed": 1.13
+ },
+ {
+  "id": "old",
+  "who": "N",
+  "text": "The old ones hold on longer.",
+  "gap": 0.15,
+  "speed": 1.13
+ },
+ {
+  "id": "building",
+  "who": "N",
+  "text": "Walter forgot this building.",
+  "gap": 0.3,
+  "speed": 1.13
+ },
+ {
+  "id": "sign",
+  "who": "N",
+  "text": "But he still knows that sign.",
+  "gap": 0.12,
+  "speed": 1.13
+ },
+ {
+  "id": "wait",
+  "who": "N",
+  "text": "Wait here, and you’ll get home.",
+  "gap": 0.25,
+  "speed": 1.0
+ },
+ {
+  "id": "fades",
+  "who": "N",
+  "text": "So he waits. And slowly, the worry fades.",
+  "gap": 0.4,
+  "speed": 1.0
+ },
+ {
+  "id": "late",
+  "who": "R",
+  "text": "“Bus is late,”",
+  "gap": 0.4,
+  "speed": 1.0
+ },
+ {
+  "id": "sr2",
+  "who": "N",
+  "text": "says Rosie.",
+  "gap": 0.05,
+  "speed": 1.13
+ },
+ {
+  "id": "coffee",
+  "who": "R",
+  "text": "“Coffee?”",
+  "gap": 0.2,
+  "speed": 1.0
+ },
+ {
+  "id": "europe",
+  "who": "N",
+  "text": "Today, there are stops like this across Europe.",
+  "gap": 0.45,
+  "speed": 1.13
+ },
+ {
+  "id": "dale",
+  "who": "N",
+  "text": "Oh, and Dale?",
+  "gap": 0.35,
+  "speed": 1.13
+ },
+ {
+  "id": "when",
+  "who": "D",
+  "text": "“Rosie, when’s my bus?”",
+  "gap": 0.35,
+  "speed": 1.13
+ },
+ {
+  "id": "work",
+  "who": "R",
+  "text": "“Dale. You work here.”",
+  "gap": 0.7,
+  "speed": 0.95
+ }
+]
