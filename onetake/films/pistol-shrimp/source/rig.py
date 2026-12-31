@@ -8,7 +8,7 @@ def ik(a,h,l1,l2,pole):
 CORAL='FF7A5C';PEACH='FFB48A';CRAB='7B4FC9';CRABL='A67BE6';LOB='C8322E';CLAWC='2FA8C9'
 def eye(b,x,y,z,k,g,lid,wide,skin,brow=None,side=1,happy=1,bc='2A1420'):
     """eyeball facing +z. brow (height, angle)"""
-    r=.30*k*(1+.12*wide);b.ball(x,y,z,r,r*1.12,r*.92,'FFFDF4',.12);gx,gy=g[0]*r*.24,g[1]*r*.26;zz=r*.46*sqrt(max(.2,1-(gx/(r*.5))**2-(gy/(r*.56))**2));ps=1-.28*wide
+    r=.30*k*(1+.12*wide);b.ball(x,y,z,r,r*1.12,r*.92,'FFFDF4',.12);gx,gy=g[0]*r*.24,g[1]*r*.26;gy=min(gy,.635*r*(1-2*lid)-.03*r) if lid<.8 else gy;zz=r*.46*sqrt(max(.2,1-(gx/(r*.5))**2-(gy/(r*.56))**2));ps=1-.28*wide
     b.ball(x+gx,y+gy,z+zz-.012*k,r*.50*ps,r*.60*ps,r*.16,'1B1014');b.ball(x+gx+r*.10,y+gy+r*.14,z+zz+r*.055,r*.15,r*.17,r*.06,'FFFFFF',1.3)
     n=int(round(lim(lid)*12))
     if n>0:b.put('lid%d'%n,x,y,z,r*1.15,r*1.27,r*1.24,skin,SKIN)
