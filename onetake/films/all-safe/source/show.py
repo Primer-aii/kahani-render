@@ -35,7 +35,7 @@ GP=(-.80,12.11,-.98);GY=atan2(.80,.98)
 def gus(b,t):
     s=simtime(t)
     # 0 rest on shoulder, 1 wound up, 2 blade at rope, 3 follow through
-    q=float(key(t,[(0,0.),(1.5,.0),(1.9,.14),(2.2,.0),(T0('cut')+.15,.0),(CHOP-.22,1.),(CHOP-.06,1.05)]))
+    q=float(key(t,[(0,0.),(AT(1.5),.0),(AT(1.9),.14),(AT(2.2),.0),(T0('cut')+.15,.0),(CHOP-.22,1.),(CHOP-.06,1.05)]))
     if t>CHOP-.06:q=1.05+.95*lim((t-CHOP+.06)/.06)
     if t>CHOP:q=2+.24*(1-exp(-(t-CHOP)*22)) if t<FZ else 2.21
     if REW0<t<REW1+.05:q=2.21-.95*ramp(t,REW0,REW1)
@@ -43,7 +43,7 @@ def gus(b,t):
     if RECUT-.08<=t<CLANG:q=1.26+.98*ramp(t,RECUT-.08,RECUT+.05)
     if t>=CLANG:q=2.24-2.24*ramp(t,CLANG+.3,CLANG+1.1)
     R=AX([min(q,3)]).as_matrix()[0];hp=key(q,[(0,(-.26,.56,.36)),(1,(.27,.80,.06)),(2,(.0,.86,.40)),(3,(-.16,.66,.40))])
-    if t<4:f=dict(mouth='gap',lid=blink(t,1),brow=(.8,-.2),gaze=(.5,-.5) if 1.5<t else (.6,-.8),wide=.2)
+    if t<AT(4):f=dict(mouth='gap',lid=blink(t,1),brow=(.8,-.2),gaze=(.5,-.5) if AT(1.5)<t else (.6,-.8),wide=.2)
     elif t<CHOP-.35:f=dict(mouth='gasp',wide=.8,brow=(1.,-1.),gaze=(.7,-.7))
     elif t<CLANG:f=dict(mouth='grin',lid=.62 if t<FZ else .35,brow=(-.4,1.2),gaze=(.6,-.1))
     elif t<T0('safe'):f=dict(mouth='worry',wide=.8,brow=(1.2,-1.2),gaze=(.7,-.9))
@@ -56,19 +56,19 @@ def otis(b,t):
     P=deck(t);s=simtime(t);y=.0;hd=(0,0,0);bend=0.;lean=0.;br=.2*sin(s*2.2);jump=0.;crouch=0.;twist=0.
     H={-1:((-.40,.20+.02*sin(s*2),.06),'mitt',(0,0,0)),1:((.40,.20+.02*sin(s*2+1),.06),'mitt',(0,0,0))}   # hands on hips
     H={-1:((-.27,.10,.20),'mitt',(0,0,-.5),(-1,-.1,-.2)),1:((.27,.10,.20),'mitt',(0,0,.5),(1,-.1,-.2))}
-    if t<4.02:       # hook
-        a=ramp(t,.72,1.05)*(1-ramp(t,3.0,3.4));f=dict(mouth='smirk',lid=max(.28-.2*a,blink(t)),brow=(.25+.5*a,.5-.5*a),gaze=(.25*(1-a)-.1*a,.1+.85*a));hd=(-.05,-.30*a,.07*sin(t*2.4));y=.05
+    if t<AT(4.02):       # hook
+        a=ramp(t,AT(.72),AT(1.05))*(1-ramp(t,AT(3.0),AT(3.4)));f=dict(mouth='smirk',lid=max(.28-.2*a,blink(t)),brow=(.25+.5*a,.5-.5*a),gaze=(.25*(1-a)-.1*a,.1+.85*a));hd=(-.05,-.30*a,.07*sin(t*2.4));y=.05
         H[1]=(mix((.27,.10,.20),(.33,1.02,.16),a),'point' if a>.4 else 'mitt',(.1,0,-.1),(1,-.3,.1))
     elif t<T0('pancake'):
-        a=ramp(t,4.1,4.4)*(1-ramp(t,4.9,5.1));w=ramp(t,5.05,5.2);f=dict(mouth='grin' if t>5.05 else 'smile',lid=max(.35*w,blink(t)),brow=(.5+.5*sin(t*16)*w,.2),gaze=(-.2*a,-.9*a));hd=(-.1,.30*a,.10*w)
+        a=ramp(t,AT(4.1),AT(4.4))*(1-ramp(t,AT(4.9),AT(5.1)));w=ramp(t,AT(5.05),AT(5.2));f=dict(mouth='grin' if t>AT(5.05) else 'smile',lid=max(.35*w,blink(t)),brow=(.5+.5*sin(t*16)*w,.2),gaze=(-.2*a,-.9*a));hd=(-.1,.30*a,.10*w)
     elif t<T0('year')+.2:
-        a=ramp(t,10.45,10.75);f=merge(lips(t,'O','smirk'),lid=max(.30,blink(t)) if not(11.15<t<11.6) else (.95,.1),brow=(.35,.5),gaze=(-.6,-.7),happy=1);hd=(-.38*a,.20*a,.10*a);bend=.16*a;lean=0.
+        a=ramp(t,AT(10.45),AT(10.75));f=merge(lips(t,'O','smirk'),lid=max(.30,blink(t)) if not(AT(11.15)<t<AT(11.6)) else (.95,.1),brow=(.35,.5),gaze=(-.6,-.7),happy=1);hd=(-.38*a,.20*a,.10*a);bend=.16*a;lean=0.
         H[-1]=(mix((-.27,.10,.20),(-.30,.52,.46),a),'thumb',(.3,-.1,0),(-1,-.5,0))
-    elif t<18.3:
+    elif t<AT(18.3):
         f=dict(mouth='smile',lid=max(.2,blink(t)),brow=(.2,.2),gaze=(.5,-.4));hd=(.3,.1,0)
         if t>SNAP2:f=dict(mouth='worry',wide=.8,brow=(1,-1),gaze=(.8,-.8));hd=(.55,.2,0)
     elif t<T0('cut'):    # breath
-        a=ramp(t,W('breath',4)-.1,T0('cut')-.12);g=ramp(t,18.3,18.9);br=2.3*a;f=dict(mouth='flat' if a<.12 else 'O',mw=.75,mh=.7+.25*a,lid=max(.9*a*(a<.85),blink(t)),brow=(.2+.8*a,-.3),gaze=(0,.4*g),wide=.4*a);hd=(0,-.22*a,0);bend=-.12*a
+        a=ramp(t,W('breath',4)-.1,T0('cut')-.12);g=ramp(t,AT(18.3),AT(18.9));br=2.3*a;f=dict(mouth='flat' if a<.12 else 'O',mw=.75,mh=.7+.25*a,lid=max(.9*a*(a<.85),blink(t)),brow=(.2+.8*a,-.3),gaze=(0,.4*g),wide=.4*a);hd=(0,-.22*a,0);bend=-.12*a
         H={-1:(mix((-.27,.10,.20),(-.44,.42,.02),a),'mitt',(0,0,.4)),1:(mix((.27,.10,.20),(.44,.42,.02),a),'mitt',(0,0,-.4))}
     elif t<CHOP:
         a=ramp(t,T0('cut')-.12,T0('cut')+.06);l=lips(t,'O','grin',1.7);f=merge(l,lid=.10,brow=(-.2+.3*a,1.),gaze=(0,.7));br=2.3*(1-a);hd=(.02*sin(t*60)*amp(t),-.36*a,0);bend=.10*a;b_=ramp(t,CHOP-.25,CHOP);f['lid']=.1+.0*b_
@@ -83,7 +83,7 @@ def otis(b,t):
     elif t<T0('safe')-.08:
         a=ramp(t,T0('stops'),T0('stops')+.3);c=ramp(t,T1('stops'),T1('stops')+.2);f=dict(mouth='flat' if c<.5 else 'smile',lid=(1-.9*a,1.-.9*c),brow=(.8,-.8+.9*c),gaze=(.7*sin(t*6)*(1-c),-.5),happy=-1);hd=(.12*sin(t*6),.12,.0);crouch=.35*(1-c)
         H={-1:((-.40,.50,.26),'mitt',(0,0,.2)),1:((.40,.50,.26),'mitt',(0,0,-.2))}
-    elif t<44.4:
+    elif t<AT(44.4):
         a=ramp(t,T0('safe')-.08,T0('safe')+.3);f=merge(lips(t,'O','laugh' if t>T1('safe') else 'smile'),lid=max(.1,blink(t)) if t<T1('safe') else 1.,brow=(.7,-.1),gaze=(-.2*sin(t*2),-.35));u=t-T0('safe');hd=(-.22*sin(u*2.6),.08,.06*sin(u*3));twist=-.14*sin(u*2.6)
         H={-1:(mix((-.40,.50,.26),(-.56,.62+.05*sin(t*5),.24),a),'mitt',(0,-.3,.9)),1:(mix((.40,.50,.26),(.56,.62+.05*sin(t*5+1),.24),a),'mitt',(0,-.3,-.9))}
         if t>T1('safe'):jump=.10*abs(sin((t-T1('safe'))*7))
@@ -94,25 +94,25 @@ def shaker(b,x,y,z,az=0.):
     with b.pose(x,y,z,az=az):b.cyl(0,0,0,.12,.17,.12,'DDEBF2',METAL);b.ball(0,.09,0,.125,.10,.125,'C9D0DA',METAL);b.cyl(0,-.02,0,.125,.05,.125,'2E6FA8')
 BF=pi+.86          # Barnaby's heading in the last scene
 def barnaby(b,t):
-    late=t>44.;s=simtime(t);yaw=.38;hd=(.05,-.10,0);bend=0.;lean=0.;prop=None;hat=True;jump=0.;br=.2*sin(s*2);lift=0.
+    late=t>AT(44.);s=simtime(t);yaw=.38;hd=(.05,-.10,0);bend=0.;lean=0.;prop=None;hat=True;jump=0.;br=.2*sin(s*2);lift=0.
     H={-1:((-.27,.12,.20),'mitt',(0,0,-.5),(-1,-.1,-.2)),1:((.27,.12,.20),'mitt',(0,0,.5),(1,-.1,-.2))}
-    if t<5.6:f=dict(mouth='smirk',lid=(.4,.25),gaze=(.4,.9),brow=(.2,.4));hd=(.3,-.3,0)
+    if t<AT(5.6):f=dict(mouth='smirk',lid=(.4,.25),gaze=(.4,.9),brow=(.2,.4));hd=(.3,-.3,0)
     elif t<T0('yells')-.02:
-        a=ramp(t,5.75,6.15);k=amp(t);f=merge(lips(t,'B','grin',1.25),lid=.12,brow=(.1+.2*k,.9),gaze=(.45,.7));hd=(.16+.04*sin(t*9),-.20-.10*k,.08*sin(t*7));bend=-.05+.10*k
+        a=ramp(t,AT(5.75),AT(6.15));k=amp(t);f=merge(lips(t,'B','grin',1.25),lid=.12,brow=(.1+.2*k,.9),gaze=(.45,.7));hd=(.16+.04*sin(t*9),-.20-.10*k,.08*sin(t*7));bend=-.05+.10*k
         H[1]=(mix((.27,.12,.20),(.46,.92+.07*sin(t*13),.30),a),'point',(0,.15,-.45));H[-1]=((-.36,.62,.34),'mitt',(0,0,.3));lean=.05*sin(t*7)
     elif t<T0('eat')-.05:
         u=t-T0('yells');f=dict(mouth='laugh' if u<.75 else 'smirk',lid=1. if u<.75 else (.42,.3),brow=(.3,.2),gaze=(.4,.5));hd=(-.05,-.12+.05*sin(t*24)*(u<.75),.06);bend=.04*sin(t*24)*(u<.75)
         a=ramp(u,.55,1.0);H[1]=(mix((.40,.35,.30),(.36,1.12,.20),a),'mitt',(0,0,.1),(1,-.2,0))
-    elif t<11.3:
+    elif t<AT(11.3):
         k=amp(t);u=t-T0('eat');tap=W('eat',6);a=1-ramp(t,T1('eat')+.05,T1('eat')+.4);f=merge(lips(t,'B','smirk',1.1),lid=(.30,.2),brow=(.25+.2*k,.55),gaze=(.45,.55) if u<.7 else (.15,.15));hd=(-.04+.12*sin(u*4),-.10-.05*k,.10*sin(u*3.4));lift=.10*bump(t,tap+.05,.12)*1.3
         H[1]=((.37,1.13+lift*.9,.18),'mitt',(0,0,.1),(1,-.2,0)) if a>.05 else H[1];H[-1]=((-.30,.42+.05*sin(t*8),.40),'mitt',(0,.2,.2))
     elif t<CHOP:
         f=dict(mouth='smirk',lid=.3,gaze=(.4,.9),brow=(.2,.4));hd=(.3,-.3,0)
         if t>SNAP2:f=dict(mouth='gasp',wide=1.,brow=(1,-.6),gaze=(.9,.3));hd=(.6,-.1,0)
-    elif t<44:f=dict(mouth='gasp',wide=1.,brow=(1.2,-.8),gaze=(.4,.9));hd=(.3,-.32,0)
+    elif t<AT(44):f=dict(mouth='gasp',wide=1.,brow=(1.2,-.8),gaze=(.4,.9));hd=(.3,-.32,0)
     else:             # eating the hat
         yaw=BF;hat=False;u=t-T0('hat');ch=sin(t*11.5)
-        say=T0('salt')-.05<t<T1('salt')+.08
+        say=T0('salt')-AT(.05)<t<T1('salt')+.08
         f=dict(mouth='chewL' if ch>0 else 'chewR',lid=.42+.1*abs(ch),brow=(-.1+.25*ch*.5,-.7),gaze=(.0,-.05),squash=.05*abs(ch));hd=(.02,.05+.035*ch,.05*sin(t*5.7));bend=.02
         bite=bump(t,T0('hat')+.52,.13)
         if say:f=merge(lips(t,'B','flat'),lid=.45,brow=(.0,-.5),gaze=(0,.02));hd=(0,.0,-.03)
@@ -217,10 +217,10 @@ def rig(d,T,t):
     hop=.16*abs(sin(max(0,u)*9))*exp(-max(0,u)*4.) if u>0 else .06*f*(t>CHOP)*(1-ramp(t,REW0,REW1) if t<RECUT else ramp(t,RECUT,RECUT+1.5))
     crate(d,.76,P+hop,-.52,.74,.62,.62,.12,az=.10*hop,mark=True);barrel(d,-.76,P+hop*.7,-.50,.86);crate(d,.74,P+.62+hop*1.5,-.55,.46,.36,.42,-.25,az=-.3*hop,col='CF965A')
 def city(b,t):
-    if 43.<t<49.2:
-        cab(b,t,2.2+5.2*ramp(t,43.7,47.3))
+    if AT(43.)<t<AT(49.2):
+        cab(b,t,2.2+5.2*ramp(t,AT(43.7),AT(47.3)))
     g0=T0('cities')-.15
-    if t>g0-.05 and t<50:
+    if t>g0-.05 and t<AT(50):
         def g(i):
             u=t-g0-.75*hsh(i+600);return 0. if u<0 else (1-exp(-u*5.2)*cos(u*8.5))
         skyline(b,g)
@@ -232,23 +232,23 @@ def cam_keys():
     def e(t,eye,at,fov=50,bank=0):K.append((t,V(*eye),V(*at),fov,bank))
     up=V(0,1,0);R=V(1,0,0)
     # hook: Otis, up the arm to Gus, down the rope, reveal the drop
-    o(0,OF+R*.05,2.05,-16,-.22,44,-4);o(.85,OF+up*.02,2.75,-3,-.12,44,0);o(1.38,GF+R*-.02+up*.10,3.3,16,.0,47,4);o(2.05,GF+R*.06+up*.08,2.95,21,-.05,46,1)
-    o(2.55,(0,13.1,0),1.75,8,-.05,44,-2);o(2.95,(0,12.75,0),1.85,0,.1,46,-2);o(3.55,(0,P0+1.55,.2),4.1,-14,.55,50,0);o(3.98,(0,P0+1.45,.2),4.25,-20,.65,50,0)
-    e(4.42,(.75,P0+3.35,2.35),(-.12,P0-1.0,.95),62,5);e(4.92,(.55,P0+3.25,2.35),(-.12,P0-1.2,.95),62,3);o(5.32,OF,2.45,12,.0,43,0);o(5.68,OF,2.2,8,-.03,42,-1)
+    o(AT(0),OF+R*.05,2.05,-16,-.22,44,-4);o(AT(.85),OF+up*.02,2.75,-3,-.12,44,0);o(AT(1.38),GF+R*-.02+up*.10,3.3,16,.0,47,4);o(AT(2.05),GF+R*.06+up*.08,2.95,21,-.05,46,1)
+    o(AT(2.55),(0,13.1,0),1.75,8,-.05,44,-2);o(AT(2.95),(0,12.75,0),1.85,0,.1,46,-2);o(AT(3.55),(0,P0+1.55,.2),4.1,-14,.55,50,0);o(AT(3.98),(0,P0+1.45,.2),4.25,-20,.65,50,0)
+    e(AT(4.42),(.75,P0+3.35,2.35),(-.12,P0-1.0,.95),62,5);e(AT(4.92),(.55,P0+3.25,2.35),(-.12,P0-1.2,.95),62,3);o(AT(5.32),OF,2.45,12,.0,43,0);o(AT(5.68),OF,2.2,8,-.03,42,-1)
     # dive to Barnaby
-    o(6.16,BF_-up*.12,2.75,16,-.30,45,-5);o(6.75,BF_-up*.10,2.45,20,-.38,44,-1);o(7.42,BF_-up*.08,2.55,26,-.30,44,1);o(8.0,BF_-up*.02,2.95,37,-.1,44,2);o(8.75,BF_-up*.0,2.9,30,.0,44,0)
-    o(9.6,BF_-up*.04,2.55,18,-.10,43,-1);o(10.52,BF_+up*.0,2.35,12,-.12,43,-2)
-    o(10.98,OF+V(-.10,-.10,.1),2.55,-16,.42,45,4);o(11.62,OF+V(-.10,-.10,.1),2.3,-10,.36,44,1)
+    o(AT(6.16),BF_-up*.12,2.75,16,-.30,45,-5);o(AT(6.75),BF_-up*.10,2.45,20,-.38,44,-1);o(AT(7.42),BF_-up*.08,2.55,26,-.30,44,1);o(AT(8.0),BF_-up*.02,2.95,37,-.1,44,2);o(AT(8.75),BF_-up*.0,2.9,30,.0,44,0)
+    o(AT(9.6),BF_-up*.04,2.55,18,-.10,43,-1);o(AT(10.52),BF_+up*.0,2.35,12,-.12,43,-2)
+    o(AT(10.98),OF+V(-.10,-.10,.1),2.55,-16,.42,45,4);o(AT(11.62),OF+V(-.10,-.10,.1),2.3,-10,.36,44,1)
     # the hall, then the ordinary hoist
-    o(12.35,(0,P0-.4,0),9.4,30,1.4,60,-5);o(13.05,(.6,P0-.8,0),9.0,48,1.1,60,-3)
+    o(AT(12.35),(0,P0-.4,0),9.4,30,1.4,60,-5);o(AT(13.05),(.6,P0-.8,0),9.0,48,1.1,60,-3)
     X,Z=6.1,-1.6
-    o(13.75,(X,CR0+1.0,Z),4.6,22,.7,50,3);o(14.75,(X,CR0+.95,Z),4.2,2,.3,50,0);o(15.45,(X,8.35,Z),2.3,-6,-.25,45,-2);o(16.45,(X,8.45,Z),2.0,6,-.1,45,1)
+    o(AT(13.75),(X,CR0+1.0,Z),4.6,22,.7,50,3);o(AT(14.75),(X,CR0+.95,Z),4.2,2,.3,50,0);o(AT(15.45),(X,8.35,Z),2.3,-6,-.25,45,-2);o(AT(16.45),(X,8.45,Z),2.0,6,-.1,45,1)
     o(FALL-.12,(X,CR0+.9,Z),4.0,0,1.3,52,2);o(FALL+.12,(X,CR0+.6,Z),4.0,-2,1.3,52,2);o(FALL+.55,(X,3.9,Z),4.1,-7,1.6,54,3);o(CRASH-.02,(X,.95,Z),3.9,-14,1.25,54,2);o(CRASH+.35,(X,.75,Z),3.9,-18,.95,54,0)
     # breath, order, chop
     o(CRASH+.95,OF+up*.0,2.95,-6,-.05,45,-4);o(T0('breath')+1.2,OF-up*.10,2.6,4,-.10,44,0);o(T0('cut')-.10,OF-up*.08,2.15,8,-.14,42,1);o(T0('cut')+.25,OF+up*.10,2.05,9,-.30,46,3);o(T1('cut')+.12,OF+up*.06,2.05,9,-.32,46,2)
     o(CHOP-.10,(-.28,13.42,-.4),2.75,20,.10,48,-4);o(FZ,(-.20,13.38,-.35),2.55,17,.05,47,-2)
     # bullet time: orbit the severed rope, sink to the spring
-    o(23.45,(-.16,13.40,-.32),2.5,-6,.12,47,3);o(T1('freeze')+.10,(-.06,13.30,-.15),2.55,-27,.34,48,5);o(T0('look')+.62,(0,P0+2.35,.1),4.3,-24,.10,50,1);o(T1('look')+.12,(0,P0+2.45,.05),4.1,-13,.2,50,0)
+    o(AT(23.45),(-.16,13.40,-.32),2.5,-6,.12,47,3);o(T1('freeze')+.10,(-.06,13.30,-.15),2.55,-27,.34,48,5);o(T0('look')+.62,(0,P0+2.35,.1),4.3,-24,.10,50,1);o(T1('look')+.12,(0,P0+2.45,.05),4.1,-13,.2,50,0)
     o(W('tied',3)+.1,(0,SP+.42,0),1.95,-4,.42,46,-2);o(T1('tied'),(0,SP+.34,0),2.1,12,.38,46,0);o(W('wagon',5)+.1,(0,SP+.05,0),3.25,20,.45,55,1);o(T1('wagon'),(0,SP+.06,0),3.2,12,.40,55,0)
     o(T0('tight')+.35,(0,SP+.30,0),3.2,2,.15,56,0);o(W('bent',4),(0,SP+.06,0),3.1,-6,.30,55,0);o(W('bent',7)+.1,(1.06,SP-.20,0),1.55,-22,.22,46,-2);o(T1('bent')+.05,(1.12,SP-.20,0),1.45,-8,.16,45,0)
     o(T0('gone')+.42,(0,SP+.34,0),3.2,2,.28,56,1);o(SNAPS-.05,(0,SP+.10,0),3.15,6,.30,56,0);o(KICK+.05,(.05,SP+.0,0),3.1,0,.25,56,0)
@@ -258,37 +258,37 @@ def cam_keys():
     F=V(0,P+1.55,.36);o(T0('stops')+.25,F,2.4,-8,-.05,43,1);o(T1('stops')+.1,F,2.3,-5,-.05,43,0);o(T0('safe')+.35,F-up*.10,3.0,-17,.05,46,-2);o(T1('safe')-.1,F-up*.12,2.95,15,.12,46,2)
     # out through the open bay to Broadway, up with the car and the skyline, home again
     sx,sz=sin(SA),cos(SA);q=lambda r,y,s=0.:(sx*r+sz*s,y,sz*r-sx*s)
-    e(T0('years')+.10,(1.2,P+2.2,3.7),(-.4,P+1.0,-.5),52,3);e(43.25,(-3.6,P+.6,2.2),(-3.6,7.4,-8.),58,-6);e(43.85,(-4.5,7.75,-7.2),q(24,6.2),56,-3);e(44.35,q(14.6,7.35),q(26,5.6),54,0)
-    e(45.1,q(19.4,6.0,.5),q(26.5,5.9),50,1);e(46.05,q(20.0,7.7,-.4),q(26.5,7.6),48,-1);e(46.7,q(18.6,14.6,-.8),q(36,17.5),60,-3);e(47.25,q(17.6,20.5,-1.6),q(46,23.5),64,-1);e(47.85,q(17.8,21.0,.8),q(46,24.5),64,2)
+    e(T0('years')+.10,(1.2,P+2.2,3.7),(-.4,P+1.0,-.5),52,3);e(AT(43.25),(-3.6,P+.6,2.2),(-3.6,7.4,-8.),58,-6);e(AT(43.85),(-4.5,7.75,-7.2),q(24,6.2),56,-3);e(AT(44.35),q(14.6,7.35),q(26,5.6),54,0)
+    e(AT(45.1),q(19.4,6.0,.5),q(26.5,5.9),50,1);e(AT(46.05),q(20.0,7.7,-.4),q(26.5,7.6),48,-1);e(AT(46.7),q(18.6,14.6,-.8),q(36,17.5),60,-3);e(AT(47.25),q(17.6,20.5,-1.6),q(46,23.5),64,-1);e(AT(47.85),q(17.8,21.0,.8),q(46,24.5),64,2)
     f=V(sin(BF),0,cos(BF));fx=V(cos(BF),0,-sin(BF));G=V(BX,BY+1.50,BZ)
-    e(48.05,q(16.4,20.2,1.6),q(20,12.5,10.5),62,-5);e(48.27,q(12.2,17.6,1.0),q(3.,8.,3.),62,-7);e(48.52,(-4.9,10.2,-6.6),(-3.2,3.2,.6),58,-6);e(48.78,tuple(G+f*3.4+up*1.2-fx*.3),tuple(G-up*.05),48,4);e(49.15,tuple(G+f*2.95+up*.08-fx*.15),tuple(G-up*.08),45,0)
+    e(AT(48.05),q(16.4,20.2,1.6),q(20,12.5,10.5),62,-5);e(AT(48.27),q(12.2,17.6,1.0),q(3.,8.,3.),62,-7);e(AT(48.52),(-4.9,10.2,-6.6),(-3.2,3.2,.6),58,-6);e(AT(48.78),tuple(G+f*3.4+up*1.2-fx*.3),tuple(G-up*.05),48,4);e(AT(49.15),tuple(G+f*2.95+up*.08-fx*.15),tuple(G-up*.08),45,0)
     e(T0('salt')-.05,tuple(G+f*2.55+up*.04-fx*.02),tuple(G-up*.02),44,0);e(T1('salt'),tuple(G+f*2.30+up*.02+fx*.02),tuple(G+up*.0),43,0);e(T1('salt')+.5,tuple(G+f*3.05+up*.10-fx*.38),tuple(G-fx*.44-up*.06),46,-1);e(DUR,tuple(G+f*2.8+up*.08-fx*.34),tuple(G-fx*.42-up*.03),45,0)
     return K
 CAMERA_SPEED=2.2
-CAM=Camera(cam_keys(),CAMERA_SPEED,lock=[(FALL-.12,CRASH+.35)],calm=[(W('bent',7)-.2,T1('bent')+.05,.35),(KICK+.3,CLANG,.35),(43.2,44.5,0.),(47.9,48.9,0.),(T1('salt')+.15,DUR+1,.3)])
+CAM=Camera(cam_keys(),CAMERA_SPEED,lock=[(FALL-.12,CRASH+.35)],calm=[(W('bent',7)-.2,T1('bent')+.05,.35),(KICK+.3,CLANG,.35),(AT(43.2),AT(44.5),0.),(AT(47.9),AT(48.9),0.),(T1('salt')+.15,DUR+1,.3)])
 def camera(t):
     eye,at,fov,bank=CAM.at(t);s=shake(t);return eye+s,at+s*.8,fov,radians(bank)
 def frame(t):
     """returns (dyn batch, toon batch, crowd batch, camera, style)"""
     d,T,C=Batch(),Batch(),Batch();cam=camera(t);eye,at,fov,bank=cam;s=simtime(t)
-    out=43.6<t<48.12
-    cheer=ramp(t,T0('safe')+.25,T0('safe')+.7);gasp=1. if (SNAP2<t<19 or CHOP<t<T1('stops') or 4<t<6 or cheer>.5) else 0.
+    out=AT(43.6)<t<AT(48.12)
+    cheer=ramp(t,T0('safe')+.25,T0('safe')+.7);gasp=1. if (SNAP2<t<AT(19) or CHOP<t<T1('stops') or AT(4)<t<AT(6) or cheer>.5) else 0.
     if not out:rig(d,T,t)
-    if not(out) and t<44.4:gus(T,t)
+    if not(out) and t<AT(44.4):gus(T,t)
     if not out:otis(T,t);barnaby(T,t);crate(d,BX,0,BZ,.95,.52,.85,.2)
-    if 13.0<t<19.4:freight(d,t)
+    if AT(13)<t<AT(19.4):freight(d,t)
     else:
         b=d
-        if t<13:rope(d,(6.1,CR0+1.95,-1.6),(6.1,11.4,-1.6),.085);d.b(6.1,CR0-.08,-1.6,1.75,.12,1.35,'7A4A2A',WOOD,yaw=-.45);crate(d,6.0,CR0,-1.6,1.0,.85,.95,-.45,mark=True)
+        if t<AT(13):rope(d,(6.1,CR0+1.95,-1.6),(6.1,11.4,-1.6),.085);d.b(6.1,CR0-.08,-1.6,1.75,.12,1.35,'7A4A2A',WOOD,yaw=-.45);crate(d,6.0,CR0,-1.6,1.0,.85,.95,-.45,mark=True)
     salt_otis(T,t);city(d,t)
-    crowd(C,s,eye,gasp,cheer,.45 if t<48 else .1)
+    crowd(C,s,eye,gasp,cheer,.45 if t<AT(48) else .1)
     f=frozen(t);n=unit(eye-at);side=unit(np.cross((0,1,0),n));L0=at+n*1.5+V(0,.75,0)-side*.8
     st=dict(sun=(-.45,.85,.55),amb=tuple(V(.47,.44,.60)*(1-.12*f)),key=(.95,.72,.48),mist=.016,fog=(.66,.48,.47),rad=5.2,bank=bank,
         lamps=[(L0,V(.84,.70,.56)*(1-.1*f)),((1.05,13.3,-1.5),(1.1,.60,.22)),(at+V(1.6,.6,-1.7),V(.32,.55,.85)),((-3.0,3.4,4.6),(1.0,.55,.2)),((6.1,3.0,.8),(1.0,.55,.2)),(at-n*1.6+side*1.4+V(0,1.2,0),V(.75,.38,.14))],
         dof=.85,motion=1.-.4*f,freeze=f*.85,flash=.34*exp(-max(0,t-CHOP)*26)*(t>=CHOP)+.35*exp(-max(0,t-CLANG)*20)*(t>=CLANG)+.18*exp(-abs(t-(REW0+REW1)/2)*18),ink=.0021)
     if out:st.update(rad=16.,mist=.007,fog=(.80,.55,.50),dof=.25)
     elif np.linalg.norm(eye-at)>6:st.update(rad=9.)
-    if t>48.12:st.update(sun=(-.55,.8,-.45))
+    if t>AT(48.12):st.update(sun=(-.55,.8,-.45))
     return d,T,C,cam,st
 
 CLEARED=clear_crowd(camera,CROWD)

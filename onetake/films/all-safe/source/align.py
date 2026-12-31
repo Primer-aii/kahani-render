@@ -44,6 +44,13 @@ if r is None:raise SystemExit('ALIGN FAILED: the recording does not match script
 r=[(w,a-.3,b-.3) for w,a,b in r]
 lines=[dict(id=l['id'],who=l['who'],words=[]) for l in SC];k=0
 for i,c,s in tok:q=r[k:k+len(s)];k+=len(s);lines[i]['words'].append([c,round(max(0,q[0][1]),3),round(q[-1][2],3)])
+# snap word starts to where sound begins; a word that sits wholly in silence was not spoken: it gets no caption
+hop=int(.01*SR);en=np.sqrt(np.convolve(x**2,np.ones(480)/480,'same'))[::hop];q_=np.percentile(en,95)*.03;unheard=[]
+for l in lines:
+    for j in range(len(l['words'])-1,-1,-1):
+        w,a,b=l['words'][j];i0,i1=int(a*100),max(int(a*100)+1,int(b*100));hot=np.where(en[i0:i1]>q_)[0]
+        if len(hot)<2 and j+1<len(l['words']):n=l['words'][j+1][1];l['words'][j]=[w,round(n-.012,3),round(n-.002,3)];unheard.append(f"{w} (line {l['id']})")
+        elif len(hot) and hot[0]>5:l['words'][j][1]=round(min(a+hot[0]*.01-.03,b-.05),3)
 for l in lines:l['t0'],l['t1']=l['words'][0][1],l['words'][-1][2]
 # dramatic beats: "pause": 1.1 on a line guarantees that much air before it, by adding silence only
 add=0.;parts=[];cut=0;ins=[]
@@ -60,11 +67,12 @@ rms=lambda a,b:np.sqrt((x[int(max(0,a)*SR):max(int(a*SR)+10,int(b*SR))]**2).mean
 loud=np.sqrt((x[np.abs(x)>th]**2).mean());bad=[]
 for l in lines:
     for w,a,b in l['words']:
+        if b-a<.02:continue
         if b-a<.05 or b-a>1.3 or rms(a,b)<loud*.06:bad.append(f"{a:6.2f}-{b:5.2f} {w}  (line {l['id']})")
 dur=lines[-1]['t1']+arg('--tail',1.75);n=int(dur*SR);v=np.zeros(n);v[:min(n,len(x))]=x[:n]
 ev=np.sqrt(np.convolve(v**2,np.ones(960)/960,'same'))+1e-5;v=v*np.minimum(1,(np.percentile(ev,95)*.9/ev))**.35;v*=.89/abs(v).max()
 OUT.mkdir(exist_ok=True,parents=True);sf.write(OUT/'voice.wav',v.astype('f'),SR,subtype='PCM_16')
 json.dump(dict(duration=round(dur,3),lines=[dict(id=l['id'],t0=l['t0'],t1=l['t1'],who=l['who'],words=l['words']) for l in lines]),open(OUT/'timing.json','w'),indent=0,ensure_ascii=False)
-noise=20*np.log10(np.percentile(ev,5)/np.percentile(ev,95));rep=[f'words {len(tok)}  speech ends {lines[-1]["t1"]:.2f}s  film {dur:.2f}s  noise floor {noise:.0f} dB',f'suspicious words: {len(bad)}']+bad
+noise=20*np.log10(np.percentile(ev,5)/np.percentile(ev,95));rep=[f'words {len(tok)}  speech ends {lines[-1]["t1"]:.2f}s  film {dur:.2f}s  noise floor {noise:.0f} dB',f'suspicious words: {len(bad)}']+bad+([f'not heard, no caption: {", ".join(unheard)}'] if unheard else [])
 if dur>arg('--max',60):rep.append(f'TOO LONG: over {arg("--max",60):.0f}s. Ask the creator before trimming.')
 (OUT/'align_report.txt').write_text('\n'.join(rep));print('\n'.join(rep))

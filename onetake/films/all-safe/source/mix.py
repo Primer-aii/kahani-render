@@ -1,9 +1,10 @@
 import json,sys,numpy as np,soundfile as sf,fluidsynth,pyloudnorm as pyln
 from pathlib import Path
 from scipy.signal import butter,sosfilt,fftconvolve,resample
-SR=48000;S=Path(__file__).resolve().parent.parent/'sound';ev=json.load(open(S/'events.json'));REAL=json.load(open(S/'timing.json'));TM=json.load(open(S/'choreo.json')) if (S/'choreo.json').exists() else REAL;L={l['id']:l for l in TM['lines']};DUR=round(REAL['duration']*60)/60;n=int(DUR*SR);g=globals();g.update(ev)
+SR=48000;S=Path(__file__).resolve().parent.parent/'sound';ev=json.load(open(S/'events.json'));REAL=json.load(open(S/'timing.json'));TM=REAL;L={l['id']:l for l in TM['lines']};DUR=round(REAL['duration']*60)/60;n=int(DUR*SR);g=globals();g.update(ev)
 T0=lambda i:L[i]['t0'];T1=lambda i:L[i]['t1'];W=lambda i,j:L[i]['words'][j][1]
-CM=json.load(open(S/'clock.json'));U=lambda t:float(np.interp(t,CM['choreo'],CM['real'])) if t<=CM['choreo'][-1] else CM['real'][-1]+t-CM['choreo'][-1]     # authored seconds -> seconds in this recording
+CM=json.load(open(S/'clock.json'));AT=lambda t:float(np.interp(t,CM['choreo'],CM['real'])) if t<=CM['choreo'][-1] else CM['real'][-1]+t-CM['choreo'][-1]     # a second typed against an older recording -> this recording
+BACK=lambda t:float(np.interp(t,CM['real'],CM['choreo']))
 R=np.random.default_rng(4)
 def filt(x,lo=None,hi=None,o=2):
     if lo:x=sosfilt(butter(o,lo,'hp',fs=SR,output='sos'),x,axis=0)
@@ -20,7 +21,7 @@ def sweep(d,f0,f1,q=.5):      # time-varying band noise
     return out/(abs(out).max()+1e-9)
 fx=np.zeros((n+SR*3,2));amb=np.zeros((n+SR*3,2))
 def add(x,t,gain=1.,pan=0.,bus=None,raw=False):
-    bus=fx if bus is None else bus;i=int(max(0,t if raw else U(t))*SR);x=np.asarray(x)
+    bus=fx if bus is None else bus;i=int(max(0,t)*SR);x=np.asarray(x)
     if x.ndim==1:x=np.stack([x*np.sqrt(.5*(1-pan)),x*np.sqrt(.5*(1+pan))],1)*1.2
     m=min(len(x),len(bus)-i);bus[i:i+m]+=x[:m]*gain
 def norm(x):return x/(abs(x).max()+1e-9)
@@ -48,7 +49,7 @@ def crowd(d,kind):
 # ---------------- ambience and foley
 add(norm(crowd(8.,'murmur')),0,.085,bus=amb)
 for s in(8.,16.):add(crowd(8.3,'murmur'),s-.15,.075,bus=amb)
-add(crowd(5.,'murmur'),48.2,.06,bus=amb)
+add(crowd(5.,'murmur'),AT(48.2),.06,bus=amb)
 add(norm(filt(noise(DUR),60,320)),0,.02,bus=amb)
 sp=np.load(S/'camera_speed.npy');i=0
 while i<len(sp):                                 # a whoosh for every fast camera move
@@ -58,12 +59,12 @@ while i<len(sp):                                 # a whoosh for every fast camer
         pk=i+int(np.argmax(sp[i:j]));d=max(.38,min(.95,(j-i)/60+.28));x=np.r_[sweep(d*.55,260,1700),sweep(d*.6,1700,330)];m=len(x);x*=np.exp(-.5*((np.arange(m)/m-.5)/.19)**2);add(filt(x,120),pk/60-d*.57,.20+.16*min(1,sp[pk]/45),-.3 if (i//7)%2 else .3,raw=True);i=j
     i+=1
 def swish(t,k=.3,f=900):add(env(sweep(.24,f*.5,f*3),.08,.1),t-.12,k)
-swish(.95,.10);add(creak(.6,80),3.0,.10);add(creak(.5,70),3.75,.09);add(ding(2350,.8),5.28,.10);swish(8.2,.10);add(thud(150,.12,.8),W('eat',6)+.02,.18);swish(10.86,.12);add(ding(1980,.9),11.2,.16)
-add(creak(.7,65),13.9,.13);add(creak(.5,120),15.1,.18)
+swish(AT(.95),.10);add(creak(.6,80),AT(3.0),.10);add(creak(.5,70),AT(3.75),.09);add(ding(2350,.8),AT(5.28),.10);swish(AT(8.2),.10);add(thud(150,.12,.8),W('eat',6)+.02,.18);swish(AT(10.86),.12);add(ding(1980,.9),AT(11.2),.16)
+add(creak(.7,65),AT(13.9),.13);add(creak(.5,120),AT(15.1),.18)
 def twang(f):t=tt(.5);return norm(np.sin(2*np.pi*f*t*(1+.02*np.exp(-t*9)))*np.exp(-t*9)+.6*filt(noise(.5),900,6500)*np.exp(-t*60))
 add(twang(118),SNAP2,.62);add(knock(700),SNAP2,.25);add(crowd(.9,'gasp'),SNAP2+.16,.30)
-for k in range(4):add(creak(.12,200+40*k),16.15+k*.17,.12)
-add(twang(84),FALL,.72);t=tt(U(CRASH)-U(FALL));add(env(np.sin(2*np.pi*np.cumsum(1650*np.exp(-t*1.05))/SR)*.5+.1*np.sin(4*np.pi*np.cumsum(1650*np.exp(-t*1.05))/SR),.05,.03),FALL,.15)
+for k in range(4):add(creak(.12,200+40*k),AT(16.15)+k*.17,.12)
+add(twang(84),FALL,.72);t=tt((CRASH)-(FALL));add(env(np.sin(2*np.pi*np.cumsum(1650*np.exp(-t*1.05))/SR)*.5+.1*np.sin(4*np.pi*np.cumsum(1650*np.exp(-t*1.05))/SR),.05,.03),FALL,.15)
 add(thud(46,1.1,.8),CRASH,1.05);add(norm(filt(noise(.8),200,6500)*np.exp(-tt(.8)*8)),CRASH,.55)
 for k in range(26):add(knock(R.uniform(240,900)),CRASH+R.exponential(.16),R.uniform(.12,.42),R.uniform(-.8,.8))
 for k in range(9):add(thud(R.uniform(150,240),.1,.2),CRASH+.35+.09*k+R.uniform(0,.05),.12,R.uniform(-.7,.7))
@@ -71,8 +72,8 @@ t=tt(1.5);add(env(filt(noise(1.5),500,3200)*np.clip(t/1.3,0,1)**2*np.exp(-np.cli
 add(env(sweep(.26,300,3200),.12,.05),CHOP-.24,.42);add(thud(58,.9,1.),CHOP,1.0);add(knock(330,.3),CHOP,.8);add(twang(96),CHOP+.015,.6)
 # bullet time
 x=metal(196,3.4,.5,1.1);add(x,FZ,.17);r_=env(filt(noise(.55),3000)*np.linspace(0,1,int(.55*SR))**3,.01,.02);add(sweep(.9,3800,140),FZ-.02,.34)
-t=tt(U(CLANG)-U(FZ));drone=sum(np.sin(2*np.pi*f*t+i)*(.6+.4*np.sin(2*np.pi*.13*(i+1)*t)) for i,f in enumerate((55,82.4,110.3,164.8)));add(env(norm(drone),.5,.12),FZ,.10)
-for k in range(int((REW0-23.1)/.62)):add(knock(1250 if k%2 else 980,.06),23.1+k*.62,.10,.25*(-1)**k)
+t=tt((CLANG)-(FZ));drone=sum(np.sin(2*np.pi*f*t+i)*(.6+.4*np.sin(2*np.pi*.13*(i+1)*t)) for i,f in enumerate((55,82.4,110.3,164.8)));add(env(norm(drone),.5,.12),FZ,.10)
+for k in range(int((REW0-AT(23.1))/.62)):add(knock(1250 if k%2 else 980,.06),AT(23.1)+k*.62,.10,.25*(-1)**k)
 add(sweep(REW1-REW0+.45,280,4600)[::1],REW0-.22,.40);add(twang(130)[::-1],REW1-.5,.34);add(ding(1320,.7),REW1,.13);add(creak(.9,48),REW1+.1,.20)
 add(creak(.5,60),W('bent',2),.10);add(metal(640,.5,.6,9),W('bent',6),.16);add(metal(820,.4,.6,10),W('bent',9),.15)
 add(twang(88),RECUT,.62);add(boing(118,1.3),SNAPS,.42);add(metal(230,1.,.6,5),SNAPS+.05,.25)
@@ -81,16 +82,16 @@ add(boing(210,.4),KICK,.18);add(metal(520,.5,1.,8),TEETH,.30,.3)
 t=tt(.62);add(env(sweep(.62,180,2600)*np.linspace(.1,1,int(.62*SR))**2,.05,.01),CLANG-.62,.42)
 add(metal(148,2.4,1.3,2.),CLANG,1.0);add(metal(331,1.6,1.2,3.4),CLANG+.004,.55,.3);add(thud(42,1.2,.8),CLANG,1.15)
 for k,(a,b) in enumerate(((.30,.4),(.52,.26),(.70,.15))):add(knock(260+40*k),CLANG+a,b);add(thud(95,.2),CLANG+a,b)
-add(crowd(1.1,'gasp'),CLANG+.10,.42);add(creak(.9,58),38.5,.20);add(creak(.5,75),39.3,.10);add(ding(1480,.5),T0('stops')+.02,.07)
+add(crowd(1.1,'gasp'),CLANG+.10,.42);add(creak(.9,58),AT(38.5),.20);add(creak(.5,75),AT(39.3),.10);add(ding(1480,.5),T0('stops')+.02,.07)
 add(crowd(5.2,'cheer'),T0('safe')+.30,.27)
-t=tt(3.2);add(env(norm(filt(np.sin(2*np.pi*(58*t+9*t*t))+.4*np.sin(2*np.pi*(117*t+18*t*t))+.25*noise(3.2),50,700)),.4,.5),43.7,.11);add(ding(1568,1.3),44.32,.19);add(ding(2093,1.3),46.22,.19)
+t=tt(3.2);add(env(norm(filt(np.sin(2*np.pi*(58*t+9*t*t))+.4*np.sin(2*np.pi*(117*t+18*t*t))+.25*noise(3.2),50,700)),.4,.5),AT(43.7),.11);add(ding(1568,1.3),AT(44.32),.19);add(ding(2093,1.3),AT(46.22),.19)
 for k in range(15):add(thud(R.uniform(48,90),.35,.6),T0('cities')-.12+k*.082+R.uniform(0,.03),.34-.012*k,R.uniform(-.8,.8));add(ding(880*2**([0,2,4,7,9,12,14,16,19,21,24,26,28,31,33][k]/12),.5),T0('cities')-.1+k*.085,.035)
 def crunch(d=.16):return norm(sum(np.pad(env(filt(noise(.022),500,5200),.001,.02),(int(R.uniform(0,d-.03)*SR),0))[:int(d*SR)] if True else 0 for _ in range(0)) if False else np.sum([np.r_[np.zeros(a:=int(R.uniform(0,d)*SR)),env(filt(noise(.02),500,5200),.001,.018),np.zeros(int((d+.05)*SR)-a)][:int((d+.05)*SR)]*R.uniform(.3,1) for _ in range(11)],axis=0))
-add(ding(3100,.6),48.95,.11);add(crunch(.2),T0("hat")+.52,.95)
-for k,q in enumerate((49.24,49.48,49.72)):add(crunch(.13),q,.6-.06*k)
-add(metal(1900,.4,.4,9),51.25,.07);swish(T1('salt')+.24,.15)
+add(ding(3100,.6),AT(48.95),.11);add(crunch(.2),T0("hat")+.52,.95)
+for k,q in enumerate(map(AT,(49.24,49.48,49.72))):add(crunch(.13),q,.6-.06*k)
+add(metal(1900,.4,.4,9),AT(51.25),.07);swish(T1('salt')+.24,.15)
 for k in range(8):add(env(filt(noise(.06),4500),.004,.05),T1("salt")+.56+k*.131,.5,-.35)
-add(crunch(.14),52.42,.5);add(crunch(.12),52.64,.4)
+add(crunch(.14),AT(52.42),.5);add(crunch(.12),AT(52.64),.4)
 # ---------------- score
 fs=fluidsynth.Synth(samplerate=float(SR),gain=.55);sid=fs.sfload('/usr/share/sounds/sf2/TimGM6mb.sf2')
 fs.set_reverb(.62,.35,.8,.42)
@@ -102,6 +103,7 @@ def nt(i,t,p,d,v):
     c=9 if i=='drum' else INS[i][0];EV.append((t,1,c,int(p),int(max(1,min(127,v)))));EV.append((t+d,0,c,int(p),0))
 def seq(i,t,bt,s,v=80,leg=.9,tr=0):    # "D4:1 F4:.5 -:1"
     N_=dict(C=0,D=2,E=4,F=5,G=7,A=9,B=11)
+    L_=sum(float(w.partition(':')[2] or 1) for w in s.split())*bt;bt*=float(np.clip((AT(BACK(t)+L_)-t)/max(L_,1e-6),.85,1.35))
     for w in s.split():
         p,_,d=w.partition(':');d=float(d or 1)
         if p!='-':
@@ -109,25 +111,25 @@ def seq(i,t,bt,s,v=80,leg=.9,tr=0):    # "D4:1 F4:.5 -:1"
         t+=d*bt
     return t
 b=.30     # hook: sneaky pizzicato in D minor
-seq('bass',0,b*2,"D2 A2 D2 A2 Bb1 F2 A1 A2 D2",84,.5);seq('pizz',.0,b,"D4 A4 F4 A4 D4 A4 F4 A4 D4 Bb4 F4 Bb4 C#4 A4 E4 A4 D4",70,.5);seq('bsn',.6,b,"D3:1.5 E3:.5 F3 D3 A3:2 Ab3:1 G3:1 F3 E3 C#3:2 D3:2",74)
-nt('timp',4.1,38,1.2,70);seq('trem',4.1,1,"D3+Ab3:.85",52);seq('pizz',5.05,.16,"A4 D5 F5 A5",80,.5)
+seq('bass',AT(0),b*2,"D2 A2 D2 A2 Bb1 F2 A1 A2 D2",84,.5);seq('pizz',AT(.0),b,"D4 A4 F4 A4 D4 A4 F4 A4 D4 Bb4 F4 Bb4 C#4 A4 E4 A4 D4",70,.5);seq('bsn',AT(.6),b,"D3:1.5 E3:.5 F3 D3 A3:2 Ab3:1 G3:1 F3 E3 C#3:2 D3:2",74)
+nt('timp',AT(4.1),38,1.2,70);seq('trem',AT(4.1),1,"D3+Ab3:.85",52);seq('pizz',AT(5.05),.16,"A4 D5 F5 A5",80,.5)
 b=.29     # Barnaby: pompous oom-pah in F
-seq('tuba',6.2,b,"F2 - C2 - F2 - C2 - Bb1 - F2 - C2 - C2 - ",86,.6);seq('pizz',6.2+b,b,"A3+C4 - A3+C4 - A3+C4 - Bb3+E4 - Bb3+D4 - A3+C4 - Bb3+E4 - ",66,.5);seq('clar',6.2,b,"F4 A4 C5 A4 F4:.5 G4:.5 A4 G4 E4 D4 F4 Bb4 A4 G4 E4 F4",60,.7)
-seq('harp',10.55,.045,"C4 E4 G4 Bb4 C5 E5 G5 Bb5",66);seq('brass',10.98,.2,"F4+A4+C5:1",84);nt('drum',10.98,49,1,50)
+seq('tuba',AT(6.2),b,"F2 - C2 - F2 - C2 - Bb1 - F2 - C2 - C2 - ",86,.6);seq('pizz',AT(6.2)+b,b,"A3+C4 - A3+C4 - A3+C4 - Bb3+E4 - Bb3+D4 - A3+C4 - Bb3+E4 - ",66,.5);seq('clar',AT(6.2),b,"F4 A4 C5 A4 F4:.5 G4:.5 A4 G4 E4 D4 F4 Bb4 A4 G4 E4 F4",60,.7)
+seq('harp',AT(10.55),.045,"C4 E4 G4 Bb4 C5 E5 G5 Bb5",66);seq('brass',AT(10.98),.2,"F4+A4+C5:1",84);nt('drum',AT(10.98),49,1,50)
 b=.33     # New York, 1854: a little waltz
-seq('bass',11.75,b*3,"Bb1 Eb2 F2",84,.6);seq('str',11.75,b*3,"Bb3+D4+F4 Bb3+Eb4+G4 A3+C4+Eb4",70);seq('flute',11.75,b,"F5:2 D5 G5:2 Eb5 F5 Eb5 C5",72);seq('harp',11.75,b/2,"Bb3 D4 F4 Bb4 F4 D4 Eb4 G4 Bb4 Eb5 Bb4 G4 F4 A4 C5 Eb5 C5 A4",56);seq('horn',11.75,b*3,"D3+F3 Eb3+G3 F3+A3",66)
-seq('trem',14.8,1,"G3+Bb3:.9",56);seq('bsn',14.8,.3,"G2 Bb2 C#3",70)
+seq('bass',AT(11.75),b*3,"Bb1 Eb2 F2",84,.6);seq('str',AT(11.75),b*3,"Bb3+D4+F4 Bb3+Eb4+G4 A3+C4+Eb4",70);seq('flute',AT(11.75),b,"F5:2 D5 G5:2 Eb5 F5 Eb5 C5",72);seq('harp',AT(11.75),b/2,"Bb3 D4 F4 Bb4 F4 D4 Eb4 G4 Bb4 Eb5 Bb4 G4 F4 A4 C5 Eb5 C5 A4",56);seq('horn',AT(11.75),b*3,"D3+F3 Eb3+G3 F3+A3",66)
+seq('trem',AT(14.8),1,"G3+Bb3:.9",56);seq('bsn',AT(14.8),.3,"G2 Bb2 C#3",70)
 seq('trem',SNAP2+.02,1,"C#4+G4+Bb4:1.2",74);seq('trem',SNAP2+.3,1,"C#5+E5:.95",58);nt('timp',SNAP2,37,.8,92)
 for k in range(9):nt('trem',FALL-.05+k*.10,82-k*3,.13,86)
 nt('drum',CRASH,49,2,112);nt('drum',CRASH,35,.3,118);nt('timp',CRASH,36,1,112);seq('bones',CRASH,1,"C2+F#2:.5",96)
 # circus drum roll to the order
 t=T0('breath')+.05;e=T0('cut')-.06;k=0
 while t<e:u=(t-T0('breath'))/(e-T0('breath'));nt('drum',t,38,.05,34+62*u+(k%2)*5);t+=.052;k+=1
-for k in range(8):nt('timp',T0('breath')+.1+k*.29,38 if k%2==0 else 45,.25,46+k*7)
+for k in range(int((T0('cut')-T0('breath')-.15)/.29)):nt('timp',T0('breath')+.1+k*.29,38 if k%2==0 else 45,.25,46+k*7)
 seq('trem',T0('breath'),1,"D3+A3:2.45",48);seq('trem',T0('breath')+1.2,1,"F4+A4:1.25",62)
 nt('timp',CHOP,33,2,120);nt('drum',CHOP,57,2.,86);seq('bones',CHOP,1,"D2+Eb2:.35",92)
 b=.62     # frozen: celesta clockwork
-seq('cel',23.1,b/2,"D5 A5 F5 E5 D5 A5 G#5 F5 D5 Bb5 A5 F5 E5 D5 C#5 E5 D5 F5",62);seq('harp',23.1,b*2,"D3+A3 Bb2+F3 G2+D3 A2+E3 D3",58);seq('str',24.05,b*4,"F4+A4 G4+Bb4",38)
+seq('cel',AT(23.1),b/2,"D5 A5 F5 E5 D5 A5 G#5 F5 D5 Bb5 A5 F5 E5 D5 C#5 E5 D5 F5",62);seq('harp',AT(23.1),b*2,"D3+A3 Bb2+F3 G2+D3 A2+E3 D3",58);seq('str',AT(24.05),b*4,"F4+A4 G4+Bb4",38)
 b=.27     # tight: poised pizzicato; gone: the machine wakes
 seq('pizz',REW1,b,"D4 F4 A4 D5 A4 F4 D4 F4 Bb4 D5 Bb4 F4 E4 G4",68,.5);seq('bass',REW1,b*2,"D2 D2 D2 Bb1 Bb1 A1 A1",80,.5);seq('flute',REW1+.27,b,"A5:2 F5 G5:2 E5 F5:3 D5 C#5:2",54);seq('str',REW1,b*7,"D4+F4 D4+E4",46)
 t=SNAPS-.1;k=0;ar=[50,57,62,65,69,65,62,57]
@@ -137,30 +139,31 @@ while t<CLANG-.10:
     t+=.135-.035*u;k+=1
 seq('horn',KICK,1,"D3+A3:.6 F3+Bb3:.6 G#3+B3:.75",88);seq('brass',TEETH-.1,1,"D4+G#4:.55 E4+Bb4:.5",92)
 nt('drum',CLANG,49,2.5,120);nt('timp',CLANG,38,1.6,124);seq('bones',CLANG,1,"D2+A2:.5",110);seq('brass',CLANG,1,"D4+F4+A4:.35",104)
-seq('pizz',38.0,.36,"D4 - C#4 -",58,.5);seq('bsn',39.42,.3,"A3 D3:1.5",62)       # near silence: he drops, he stops
+seq('pizz',AT(38.0),.36,"D4 - C#4 -",58,.5);seq('bsn',AT(39.42),.3,"A3 D3:1.5",62)       # near silence: he drops, he stops
 seq('harp',T0('safe'),.09,"D4 F#4 A4 D5 F#5 A5 D6",66);seq('str',T0('safe'),1,"D4+F#4+A4:1.75",62);seq('horn',T0('safe')+.3,1,"A3+D4:1.4",66)
-b=.262;t=42.42      # triumph in D major, climbing key by key with the skyline
+b=.262;t=AT(42.42)      # triumph in D major, climbing key by key with the skyline
 seq('brass',t,b,"D5:1.5 A4:.5 D5 F#5 A5:3 F#5 G5:1.5 F#5:.5 E5 D5 B4:2 E5 F#5 G5:2 A5 B5:2 D6:3",86,.92);seq('str',t,b*4,"D4+F#4+A4 D4+F#4+A4 G4+B4+D5 E4+G4+B4 A4+C#5+E5",82);seq('horn',t,b*4,"D3+A3 F#3+D4 G3+D4 E3+B3 A3+E4",80);seq('tuba',t,b*2,"D2 A1 D2 F#2 G2 D2 E2 B1 A1 A2",92,.7)
 seq('harp',t,b/2,"D4 F#4 A4 D5 F#5 D5 A4 F#4 "*2+"G4 B4 D5 G5 B5 G5 D5 B4 E4 G4 B4 E5 G5 E5 B4 G4 A4 C#5 E5 A5 C#6 E6 A6",52)
-for k in range(20):nt('drum',t+k*b,38 if k%2 else 35,.1,56+k*1.6)
-nt('drum',t,49,2,96);nt('drum',t+16*b,57,1.6,86);seq('brass',47.68,1,"D5+F#5+A5:.28",96);nt('drum',47.68,49,.6,90)
-seq('bsn',48.28,.21,"D3 F3 G#3 A3:1.6",82);seq('pizz',48.28,.21,"D4 - G#4 A4",66,.5);seq('tuba',48.95,.3,"D2",78)
+kb=(AT(42.42+20*b)-t)/20
+for k in range(20):nt('drum',t+k*kb,38 if k%2 else 35,.1,56+k*1.6)
+nt('drum',t,49,2,96);nt('drum',t+16*kb,57,1.6,86);seq('brass',AT(47.68),1,"D5+F#5+A5:.28",96);nt('drum',AT(47.68),49,.6,90)
+seq('bsn',AT(48.28),.21,"D3 F3 G#3 A3:1.6",82);seq('pizz',AT(48.28),.21,"D4 - G#4 A4",66,.5);seq('tuba',AT(48.95),.3,"D2",78)
 seq('tuba',T1('salt')+.14,.17,"A1 - D2",96,.6);nt('drum',T1('salt')+.14,38,.1,84);nt('drum',T1('salt')+.31,38,.1,70);nt('drum',T1('salt')+.48,49,.7,72)
 b=.15;t=T1('salt')+.62;seq('pizz',t,b,"D4+D5 F4+F5 A4+A5 G#4+G#5 A4+A5 - - D4+F#4+D5",92,.6);seq('bsn',t,b,"D3 F3 A3 G#3 A3 - - D3",78,.7);seq('glock',t+7*b,b,"D6+A6:2",74)
 EV.sort(key=lambda e:(e[0],e[1]));mus=[];cur=0
 for tm,on,c,p,v in EV:
-    k=int(max(0,U(tm))*SR)
+    k=int(max(0,(tm))*SR)
     if k>cur:mus.append(fs.get_samples(k-cur).reshape(-1,2));cur=k
     fs.noteon(c,p,v) if on else fs.noteoff(c,p)
 mus.append(fs.get_samples(n+SR-cur).reshape(-1,2));mus=np.concatenate(mus)[:n].astype('f')/32768;mus=mus/abs(mus).max()
-gate=lambda a,b_,k:np.interp(np.arange(n)/SR,[U(a)-.04,U(a),U(b_),U(b_)+.02],[1,k,k,1])[:,None]
-mus=mus*gate(T0('cut')-.03,CHOP-.01,.0)*gate(CLANG+.55,37.98,.35)
+gate=lambda a,b_,k:np.interp(np.arange(n)/SR,[(a)-.04,(a),(b_),(b_)+.02],[1,k,k,1])[:,None]
+mus=mus*gate(T0('cut')-.03,CHOP-.01,.0)*gate(CLANG+.55,T0('drops'),.35)
 # ---------------- mix
 v,sr=sf.read(S/'voice.wav');v=np.pad(v,(0,max(0,n-len(v))))[:n]
 ir=np.exp(-tt(.5)*11)*noise(.5)*.03;ir[0]=1;wet=fftconvolve(v,ir)[:n];wet=np.stack([wet,wet],1)
 e=np.sqrt(np.convolve(v**2,np.ones(2400)/2400,'same'));k=np.clip(e/.05,0,1);k=np.maximum(k,np.r_[k[4800:],np.zeros(4800)]);k=np.convolve(k,np.hanning(7200)/np.hanning(7200).sum(),'same')[:,None]
 room=lambda x,g:x+g*np.stack([fftconvolve(x[:,c],np.exp(-tt(1.)*5)*noise(1.)*.02)[:len(x)] for c in(0,1)],1)
-fxs=room(fx,.9)[:n];am=amb[:n]*np.interp(np.arange(n)/SR,[0]+[U(q) for q in(FZ,FZ+.1,CLANG,CLANG+.1,43.6,44.2,48.,48.5)]+[DUR],[1,1,.08,.08,1,1,.15,.15,1,1])[:,None]
+fxs=room(fx,.9)[:n];am=amb[:n]*np.interp(np.arange(n)/SR,[0]+[(q) for q in(FZ,FZ+.1,CLANG,CLANG+.1,AT(43.6),AT(44.2),AT(48.),AT(48.5))]+[DUR],[1,1,.08,.08,1,1,.15,.15,1,1])[:,None]
 M=mus*.95*(1-.55*k);F=fxs*1.35*(1-.50*k);mixd=wet*1.0+M+F+am*(1-.3*k)
 mixd[-int(.10*SR):]*=np.linspace(1,0,int(.10*SR))[:,None]
 meter=pyln.Meter(SR)
