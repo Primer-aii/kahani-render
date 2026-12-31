@@ -62,7 +62,8 @@ def busstop(b,T,t,snow=0.,drop=0.,shelter=True,pole=True):
             if snow:T.ball(0,3.19,0,.5,.20*snow,.2,'F6FAFF',CLOTH)
 def snowground(b,k):
     if k<=0:return
-    b.cyl(0,-.10+.03*k,0,300,.20,300,'E6EEFA',0);b.b(0,.035,7.0,260,.03,4.2,'C9D3E6',0)
+    L=lambda a,c:''.join('%02X'%int(round(int(a[i:i+2],16)*(1-min(1,k*1.15))+int(c[i:i+2],16)*min(1,k*1.15))) for i in(0,2,4))      # it whitens and melts, it never pops
+    b.cyl(0,-.085+.015*k,0,300,.20,300,L('7DB257','E6EEFA'),0);b.b(0,.035,7.0,260,.03,4.2,L('5B5F72','C9D3E6'),0)
     for i in range(30):b.ball(-9+18*hsh(i),.0,-4.+7*hsh(i+40),1.6+hsh(i),.16*k,1.,'F2F7FF',0)
     for x in(-6.9,-4,2.4,4.2,6.7):
         for q in range(3):b.ball(x+.5*q-.4,.80,-5.15,.70,.34*k,.6,'F6FAFF',CLOTH)

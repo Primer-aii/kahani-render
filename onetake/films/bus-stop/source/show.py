@@ -3,7 +3,7 @@ from world import *
 from core import *
 from core import _C,_R
 PLANT=T0('hook')+.62;LAUGH=T0('laugh')-.05;DUSK=T1('scare')+.08;DAY2=T0('europe')-.20
-VAN=[W('vanish',1),W('vanish',3)-.12,W('vanish',3)+.22];GOLD0=T0('ago')-.15
+VAN=[W('vanish',1),W('vanish',3)-.12,W('vanish',3)+.22];GOLD0=T0('ago')-.15;SW=T1('sr1')+.44
 CAR=[T0('police')-.10,T0('again')-.12,W('again',2)-.12];LOCK0=T0('lock')-.02;SHOCK=W('night',4)+.05
 PK,BRG,STN,NOTH=T0('park')+.28,T0('bridge')-.05,T0('station')+.08,T0('nothing')-.10
 OUT=T0('outside')-.22;REV=T0('there')-.05;IN=T0('why')-.12;NEW0=W('new',3);NEW1=T1('new')+.45;OLD=W('old',1)-.05;BLD=W('building',3)+.12;SGN=W('sign',5)
@@ -15,7 +15,7 @@ def night(t):
     if t<DUSK:return 0.
     if t<DAWN0:return ramp(t,DUSK,DUSK+.35)
     return 1-ramp(t,DAWN0,DAWN1+.6)
-def snowk(t):return ramp(t,DUSK+.05,DUSK+.4)*(1-ramp(t,DAY2,DAY2+.3))
+def snowk(t):return ramp(t,DUSK+.05,DUSK+.4)*(1-ramp(t,DAY2,DAY2+.55))
 def shake(t):
     a=0.
     for c,k,d in((PLANT,.05,10.),(PLANT+.62,.04,10.),(SHOCK,.03,9.),(TURN+.65,.012,9.)):
@@ -55,7 +55,7 @@ def mug(b,s_,col='FFFFFF'):
 # ---- Rosie
 def rosie(t):
     br=.2*sin(t*2.1);f=dict(mouth='smile',lid=max(.2,blink(t,1)),brow=(.3,.1),gaze=(0,.05));p=dict(face=f,breath=br)
-    if t<T0('works')-.25:              # she plants the sign, they laugh, she does not mind
+    if t<SW:              # she plants the sign, they laugh, she does not mind
         p.update(pos=(2.05,0,1.35),yaw=-.75,head=(.35,0,0))
         if t<PLANT+1.25:
             u=[PLANT,PLANT+.62];s_=max([exp(-((t-c)/.10)**2) for c in u]);up=max([ramp(t,c-.42,c-.16)*(t<c)+(1-ramp(t,c,c+.05))*(t>=c)*(t<c+.05) for c in u]);h=V(-.10,.62+.62*up,.44-.12*up)
@@ -84,14 +84,14 @@ def rosie(t):
 # ---- Dale
 def dale(t):
     br=.2*sin(t*2.2);f=dict(mouth='smirk',lid=max(.3,blink(t)),brow=(.35,.4),gaze=(0,0));p=dict(face=f,breath=br)
-    if t<T0('works')-.2:
+    if t<SW:
         p.update(pos=(.62,0,1.15),yaw=.80,head=(-.42,0,0))
         if t<LAUGH:f.update(mouth='flat',brow=(.9,-.2),gaze=(.5,.45),lid=max(.15,blink(t)));p['head']=(-.35,-.12,.14);p['hands']={1:((.16,.66,.30),(0,.3,-.4),(1,-.6,0)),-1:REST[-1]}
         elif t<T0('forgot')-.02:u=t-LAUGH;p.update(bend=.10+.14*sin(u*19),head=(-.35,-.22+.12*sin(u*19),.1),hands={-1:((-.16,.18,.34),(0,.4,0)),1:((.50,.52+.05*sin(u*19),.40),(0,0,-.4))});f.update(mouth='laugh',lid=1.,brow=(.7,.2))
         elif t<T1('sd1')+.2:k=amp(t);p['face']=merge(lips(t,'D','grin',1.2),lid=max(.2,blink(t)),brow=(.7,.3),gaze=(-.1,.05) if t>T1('forgot') else (.45,.1));p.update(head=(-.45,-.08-.05*k,.10*sin(t*7)),hands={1:((.46,.60+.05*sin(t*12),.42),(0,0,-.3)),-1:((-.42,.36,.22),(0,0,.3))},lean=.06)
         else:f.update(mouth='smirk' if t<T1('did')+.3 else 'flat',brow=(.2,.5) if t<T1('did')+.3 else (.8,-.4),gaze=(.55,.05),lid=max(.25,blink(t)));p['head']=(-.20,0,.12)
         return p
-    if LOCK0-.55<t<DUSK+.25:            # locks everything
+    if LOCK0-.55<t<DUSK+.60:            # locks everything
         k=amp(t) if t<T1('lock')+.1 else 0;p.update(pos=(1.12,.16,-4.75),yaw=-.35,head=(.10,-.05-.05*k,.06*sin(t*6)),hands={-1:((-.52,.62+.06*sin(t*14),.12),(0,0,.5)),1:((.36,.30,.30),(0,0,-.2))},twist=.2)
         p['face']=merge(lips(t,'D','grin',1.25),lid=max(.15,blink(t)),brow=(.5,.6),gaze=(0,.05))
         if t>T0('scare')-.1:q=ramp(t,W('scare',4),W('scare',4)+.25);p['face']=dict(mouth='smirk' if q<.4 else 'worry',lid=blink(t)*.9,brow=(.5+.4*q,.4-1.4*q),gaze=(-.55*q,0),wide=.4*q);p.update(head=(-.75*q+.1,0,0),hands=REST)
@@ -120,11 +120,11 @@ def dale(t):
 def walter(t):
     br=.15*sin(t*1.7);f=dict(mouth='flat',lid=max(.3,blink(t,2)),brow=(.2,-.4),gaze=(0,0));p=dict(face=f,breath=br)
     if t<VAN[0]+.0:
-        if t<T0('works')-.3:return None
+        if t<SW:return None
         p.update(pos=(-2.75,-.04,-3.55),yaw=.2,sit=True,feet=SIT,head=(.05,0,.05*sin(t*1.5)));f['mouth']='smile';return p
     if T0('dem')-.25<t<CAR[0]+.1:         # off home, suitcase in hand
         u=lim((t-T0('dem')+.25)/(CAR[0]-T0('dem')+.2));p.update(pos=(-1.0-5.6*u,0,1.7+.5*u),yaw=-1.10,head=(.55-.5*ramp(t,T0('walk')+.5,GOLD0+.2),-.02-.22*ramp(t,GOLD0-.1,GOLD0+.3),0),feet=walk(t,6.5,.2),hands={1:((.34,-.02,.10),(0,0,0)),-1:((-.34,.12,.14+.12*sin(t*6.5)),(0,0,0))},_case=1);f.update(mouth='smile',lid=max(.15,blink(t,2)),brow=(.6,-.7),gaze=(-.1,.2));return p
-    if LOCK0-.4<t<DUSK+.25:              # behind the bars
+    if LOCK0-.4<t<DUSK+.60:              # behind the bars
         q=ramp(t,W('scare',1)-.1,W('scare',2));p.update(pos=(-2.75,.52,DZ+.04),yaw=.10,head=(.05*sin(t*11)*q,.02,0),hands={-1:((-.36,.62+.05*sin(t*17)*q,.40),(0,0,0)),1:((.36,.62-.05*sin(t*17)*q,.40),(0,0,0))});f.update(mouth='flat' if q<.3 else 'worry',wide=.8*q,lid=blink(t,2)*.8,brow=(.4+.7*q,-1.2),gaze=(.35*sin(t*7)*q,0));return p
     if REV-.45<t<IN+1.2 or BACK-.3<t<DAY2+.4:
         g=ramp(t,GIVE+.12,GIVE+.45);calm=ramp(t,DAWN0,DAWN1);p.update(pos=(S[0]+.42,-.05,S[2]-.02),yaw=.02,sit=True,feet=SIT,head=(-.05-.42*ramp(t,T0('late'),T0('late')+.3),.02,.03*sin(t*1.3)),hands={-1:(tuple(mix((-.17,.05,.36),(-.12,.26,.40),g)),(0,.3,0)),1:(tuple(mix((.17,.05,.36),(.14,.26,.40),g)),(0,.3,0))})
@@ -137,12 +137,12 @@ def act(d,T,C,t):
     if t<IN+1.5 or t>BACK-.4:
         drop=.34*(1-.55*ramp(t,PLANT-.01,PLANT+.05)-.45*ramp(t,PLANT+.61,PLANT+.67)) if t<3 else 0.
         with d.pose(*S),T.pose(*S):busstop(d,T,t,sn,drop,pole=True)
-        op=ramp(t,OUT,OUT+.3)*(1-ramp(t,IN,IN+.2));lk=max(0,(t-LOCK0)/.12) if LOCK0<t<DUSK+.3 else 0.;door(d,T,op,lk,t);bay(d)
+        op=ramp(t,OUT,OUT+.3)*(1-ramp(t,IN,IN+.2));lk=max(0,(t-LOCK0)/.12) if LOCK0<t<DUSK+.6 else 0.;door(d,T,op,lk,t);bay(d)
         if lk:bars(d,ramp(t,LOCK0+.2,LOCK0+.45))
-    if t<T0('works')-.1:
+    if t<SW:
         for i,(x,z) in enumerate(LX):m=LAUGH<t<T0('did');extra(C,i+3,x,z,atan2(1.6-x,1.6-z),t,1. if m else 0.,0.,.05+.12*sin(t*17+i)*m)
     # the three on the porch bench
-    if T0('works')-.35<t<T0('dem')+.6:
+    if SW<t<T0('dem')+.6:
         d.b(-2.75,.42,-3.55,2.7,.08,.5,'C98A50',WOOD)
         for s_ in(-1,1):d.b(-2.75+s_*1.1,.2,-3.55,.1,.4,.4,NAVY,METAL)
         for i,x in enumerate((-3.55,-1.95)):
@@ -151,13 +151,13 @@ def act(d,T,C,t):
             v=t-VAN[i]
             if 0<=v<.6:
                 for j in range(12):a=j*2.4;r=.15+.75*(1-exp(-v*7))*(.4+.6*hsh(j));d.ball(x+r*cos(a),1.0+r*sin(a)*.9+.3*v,-3.3,*(3*[.80*(1-v/.6)*(.5+.5*hsh(j+3))]),'FFFFFF',.55)
-    r=draw(T,'R',rosie,t,(T0('works')-.25,T0('dem')+.2,OUT-.1,IN+.5,COF,DAY2+.4,HOME2)) if rosie(t) else None
+    r=draw(T,'R',rosie,t,(SW,T0('dem')+.2,OUT-.1,IN+.5,COF,DAY2+.4,HOME2)) if rosie(t) else None
     if r:
         w=lambda *q:_w(r,q)
         if r.get('_ham'):h=np.mean([r['hands'][s_][0] for s_ in(-1,1)],0);up=lim((h[1]-.62)/.62);a=w(*(h+V(0,-.05,.02)));z=w(*(h+V(-.02,.10+.40*up,.46*(1-up)-.10*up)));rod(T,a,z,.05,'B5764A',WOOD);R=unit(z-a);sd=unit(np.cross(R,(0,1,.01)));rod(T,z-np.cross(R,sd)*.17,z+np.cross(R,sd)*.17,.20,RED,METAL)
         if r.get('_mugs'):
             for s_ in((-1,1) if t<GIVE+.42 else (-1,)):cup(d,T,w(*(np.array(r['hands'][s_][0])+V(0,.13,.10))),t)
-    e=draw(T,'D',dale,t,(T0('works')-.2,LOCK0-.55,DUSK+.25,SHOCK-.42,SHOCK,PK-.45,BRG-.18,STN-.22,NOTH-.15,OUT-.02,HOME2)) if dale(t) else None
+    e=draw(T,'D',dale,t,(SW,LOCK0-.55,DUSK+.60,SHOCK-.42,SHOCK,PK-.45,BRG-.18,STN-.22,NOTH-.15,OUT-.02,HOME2)) if dale(t) else None
     if e and e.get('_torch'):
         h=np.array(e['hands'][1][0]);a=_w(e,h+V(0,.03,.0));z=_w(e,h+V(-.02,.02,.30));rod(T,a,z,.09,NAVY,METAL);rod(T,a+(z-a)*.8,z,.14,YEL,METAL,r2=.16)
         if e['_torch']==1:n=unit(z-a);[d.ball(*(z+n*(.10+.05*i)),*(3*[.15-.012*i]),'FFF6C8',2.4-.3*i) for i in range(4)]
@@ -167,7 +167,7 @@ def act(d,T,C,t):
         for i in range(3):u=(i+1)/4;P=[mix(c+V(1.05,2.30,-.45),c+V(.28+.10*j,1.55-.03*j,-.05),u) for j in range(7)];[rod(d,a,b_,.010,'FFFFFF',.4,caps=False) for a,b_ in zip(P,P[1:])]
         T.ball(*(c+V(.42,1.84+.03*sin(t*3),.08)),.10,.10,.10,'2A1420');[T.ball(*(c+V(.42+s_*.02,1.86+.03*sin(t*3),.13)),.03,.03,.02,'FFFFFF',.6) for s_ in(-1,1)]
         for i in range(3):T.cyl(S[0]-1.05+.16*(i%2),.09+0*i,S[2]+.35+.14*i,.15,.18,.15,'FFFFFF',CLOTH)
-    g=draw(T,'M',walter,t,(VAN[0],T0('dem')-.25,CAR[0]+.1,LOCK0-.4,DUSK+.25,REV-.45,IN+1.2,BACK-.3)) if walter(t) else None
+    g=draw(T,'M',walter,t,(VAN[0],T0('dem')-.25,CAR[0]+.1,LOCK0-.4,DUSK+.60,REV-.45,IN+1.2,BACK-.3)) if walter(t) else None
     if g and g.get('_case'):h=np.array(g['hands'][1][0]);suitcase(T,_w(g,h+V(.02,-.24,0)),g['yaw'])
     if g and (REV-.45<t<IN+1.2 or t>BACK-.3):
         suitcase(T,V(S[0]+1.02,.24,S[2]+.30),1.57)
@@ -196,6 +196,7 @@ def cam_keys():
     o(0,SG-up*.28,1.55,-14,-.25,46,-4);o(.55,SG-up*.40,1.8,6,-.45,48,1);o(1.55,V(1.7,1.75,1.1),3.9,14,.25,50,0);o(2.7,V(1.9,1.9,.2),7.0,6,.7,54,2);o(T0('laugh')+.45,V(1.4,1.45,.8),5.2,-8,.15,52,-2)
     o(T0('forgot')+.40,DF+V(.12,-.10,0),2.35,-4,.0,45,2);o(T1('sd1')-.05,DF+V(.10,-.08,0),2.15,8,.02,44,0);o(T0('did')+.08,RF+V(-.02,-.08,0),2.15,-16,.0,44,-2);o(T1('sr1'),RF+V(0,-.06,0),1.95,-4,.02,43,0)
     # Linden House
+    o(SW,SG+up*.16,1.18,-8,-.10,46,-3)
     o(T0('works')+.75,V(0,2.9,-5.4),10.4,10,.2,54,-3);o(W('works',5),V(-.2,2.7,-5.2),8.6,-2,.0,54,1);o(T0('vanish')+.12,V(-2.6,1.05,-3.6),4.9,-6,.25,50,2);o(T1('vanish')-.1,V(-2.6,1.05,-3.6),4.4,6,.15,50,0)
     # Walter sets off for a house that is not there any more
     o(T0('dem')+.42,V(-1.9,1.25,1.85),3.0,-14,.10,47,-2);o(T0('walk')+.35,V(-3.1,1.25,1.95),2.9,4,.10,47,1);o(T1('walk')-.08,V(-4.75,1.40,2.05),4.3,16,-.05,50,0)
@@ -227,7 +228,7 @@ CAM=Camera(cam_keys(),CAMERA_SPEED,calm=[(T0('there'),T1('calm')+.1,.45),(NEW0,T
 def camera(t):
     eye,at,fov,bank=CAM.at(t);s=shake(t)*min(1,np.linalg.norm(eye-at)/2.4);return eye+s,at+s*.8,fov,radians(bank)
 def frame(t):
-    d,T,C=Batch(),Batch(),Batch();cam=camera(t);eye,at,fov,bank=cam;n=night(t);sn=snowk(t);mem=IN+.1<t<BACK+.3;act(d,T,C,t)
+    d,T,C=Batch(),Batch(),Batch();cam=camera(t);eye,at,fov,bank=cam;n=night(t);sn=snowk(t);mem=IN-.15<t<BACK+.3;act(d,T,C,t)
     if GOLD0-.9<t<CAR[0]+.35:dream(d,t,.2+.8*ramp(t,GOLD0-.8,GOLD0+.2))
     if CAR[0]-.4<t<LOCK0-.02:
         for i,(c,dr) in enumerate(zip(CAR,(1,-1,1))):
