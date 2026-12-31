@@ -1,0 +1,152 @@
+[
+ {
+  "id": "hook",
+  "who": "N",
+  "text": "This guy is about to be caught by a steel ball the size of a marble."
+ },
+ {
+  "id": "broken",
+  "who": "D",
+  "text": "“This belt is broken!”"
+ },
+ {
+  "id": "says",
+  "who": "N",
+  "text": "says Dale."
+ },
+ {
+  "id": "slides",
+  "who": "D",
+  "text": "“It slides right out.”"
+ },
+ {
+  "id": "bet",
+  "who": "D",
+  "text": "“If it holds me, I’ll wear it to my wedding!”"
+ },
+ {
+  "id": "deal",
+  "who": "R",
+  "text": "“Deal,”"
+ },
+ {
+  "id": "rosie",
+  "who": "N",
+  "text": "says Rosie."
+ },
+ {
+  "id": "ride",
+  "who": "N",
+  "text": "This ride is called the Convincer."
+ },
+ {
+  "id": "five",
+  "who": "N",
+  "text": "Five miles an hour. Sounds slow."
+ },
+ {
+  "id": "melon",
+  "who": "N",
+  "text": "The watermelon went first.",
+  "pause": 0.3
+ },
+ {
+  "id": "nobelt",
+  "who": "N",
+  "text": "No belt."
+ },
+ {
+  "id": "turn",
+  "who": "N",
+  "text": "Now it’s Dale’s turn."
+ },
+ {
+  "id": "count",
+  "who": "N",
+  "text": "Three, two, one!"
+ },
+ {
+  "id": "freeze",
+  "who": "N",
+  "text": "Now freeze.",
+  "pause": 1.0
+ },
+ {
+  "id": "look",
+  "who": "N",
+  "text": "Look inside the reel by his hip."
+ },
+ {
+  "id": "ball",
+  "who": "N",
+  "text": "See that ball, sitting in a tiny cup?"
+ },
+ {
+  "id": "smooth",
+  "who": "N",
+  "text": "Smooth ride?"
+ },
+ {
+  "id": "free",
+  "who": "N",
+  "text": "The ball stays put, and the belt slides free."
+ },
+ {
+  "id": "sudden",
+  "who": "N",
+  "text": "Sudden stop?"
+ },
+ {
+  "id": "rolls",
+  "who": "N",
+  "text": "The sled stops, but the ball keeps rolling."
+ },
+ {
+  "id": "climbs",
+  "who": "N",
+  "text": "It climbs the cup, lifts a little lever, and jams it into a toothed wheel."
+ },
+ {
+  "id": "click",
+  "who": "N",
+  "text": "Click! The belt locks."
+ },
+ {
+  "id": "just",
+  "who": "N",
+  "text": "No battery. No computer. Just a ball."
+ },
+ {
+  "id": "stops",
+  "who": "N",
+  "text": "And Dale stops, inches from the wall.",
+  "pause": 0.4
+ },
+ {
+  "id": "hill",
+  "who": "N",
+  "text": "That’s also why your belt can lock on a steep hill."
+ },
+ {
+  "id": "thinks",
+  "who": "N",
+  "text": "The ball thinks you’re crashing."
+ },
+ {
+  "id": "wedding",
+  "who": "N",
+  "text": "Oh, and the wedding?",
+  "pause": 0.4
+ },
+ {
+  "id": "ido",
+  "who": "D",
+  "text": "“I do.”"
+ },
+ {
+  "id": "nice",
+  "who": "R",
+  "text": "“Nice belt.”",
+  "pause": 0.9
+ }
+]

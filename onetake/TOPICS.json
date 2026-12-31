@@ -11,5 +11,12 @@
   "mechanism": "wagon spring safety brake",
   "date": "2026-12-30",
   "pillar": "history"
+ },
+ {
+  "slug": "seat-belt-ball",
+  "topic": "Why a seat belt locks: the steel ball in the reel (Seat Belt Convincer ride)",
+  "mechanism": "inertia ball climbs cup, lifts pawl into ratchet wheel",
+  "pillar": "how it works",
+  "date": "2026-12-31"
  }
 ]
