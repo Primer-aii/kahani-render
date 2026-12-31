@@ -167,7 +167,7 @@ def niyam_card(L,W=1150,H=440):
 # ------------------------------------------------------------------ poses
 def jhuk(t=0.,s=0.):
     """down on the ground in two seconds: crouched, hands on the helmet"""
-    j=.006*S_(t*50+s);return dict(hip=(j,-.06,-.40),lean=.95,head=(0,-.05,j*3),hL=dict(p=(-.20,.05,.30),**{'from':'head'},hand='flat',dir=(.8,.2,.3),z='top',pole=(-1,.4,.2)),hR=dict(p=(.20,.05,.30),**{'from':'head'},hand='flat',dir=(-.8,.2,.3),z='top',pole=(1,.4,.2)),fL=dict(p=(-.14,.10,0)),fR=dict(p=(.14,-.06,0)))
+    j=.006*S_(t*50+s);return dict(hip=(j,-.06,-.40),lean=.95,head=(0,-.05,j*3),hL=dict(p=(-.20,.05,.30),**{'from':'head'},hand='flat',dir=(.8,.2,.3),z='top',pole=(-1,.4,.2)),hR=dict(p=(.20,.05,.30),**{'from':'head'},hand='flat',dir=(-.8,.2,.3),z='top',pole=(1,.4,.2)),fL=dict(p=(-.14,.10,0)),fR=dict(p=(.14,-.06,0)),string=0.)
 def neeche(t=0.,s=0.):
     """small, under the table"""
     q=jhuk(t,s);q['hip']=(q['hip'][0],-.02,-.50);q['lean']=.80;q['fL']=dict(p=(-.17,.22,0));q['fR']=dict(p=(.17,.18,0));return q
@@ -211,6 +211,7 @@ def pate(z=.62):
     return {**zameen(0.)}
 def tali(t,s=0.):return taali(t+s*.37)
 JM=dict(p=(.16,.40,1.10))
+KHUTE=lambda c_,col:(c_[:,1]<-6.15)&(c_[:,1]>-6.65)&(c_[:,2]>.02)&(c_[:,2]<1.5)&(np.abs(c_[:,0])<14)          # posts at the edge of the square, when the camera stands between them
 class TB(PB):
     FN=(-3.6,3.2,0);BN=(3.6,3.7,0);TWP=(0,13.5,0);BK=(-9.2,7.0,0);SG=(8.6,7.02,3.02)
     def people(s):
@@ -233,6 +234,7 @@ class TB(PB):
                 C_=s.C;f=np.asarray(C_['eye'],float)
                 if f[1]>y-.3 or min(s.dz_(p) for p in q)<.3:return u0(im) if u0 else im
                 im=chipka(s,im,tx,q);return u0(im) if u0 else im
+        if 'hide' not in k and any(q[1][0][1]<-5.0 for q in keys):k['hide']=KHUTE
         return s.go(t,W,H,'chowk',L,keys,A,P+list(props),under=u,**k)
     def dz_(s,p):M=s.C['M'];return float(M[2,:3]@np.asarray(p,float)+M[2,3])
     def al_(s,p,o=0.,h=0.,ol=None):

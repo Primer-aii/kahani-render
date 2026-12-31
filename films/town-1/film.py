@@ -49,7 +49,7 @@ class Kahani(TB):
     def b4(s,t,T,W,H):
         w=at('k1')+.38-s.t0;return s.naak_lal(s.sq(t,W,H,[(0,((.2,-3.5,.95),(0,-1.2,.92),44,-.04))],[('k5',{**ck(t,w,1.,.9),'hR':{**ICE,'p':(.26,.26,.86)}},cf(t,w),(0,-1.3),PI)],tw='up'),'k5')
     def c1(s,t,T,W,H):
-        w=wt('n3','falls')-s.t0;a=1.42*inn((t-w+.45)/.95,2.3);im=s.sq(t,W,H,[(0,((1.7,-6.2,.50),(.1,5,3.9),70,.05))],[('k5',{**khada(t),'hR':ICE},face('normal',eyes='dot',look=(.1,0),mouth='o',k=.3),(.75,-2.9),PI)],[s.gard((0,14,0),t-w-.5,20,5.,1.8)],tw=('fall',a) if a<1.4 else 'malba',shake_=.10 if t>w+.45 else 0.);return s.naak_lal(im,'k5')
+        w=wt('n3','falls')-s.t0;a=1.42*inn((t-w+.45)/.95,2.3);im=s.sq(t,W,H,[(0,((1.5,-5.6,.55),(.1,5,3.5),70,.05))],[('k5',{**khada(t),'hR':ICE},face('normal',eyes='dot',look=(.1,0),mouth='o',k=.3),(.55,-1.2),PI)],[s.gard((0,14,0),t-w-.5,20,5.,1.8)],tw=('fall',a) if a<1.4 else 'malba',shake_=.10 if t>w+.45 else 0.);return s.naak_lal(im,'k5')
     def c2(s,t,T,W,H):
         a=.25+.65*min(t/1.0,1)**1.8;return s.sq(t,W,H,[(0,((-7.0,1.,.9),(-.3,14.5,7.2),68,-.10))],[],[s.gard((0,13.2,.2),.4+t,14,3.6,1.1)],tw=('fall',a),shake_=.07)
     def c3(s,t,T,W,H):return s.sq(t,W,H,[(0,((-1.5,-5.6,1.7),(0,8,1.8),62,.05))],s.log_(('c0','mayor','c5','barber'),[(-3.2,1.0),(-1.6,1.5),(2.4,1.2),(3.8,.9)],f=face('hairan'),q=chaunk(t),h=lambda i:PI*2+.2 if i<2 else PI*2-.2),[s.gard((0,11.5,0),.12+t*.8,26,6.5,2.2)],tw='malba',shake_=.12)
