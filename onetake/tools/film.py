@@ -16,8 +16,8 @@ if c=='piece':
 if c=='join':
     w=int(sys.argv[3]);P=sorted(Path('pieces').glob('p*.mp4'));Path('out').mkdir(exist_ok=True);Path('list.txt').write_text(''.join(f"file '{p.resolve()}'\n" for p in P))
     snd=next(D(f).glob('sound/mixed.*'));o=f'out/{f}-{"2K60" if w==1440 else str(w)}.mp4'
-    sp.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','list.txt','-i',str(snd),'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','256k','-ar','48000','-t',f'{N/60:.6f}','-movflags','+faststart',o],check=True)
-    q=json.loads(sp.run(['ffprobe','-v','error','-count_packets','-select_streams','v','-show_entries','stream=width,height,r_frame_rate,nb_read_packets','-of','json',o],capture_output=True,text=True,check=True).stdout)['streams'][0]
-    print(q);assert int(q['nb_read_packets'])==N and q['width']==w and q['r_frame_rate']=='60/1',('frames',N)
+    sp.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','list.txt','-i',str(snd),'-map','0:v','-map','1:a','-c:v','copy','-bsf:v','setts=pts=round(PTS/256)*256:dts=round(DTS/256)*256','-c:a','aac','-b:a','256k','-ar','48000','-t',f'{N/60:.6f}','-movflags','+faststart',o],check=True)
+    q=json.loads(sp.run(['ffprobe','-v','error','-count_packets','-select_streams','v','-show_entries','stream=width,height,avg_frame_rate,nb_read_packets','-of','json',o],capture_output=True,text=True,check=True).stdout)['streams'][0]
+    print(q);assert int(q['nb_read_packets'])==N and q['width']==w and q['avg_frame_rate']=='60/1',('frames',N)
     sp.run(['ffmpeg','-v','error','-i',o,'-f','null','-'],check=True)
     Path('preview').mkdir(exist_ok=True);sp.run(['ffmpeg','-v','error','-y','-i',o,'-vf','scale=360:-2,fps=30','-c:v','libx264','-crf','27','-c:a','aac','-b:a','96k',f'preview/{f}.mp4'],check=True);out('file',o)
