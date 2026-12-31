@@ -59,8 +59,10 @@ def kutta():
     T.ball(0,.10,.25,.19,c_,sub=4,sq=(.92,1.35,.86));T.ball(0,-.10,.22,.13,w_,sub=3,sq=(.9,.7,1.));T.ball(0,-.17,.50,.185,c_,sub=4,sq=(1.02,.95,.95));T.ball(0,-.315,.445,.095,w_,sub=3,sq=(1.1,1.05,.78));T.ball(0,-.415,.480,.036,'#1a1030',sub=3,sq=(1.25,.8,.85))
     for q in(-1,1):
         T.ball(q*.185,-.13,.50,.085,d_,sub=3,sq=(.45,.85,1.55));T.ball(q*.075,-.325,.555,.030,'#1a1030',sub=3,sq=(.8,.5,1.15));T.ball(q*.068,-.342,.566,.009,'#ffffff',sub=2)
-        for y in(-.08,.27):T.cyl(q*.095,y,.0,.050,.17,c_,n=14,bevel=.01);T.ball(q*.095,y-.03,.035,.058,w_,sub=3,sq=(.95,1.25,.62))
     T.ball(0,-.18,.66,.07,w_,sub=3,sq=(.6,1.4,.5));T.tube([(math.cos(a)*.125,-.115+math.sin(a)*.115,.345) for a in np.linspace(0,2*PI,22)],.022,RED,8);T.ball(0,-.245,.325,.030,'#ffcf3a',sub=2);T.tube([(-.035,-.395,.405),(0,-.405,.395),(.035,-.395,.405)],.007,'#1a1030',5);return T
+def taang():
+    """one dog leg, hip at the origin, hangs down .20, paw toward -y"""
+    T=Thing();T.ball(0,0,-.01,.066,'#c9763a',sub=3,sq=(.8,1.05,1.));T.cyl(0,0,-.17,.048,.17,'#c9763a',n=14,bevel=.01);T.ball(0,-.03,-.165,.058,'#fff1dc',sub=3,sq=(.95,1.25,.62));return T
 def dum():
     """tail, root at the origin"""
     T=Thing();T.tube([(0,0,0),(0,.07,.09),(0,.07,.19),(0,.02,.27)],.032,'#c9763a',9);T.ball(0,.015,.28,.038,'#fff1dc',sub=2);return T
@@ -116,6 +118,8 @@ def takht(c,r):
     def R(x,y,w,h,co):c.rectangle(x*r,y*r,w*r,h*r);c.set_source_rgb(*co);c.fill_preserve();c.set_source_rgb(*ink);c.set_line_width(.18*r);c.stroke()
     R(-1.0,-3.1,7.6,6.2,(.62,.40,.22));R(-.4,-2.5,6.2,5.0,(1.,.99,.95));R(5.6,-1.1,1.1,2.2,(.75,.79,.88));c.set_line_width(.16*r);c.set_source_rgb(.6,.55,.75)
     for i in range(4):c.move_to((.7+i*1.15)*r,-1.8*r);c.line_to((.7+i*1.15)*r,1.7*r);c.stroke()
+    c.set_line_cap(1)
+    for w,co in((1.15,ink),(.85,(.95,.92,1.))):c.set_source_rgb(*co);c.set_line_width(w*r);c.move_to(-1.5*r,.9*r);c.line_to(.6*r,.35*r);c.stroke()
 def ghadi(c,r):
     """stopwatch"""
     ink=(.135,.02,.40);c.rectangle(3.5*r,-.35*r,.9*r,.7*r);c.set_source_rgb(.8,.84,.9);c.fill_preserve();c.set_source_rgb(*ink);c.set_line_width(.16*r);c.stroke()
@@ -192,16 +196,20 @@ class PB(Base5):
     AP=None
     def people(s):
         s.gates={};s._bt={};s.ring=None;s.kapra=kapra()
-        s.aa=aata();s.ro=roti();s.pz=pizza();s.db_=dabba();s.jk=kot_lal();s.ku=kutta();s.du=dum();s.wh=pahiya_bara();s.whb=pahiya_bara((.62,));s.pas=False;s.cbn=[cabin(q) for q in CCOL];s.tk=tikau();s.pc_=paich();s.gd=gaddha();s.dr_=daraar();s.th=topi_kagaz();s.ap=apron3();s.tz=tarazu();s.dk_=duck();s.tb_=tuba3();s.gt=bakri();s.gt2=bakri('#c98a5a');s.hay=ghaas_gola();s.mz=mezpar();s.kh_=khoonti();s.cc=buddhi()
-        [roshan(a,e) for a,e in((s.aa,.42),(s.ro,.42),(s.pz,.36),(s.db_,.30),(s.jk,.28),(s.ku,.32),(s.du,.32),(s.th,.45),(s.ap,.40),(s.tz,.35),(s.dk_,.4),(s.tb_,.3),(s.wh,.25),(s.pc_,.3))];[roshan(a,.25) for a in s.cbn]
+        s.aa=aata();s.ro=roti();s.pz=pizza();s.db_=dabba();s.jk=kot_lal();s.ku=kutta();s.du=dum();s.tg=taang();s.wh=pahiya_bara();s.whb=pahiya_bara((.62,));s.pas=False;s.cbn=[cabin(q) for q in CCOL];s.tk=tikau();s.pc_=paich();s.gd=gaddha();s.dr_=daraar();s.th=topi_kagaz();s.ap=apron3();s.tz=tarazu();s.dk_=duck();s.tb_=tuba3();s.gt=bakri();s.gt2=bakri('#c98a5a');s.hay=ghaas_gola();s.mz=mezpar();s.kh_=khoonti();s.cc=buddhi()
+        [roshan(a,e) for a,e in((s.aa,.42),(s.ro,.42),(s.pz,.36),(s.db_,.30),(s.jk,.28),(s.ku,.32),(s.du,.32),(s.tg,.32),(s.th,.45),(s.ap,.40),(s.tz,.35),(s.dk_,.4),(s.tb_,.3),(s.wh,.25),(s.pc_,.3))];[roshan(a,.25) for a in s.cbn]
         s.shoe=joota();return pcast()
     def dough(s,p,r,R=np.eye(3),flat=1.):
         """ball of dough, foot at p"""
         if flat==1.:return s.aa.at(p,R,r)
         v,a=s.aa.at((0,0,0),R,r);v=v.copy();v[:,:,2]*=flat;v[:,:,:2]*=1+.75*(1-flat);v[:,:,:3]+=np.asarray(p,float);return v,a
-    def dog(s,p,h=PI,t=0.,k=1.,hop=0.,pitch=0.):
-        """h like the people: PI looks toward -y"""
-        R=Rz(h-PI)@Rx(pitch);p=np.array([p[0],p[1],(p[2] if len(p)>2 else 0)+hop],float);return [s.ku.at(p,R,k),s.du.at(p+R@np.array([0,.33,.33])*k,R@Ry(.6*S_(t*16)),k)]
+    def dog(s,p,h=PI,t=0.,k=1.,hop=0.,pitch=0.,run=0.,fold=0.,ph=None):
+        """h like the people: PI looks toward -y. run 0..1: legs gallop; fold 0..1: legs drawn up in a jump; pitch turns the body about the front paws, the paws stay on the ground"""
+        a_=(ph if ph is not None else t*3.2)*2*PI;bob=.035*run*abs(S_(a_))*k;hop=hop+bob
+        R=Rz(h-PI)@Rx(pitch);p=np.array([p[0],p[1],(p[2] if len(p)>2 else 0)+hop],float);R0=Rz(h-PI);L=[s.ku.at(p,R,k),s.du.at(p+R@np.array([0,.33,.33])*k,R@Ry(.6*S_(t*16)),k)]
+        for i,(x,y) in enumerate(((-.095,-.08),(.095,-.08),(-.095,.27),(.095,.27))):
+            f=y<0;q=run*(.85*S_(a_+(0 if f else 2.6)+(.35 if x>0 else 0)))+fold*(-.95 if f else .95);hip=p+R@np.array([x,y,.205])*k;sc=min(max((hip[2]-p[2]-.005)/(.215*k),.45),2.) if run==0 and fold==0 and pitch else 1.;L.append(s.tg.at(hip,R0@Rx(q)@np.diag([1.,1.,sc]),k*(1-.10*fold)))
+        return L
     def tower(s,p,n,lean=0.,h=0.,k=1.,phase=0.):
         """n pizza boxes on each other, foot at p; lean bends the tower toward +x"""
         L=[]
@@ -219,7 +227,7 @@ class PB(Base5):
         if not lean:return c_
         p=np.asarray(piv if piv is not None else (c_[0],c_[1],c_[2]-WR),float);return p+Ry(lean)@(c_-p)
     def cpos(s,c_,a,i):b=i*2*PI/CB-a;return np.array([c_[0]+math.cos(b)*CP,c_[1],c_[2]+math.sin(b)*CP])
-    WHO={0:('gino',),2:('bibi','tw1','tw2'),4:('chacha',),6:('tuba',),8:('bhai','lili'),10:('kid3',)}
+    WHO={0:('gino',),2:('tw1','bibi','tw2'),4:('chacha',),6:('tuba',),8:('bhai','lili'),10:('kid3',)}
     def log(s,c_,a,lean=0.,piv=None,f=None,only=None,g=None):
         """the people in the cabins"""
         c_=s.hub(c_,lean,piv);L=[];t=s.now
@@ -227,10 +235,10 @@ class PB(Base5):
             if only is not None and i not in only:continue
             p=s.cpos(c_,a+lean,i)
             for j,n in enumerate(W_):
-                x=(j-(len(W_)-1)/2)*(.34 if len(W_)==2 else .36);q={**baitha(t+j),'air':1,**({'fL':dict(p=(-.10,.10,.36)),'fR':dict(p=(.10,.10,.36))} if n=='gino' else {}),'hL':dict(p=(-.30,.22,.86 if s.T[n].size>.7 else .9),hand='open',dir=(-.3,.3,1),z='top'),'hR':dict(p=(.30,.22,.86 if s.T[n].size>.7 else .9),hand='open',dir=(.3,.3,1),z='top')};L.append((n,{**q,**((g or {}).get(n,{}))},(f or {}).get(n,face('hairan',mouth='shout',k=.9)),(p[0]+x,p[1]-.05,p[2]-1.55+(.30 if s.T[n].size<.7 else -.24 if n=='gino' else 0)),PI))
+                x=(j-(len(W_)-1)/2)*(.34 if len(W_)==2 else .36);q={**baitha(t+j),'air':1,'fL':dict(p=(-.10,.10,.36)),'fR':dict(p=(.10,.10,.36)),'hL':dict(p=(-.30,.22,.86 if s.T[n].size>.7 else .9),hand='open',dir=(-.3,.3,1),z='top'),'hR':dict(p=(.30,.22,.86 if s.T[n].size>.7 else .9),hand='open',dir=(.3,.3,1),z='top')};L.append((n,{**q,**((g or {}).get(n,{}))},(f or {}).get(n,face('hairan',mouth='shout',k=.9)),(p[0]+x,p[1]-.05,p[2]-1.55+(.30 if s.T[n].size<.7 else -.24 if n=='gino' else 0)),PI))
         return L
     def kutta_c(s,c_,a,lean=0.,piv=None):
-        p=s.cpos(s.hub(c_,lean,piv),a+lean,0);return s.dog((p[0]+.32,p[1]-.20,p[2]-1.50),PI,s.now,.9)
+        p=s.cpos(s.hub(c_,lean,piv),a+lean,0);return s.dog((p[0]+.30,p[1]+.06,p[2]-1.50),PI,s.now,.9)
     def pop3(s,im,p,t,r=320,seed=2):return FX.pop(im,*s.px(p),t,r,seed) if 0<=t<.6 else im
     # -------------------------------------------------------------- the pizzeria
     DW=(3.83,2.93);JH=(2.35,2.80,1.92)
