@@ -281,10 +281,10 @@ class Kahani(PB):
         R=Rz(-PI/2);g=s.gates.setdefault('hd',gate_door('#9fd0e8'));return s.yaad(s.go(t,W,H,'hospital','ghar_din',keys,A,[g[0].at((3.40,.40,0),R),g[1].at((3.36,-.08,0),R)]+list(props),**k),.30)
     def goda(s,t,shk,look_=(0,.5),mouth='smile'):
         """gino holds the new-born baby in front of him"""
-        p=(.55,-.55);j=.010*S_(t*35)*shk;b=(p[0]+.0,p[1]-.40,.66+j);return p,[('ginon',{**khada(t),'head':(0,-.24,0),'hL':dict(p=(-.27,.44,.70+j),hand='flat',dir=(.7,.5,.1),z='top'),'hR':dict(p=(.27,.44,.70-j),hand='flat',dir=(-.7,.5,.1),z='top')},face('pyaar' if not shk else 'dukhi',eyes='dot',look=look_,mouth=mouth),p,PI),('n0',{**zameen(t),'hip':(0,0,-.50),'head':(0,.05,.05*S_(t*2)),'hL':dict(p=(-.24,.16,.40)),'hR':dict(p=(.24,.16,.40))},face('khush',eyes='dot',blink=blink(t+.4),mouth='smile'),b,PI)]
+        p=(.55,-.55);j=.009*S_(t*21)*shk;b=(p[0]+.0,p[1]-.62,.66+j);return p,[('ginon',{**khada(t),'head':(0,-.24,0),'hL':dict(p=(-.25,.52,.62+j),hand='flat',dir=(.7,.5,.1),z='top'),'hR':dict(p=(.25,.52,.62-j),hand='flat',dir=(-.7,.5,.1),z='top')},face('pyaar' if not shk else 'dukhi',eyes='dot',look=look_,mouth=mouth),p,PI),('n0',{**zameen(t),'hip':(0,0,-.50),'head':(0,.05,.05*S_(t*2)),'hL':dict(p=(-.24,.16,.40)),'hR':dict(p=(.24,.16,.40))},face('khush',eyes='dot',blink=blink(t+.4),mouth='smile'),b,PI)]
     def t6(s,t,T,W,H):p,A=s.goda(t,0.);return s.hosp(t,W,H,[(0,((.15,-2.9,1.35),(p[0],p[1],1.28),50,.03))],A)
     def t7(s,t,T,W,H):
-        w=wt('g6','hands')-s.t0;p,A=s.goda(t,1.5 if t>w-.3 else .4,(0,.7),'line');im=s.hosp(t,W,H,[(0,((.35,-2.3,1.30),(p[0],p[1],1.22),46,-.02)),(w-.3,((.45,-2.3,1.20),(p[0]+.02,p[1]-.2,.86),46,.02))],A,free=True);return im
+        w=wt('g6','hands')-s.t0;p,A=s.goda(t,1.5 if t>w-.3 else .4,(0,.7),'line');im=s.hosp(t,W,H,[(0,((.35,-2.3,1.30),(p[0],p[1],1.22),46,-.02)),(w-.3,((.40,-3.0,1.25),(p[0]+.02,p[1]-.2,1.15),45,.02))],A,free=True);return im
     def u1(s,t,T,W,H):m=s.m('k5');return s.do(t,W,H,[(0,((s.NG[0]+.35,-2.1,1.2),(s.NG[0]+.08,.15,1.20),44,.03))],nq={**khada(t),'head':(-.30,.10,.03*m)},nf=face('dukhi',eyes='dot',look=(.5,-.4),**talk(m,'line')))
     def u2(s,t,T,W,H):m=s.m('g7');return s.do(t,W,H,[(0,((s.GP[0]-.35,-2.0,1.25),(s.GP[0]-.02,.35,1.40),44,-.03))],{**khada(t),'head':(.25,-.05,.03*m),'hL':dict(p=(-.15,.36,.92+.008*S_(t*30)),hand='open',dir=(.1,.8,.6),z='top'),'hR':dict(p=(.15,.36,.92-.008*S_(t*30)),hand='open',dir=(-.1,.8,.6),z='top')},face('dukhi',eyes='dot',look=(-.3,.3),**talk(m,'line')))
     def log2(s,t,f=None,q=None):
