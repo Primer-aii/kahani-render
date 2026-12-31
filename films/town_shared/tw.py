@@ -219,6 +219,18 @@ class TB(PB):
     def people(s):
         super().people();s.minar=minar();s.taal=suiyan(9,20);s.bp=bada_paich();s.bpn=bada_paich(naya=True);s.al=almari();s.pl=palla(-1);s.pr=palla(1);s.fw=fawara();s.bn=Thing();PT.bench(s.bn,0,0,0.);s.bk=bakery3();s.mb,s.mf=malba();s.mz2=lambi_mez();s.kk=kek();s.kb_=kitaab();s.ko=kitaab_khuli();s.sp=katora_soup();s.dbb=dibba();s.mr=mirch();s.gl=guldasta();s.br=bori();s.bal=baulti();s.kn=kursi_nai();s.tl_=telescope();s.gd2=gaind();s.trk=truck();s.pkh=pankh();s.gb=gobbler();s.ck_=chakka();s.dh=dher();s.nbd=Thing();s.nbd.box(0,.04,0,3.5,.10,1.16,'#33226a',bevel=.03)
         s.cts=[cat_(q) for q in('#8d93a8','#e09a4a','#4a4668','#f3f0fa')];s.sl=s.gates;[roshan(a,.25) for a in s.cts];roshan(s.trk,.2);roshan(s.gd2,.4);s._pr={};return tcast()
+    def fit(s,cm,actors,W,H):
+        """a trembling head must not shake the camera"""
+        A=[]
+        for a in actors:
+            q=a[1]
+            if 'headoff' in q or 'hip' in q:
+                q=dict(q)
+                if 'headoff' in q:q['headoff']=(0.,*q['headoff'][1:])
+                if 'hip' in q and abs(q['hip'][0])<.03:q['hip']=(0.,*q['hip'][1:])
+                q['head']=(q.get('head',(0,0,0))[0],q.get('head',(0,0,0))[1],0.)
+            A.append((a[0],q,*a[2:]))
+        return super().fit(cm,A,W,H)
     # ---------------------------------------------------------- the square
     def sq(s,t,W,H,keys,A,props=(),L='din',tw=None,sign=None,fw=True,bn=True,bk=True,under=None,**k):
         """tw: None, 'up', ('fall',angle), 'malba', 'new'"""

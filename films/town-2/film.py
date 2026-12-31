@@ -61,7 +61,7 @@ class Kahani(TB):
     def e3(s,t,T,W,H):m=s.m('m2');w=wt('m2','please')-s.t0;return s.str_(t,W,H,[(0,((.6,-2.9,1.2),(1.0,-1.2,1.08),40,.04))],[('mia',{**(kamar(t) if t<w-.15 else {**khada(t),'hL':dict(p=(-.32,.24,.96),hand='open',dir=(-.4,.3,.8)),'hR':dict(p=(.32,.24,.96),hand='open',dir=(.4,.3,.8))}),'head':(.2,.10,.12 if t>w else 0)},face('normal',eyes='dot',look=(-.4,-.2),**talk(m,'line' if t<w else 'smile')),s.MP,PI)])
     def f1(s,t,T,W,H):return s.str_(t,W,H,[(0,((-.75,-2.9,1.72),(-.55,-1.15,1.66),40,.03))],[('k15',{**khada(t),'head':(.0,.02,0)},face('hairan',eyes='wide',mouth='o',k=.25,blink=blink(t)),(*s.MB,.505),PI)],trk=False)
     def f2(s,t,T,W,H):
-        u=E3((t-.1)/.5);x=s.MB[0]-1.0*u;z=.505*(1-inn((t-.15)/.4,2))+.28*S_(PI*min(max((t-.1)/.45,0),1));return s.str_(t,W,H,[(0,((.1,-4.9,1.35),(0,-1.1,1.0),50,-.03))],[('k15',{**khada(t),'hL':dict(p=(-.36,.1,1.0+.2*(z>.1)),hand='open',dir=(-.6,0,.6)),'hR':dict(p=(.36,.1,1.0+.2*(z>.1)),hand='open',dir=(.6,0,.6)),'air':1 if .1<t<.5 else 0},face('hasna') if t>.4 else face('hairan'),(x,s.MB[1],max(z,0)),PI),('mia',{**khada(t),'head':(.35,0,0)},face('normal',eyes='dot',look=(-.5,0),mouth='o',k=.2),s.MP,PI)])
+        u=E3((t-.1)/.5);x=s.MB[0]-1.0*u;z=.505*(1-inn((t-.15)/.4,2))+.28*S_(PI*min(max((t-.1)/.45,0),1));return s.str_(t,W,H,[(0,((.1,-5.6,1.35),(0,-1.1,1.15),50,-.03))],[('k15',{**khada(t),'hL':dict(p=(-.36,.1,1.0+.2*(z>.1)),hand='open',dir=(-.6,0,.6)),'hR':dict(p=(.36,.1,1.0+.2*(z>.1)),hand='open',dir=(.6,0,.6)),'air':1 if .1<t<.5 else 0},face('hasna') if t>.4 else face('hairan'),(x,s.MB[1],max(z,0)),PI),('mia',{**khada(t),'head':(.35,0,0)},face('normal',eyes='dot',look=(-.5,0),mouth='o',k=.2),s.MP,PI)],free=True)
     def f3(s,t,T,W,H):return s.str_(t,W,H,[(0,((-1.3,-3.1,1.15),(-1.55,-1.15,1.12),42,.05))],[('k15',{**khada(t),'head':(0,.08,.06*S_(t*3)),'hL':dict(p=(-.12,.27,1.02),hand='fist',dir=(.3,.2,1),z='top'),'hR':dict(p=(.12,.27,1.02),hand='fist',dir=(-.3,.2,1),z='top')},face('chamak',mouth='open',k=.8),(-1.55,-1.15),PI)],trk=False)
     # ------------------------------------------------------------- rock, paper, scissors
     RK=(-.62,-1.1);RM=(.62,-1.1)
@@ -75,7 +75,7 @@ class Kahani(TB):
             if a<=t<(w[i+1] if i<2 else 99):im=neem(im,q,960,165,150+70*len(q),t-a,bg=((52,34,96),(47,125,224),(214,40,60))[i])
         return im
     def run_(s,t,W,H,n,cam):
-        p=(-1.2+2.2*t,.1);return s.sq(t,W,H,cam,[(n,{**bhaag(t*2.7),'hL':dict(p=(-.30,.40,.92),hand='open',dir=(-.2,.8,.4)),'hR':dict(p=(.30,.40,.92),hand='open',dir=(.2,.8,.4))},face('dara',mouth='shout',k=.9),p,PI*1.5-.35)],sign=3650)
+        p=(-1.2+2.2*t,.1);return s.sq(t,W,H,cam,[(n,{**bhaag(t*2.7),'hL':dict(p=(-.30,.40,.92),hand='open',dir=(-.2,.8,.4)),'hR':dict(p=(.30,.40,.92),hand='open',dir=(.2,.8,.4))},face('dara',mouth='shout',k=.9),p,PI*1.5-.35)],sign=3650,free=True)
     def g5(s,t,T,W,H):return s.run_(t,W,H,'mayorH',[(0,((.6,-4.0,1.2),(.1,.1,1.05),50,.05))])
     def g6(s,t,T,W,H):return s.run_(t,W,H,'barberH',[(0,((-.5,-3.7,1.0),(.1,.1,1.05),50,-.05))])
     def g7(s,t,T,W,H):
