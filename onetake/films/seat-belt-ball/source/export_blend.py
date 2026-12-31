@@ -14,7 +14,7 @@ class Tag(Batch):                       # every instance gets an id from its cal
             f=f.f_back
         i=(k,tuple(c));s.n[i]+=1;super().put(k,*a,**kw);s.ids[(k,c[-1][0] if c else '',tuple(c),s.n[i])]=s.data[k][-1]
 import show as S
-bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene;sc.name='All Safe'
+bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene;sc.name='The Convincer'
 sc.render.fps=60;sc.frame_start=1;sc.frame_end=N;sc.render.resolution_x,sc.render.resolution_y=1440,2560;sc.render.filepath='//render/';sc.view_settings.view_transform='Standard'
 Q=Matrix(((1,0,0),(0,0,-1),(0,1,0)))
 bl=lambda v:(float(v[0]),-float(v[2]),float(v[1]))
@@ -37,14 +37,14 @@ def quat(r):return (Q@Matrix(np.array(r[6:15]).reshape(3,3).T)).to_quaternion()
 def new(name,k,r,col):
     o=bpy.data.objects.new(name,geo(k));col.objects.link(o);o.rotation_mode='QUATERNION';o.location=bl(r[:3]);o.scale=[max(float(x),1e-5) for x in r[3:6]];o.rotation_quaternion=quat(r);c=np.array(r[15:18],'d')**2.2;o.color=(*c,1);o['glow']=float(max(0,min(3,r[18])));return o
 def coll(n):c=bpy.data.collections.new(n);sc.collection.children.link(c);return c
-C0=coll('01 Crystal Palace (static)')
+C0=coll('01 County fair (static)')
 for k,a in static().items():
     for i,r in enumerate(a):new(f'set {k} {i}',k,r,C0)
-CR=coll('02 Crowd (posed)');b=Batch();crowd(b,0.,V(0,99,0),0.,0.,.4)
+CR=coll('02 Crowd (posed)');b=Batch();crowd(b,0.,V(0,99,0),0.,0.,.05,False);crowd(b,0.,V(0,99,0),0.,0.,.05,True)
 for k,a in b.freeze().items():
     for i,r in enumerate(a):new(f'crowd {k} {i}',k,r,CR)
 print('static',len(bpy.data.objects),flush=True)
-GR=collections.defaultdict(lambda:None);names=dict(otis='03 Elisha Otis',salt_otis='03 Elisha Otis',barnaby='04 Barnaby Crisp',gus='05 Gus',rig='06 Safety elevator',freight='07 Ordinary hoist',city='08 Broadway and skyline')
+GR=collections.defaultdict(lambda:None);names=dict(dale='03 Dale and sled',rosie='04 Rosie',mort='05 Hill and neighbour',hill_static='05 Hill and neighbour',wedding='06 Wedding',melon_fly='07 Watermelon',wheel='08 Ferris wheel')
 fr=list(range(0,N,STEP));fr+=[N-1] if fr[-1]!=N-1 else [];TR=collections.defaultdict(dict);S.crowd=lambda *a:None;S.Batch=Tag
 for n,i in enumerate(fr):
     d,T,_,_,_=S.frame((i+.5)/60)

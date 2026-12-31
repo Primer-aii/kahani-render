@@ -257,7 +257,7 @@ def frame(t):
     if ride:
         dale(d,T,t);rosie(d,T,t);n=sum(t>=W('count',i)-.03 for i in range(3));lights(d,n if t<UNF else 0);melon_fly(d,T,t)
         cheer=ramp(t,T1('stops')-.3,T1('stops'));g=(SPLAT<t<SPLAT+1.) or HIT<t<UNF+.6;crowd(C,s,eye,1. if g or cheer>.5 else 0.,max(cheer,.7*(.0 if t<REL else 1)*(t<HIT)),.05,False)
-    if hill:hill_static(d);mort(d,T,t)
+    if UNF-.3<t<FLY2+.45:hill_static(d);mort(d,T,t)       # already there before the camera turns to it
     if wed:wedding(d,T,t);crowd(C,s,eye,1. if t>SNAG else 0.,ramp(t,KISS+.2,KISS+.5),.05,True)
     wheel(d,s)
     f=frozen(t);n=unit(eye-at);side=unit(np.cross((0,1,0),n));D=np.linalg.norm(eye-at);q=min(1.,D/2.2);L0=at+n*1.5*q+V(0,.75,0)*q-side*.8*q
