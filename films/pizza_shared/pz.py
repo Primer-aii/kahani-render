@@ -7,7 +7,7 @@ RED='#e5383b'
 def pcast():
     P=dict(n0=Toon('n0',size=.46,head=1.22,top='sweater',top_col='#8fd0ff',trim='#ffffff',bottom='pyjama',bottom_col='#8fd0ff'))
     for a,sz,hd in((5,.62,1.10),(6,.66,1.08),(8,.72,1.06),(9,.76,1.04),(11,.80,1.02),(15,.92,1.)):
-        P[f'n{a}']=Toon(f'n{a}',size=sz,head=hd);P[f'n{a}a']=Toon(f'n{a}a',size=sz,head=hd,trim='#ffffff',acc=('apron',));P[f'n{a}h']=Toon(f'n{a}h',size=sz,head=hd,trim='#ffffff',acc=('apron',),hat='topi',hat_col='#ffffff')
+        P[f'n{a}']=Toon(f'n{a}',size=sz,head=hd);P[f'n{a}a']=Toon(f'n{a}a',size=sz,head=hd,trim='#2f9e4f',acc=('apron',));P[f'n{a}h']=Toon(f'n{a}h',size=sz,head=hd,trim='#2f9e4f',acc=('apron',),hat='topi',hat_col='#ffffff')
     P['n15t']=Toon('n15t',size=.92,hat='topi',hat_col='#ffffff')
     P['n15j']=Toon('n15j',size=.92,top='jacket',top_col=RED,inner='#ff9f1c',trim='#ffffff')
     P['n11p']=Toon('n11p',size=.80,head=1.02,top='shirt',top_col='#ffb84d',pattern='dhari_khadi',pat_col='#ffffff',bottom='pyjama',bottom_col='#ffb84d')
@@ -100,11 +100,11 @@ def daraar(n=9,seed=2,R=1.):
 def topi_kagaz():
     """paper hat as an object"""
     T=Thing();n=26;P=lambda a,k,z:(math.cos(a)*.21*k,math.sin(a)*.14*k,z)
-    for i in range(n):a,b=i*2*PI/n,(i+1)*2*PI/n;h=lambda u:.13+.03*math.cos(2*u);T.quads([P(a,1,0),P(b,1,0),P(b,1.05,h(b)),P(a,1.05,h(a))],[(0,1,2,3),(3,2,1,0)],'#ffffff')
-    T.tube([P(a,1.01,.012) for a in np.linspace(0,2*PI,30)],.010,RED,6);return T
+    for i in range(n):a,b=i*2*PI/n,(i+1)*2*PI/n;h=lambda u:.19+.03*math.cos(2*u);T.quads([P(a,1,0),P(b,1,0),P(b,1.05,h(b)),P(a,1.05,h(a))],[(0,1,2,3),(3,2,1,0)],'#ffffff')
+    T.tube([P(a,1.01,.012) for a in np.linspace(0,2*PI,30)],.008,'#cfc8e0',6);return T
 def apron3():
     """apron as an object, top edge at the origin, hangs down; front toward -y"""
-    T=Thing();T.box(0,0,-.22,.24,.02,.22,'#ffffff','cloth',.008);T.box(0,0,-.66,.42,.022,.46,'#ffffff','cloth',.008);T.box(0,-.014,-.50,.20,.012,.12,'#f0e8dc','cloth',.004);[T.tube([(q*.21,0,-.24),(q*.38,.03,-.30),(q*.44,.02,-.44)],.012,'#ffffff',6) for q in(-1,1)];T.tube([(-.10,0,0),(0,.03,.13),(.10,0,0)],.012,'#ffffff',6);return T
+    T=Thing();T.box(0,0,-.22,.24,.02,.22,'#2f9e4f','cloth',.008);T.box(0,0,-.66,.42,.022,.46,'#2f9e4f','cloth',.008);T.box(0,-.014,-.50,.20,.012,.12,'#268544','cloth',.004);[T.tube([(q*.21,0,-.24),(q*.38,.03,-.30),(q*.44,.02,-.44)],.012,'#2f9e4f',6) for q in(-1,1)];T.tube([(-.10,0,0),(0,.03,.13),(.10,0,0)],.012,'#2f9e4f',6);return T
 def tarazu():
     """small kitchen scale"""
     T=Thing();T.box(0,0,0,.30,.26,.12,'#8fd0ff',bevel=.03);T.cyl(0,-.13,.065,.045,.012,'#ffffff',axis='y',n=20);T.cyl(0,0,.12,.025,.03,'#cfd6e2',n=12);T.cyl(0,0,.15,.17,.02,'#ffffff',n=28,bevel=.005);return T
@@ -227,10 +227,10 @@ class PB(Base5):
             if only is not None and i not in only:continue
             p=s.cpos(c_,a+lean,i)
             for j,n in enumerate(W_):
-                x=(j-(len(W_)-1)/2)*(.34 if len(W_)==2 else .36);q={**baitha(t+j),'air':1,'hL':dict(p=(-.30,.22,.86 if s.T[n].size>.7 else .9),hand='open',dir=(-.3,.3,1),z='top'),'hR':dict(p=(.30,.22,.86 if s.T[n].size>.7 else .9),hand='open',dir=(.3,.3,1),z='top')};L.append((n,{**q,**((g or {}).get(n,{}))},(f or {}).get(n,face('hairan',mouth='shout',k=.9)),(p[0]+x,p[1]-.05,p[2]-1.55+(.30 if s.T[n].size<.7 else -.24 if n=='gino' else 0)),PI))
+                x=(j-(len(W_)-1)/2)*(.34 if len(W_)==2 else .36);q={**baitha(t+j),'air':1,**({'fL':dict(p=(-.10,.10,.36)),'fR':dict(p=(.10,.10,.36))} if n=='gino' else {}),'hL':dict(p=(-.30,.22,.86 if s.T[n].size>.7 else .9),hand='open',dir=(-.3,.3,1),z='top'),'hR':dict(p=(.30,.22,.86 if s.T[n].size>.7 else .9),hand='open',dir=(.3,.3,1),z='top')};L.append((n,{**q,**((g or {}).get(n,{}))},(f or {}).get(n,face('hairan',mouth='shout',k=.9)),(p[0]+x,p[1]-.05,p[2]-1.55+(.30 if s.T[n].size<.7 else -.24 if n=='gino' else 0)),PI))
         return L
     def kutta_c(s,c_,a,lean=0.,piv=None):
-        p=s.cpos(s.hub(c_,lean,piv),a+lean,0);return s.dog((p[0]+.40,p[1]-.22,p[2]-1.50),PI,s.now,.9)
+        p=s.cpos(s.hub(c_,lean,piv),a+lean,0);return s.dog((p[0]+.32,p[1]-.20,p[2]-1.50),PI,s.now,.9)
     def pop3(s,im,p,t,r=320,seed=2):return FX.pop(im,*s.px(p),t,r,seed) if 0<=t<.6 else im
     # -------------------------------------------------------------- the pizzeria
     DW=(3.83,2.93);JH=(2.35,2.80,1.92)
