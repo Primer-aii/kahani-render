@@ -1,0 +1,166 @@
+[
+ {
+  "id": "hook",
+  "who": "N",
+  "text": "This tiny shrimp is about to knock out a crab, without touching him."
+ },
+ {
+  "id": "cave",
+  "who": "C",
+  "text": "“Get out of my cave, shrimp!”"
+ },
+ {
+  "id": "carl",
+  "who": "N",
+  "text": "says Carl."
+ },
+ {
+  "id": "last",
+  "who": "P",
+  "text": "“Last warning,”"
+ },
+ {
+  "id": "penny",
+  "who": "N",
+  "text": "says Penny."
+ },
+ {
+  "id": "orwhat",
+  "who": "C",
+  "text": "“Or what? You’ll pinch me?”"
+ },
+ {
+  "id": "nope",
+  "who": "P",
+  "text": "“Nope.”"
+ },
+ {
+  "id": "thumb",
+  "who": "N",
+  "text": "Penny is smaller than your thumb."
+ },
+ {
+  "id": "claw",
+  "who": "N",
+  "text": "But look at that claw."
+ },
+ {
+  "id": "charge",
+  "who": "N",
+  "text": "Carl charges."
+ },
+ {
+  "id": "aims",
+  "who": "N",
+  "text": "Penny aims."
+ },
+ {
+  "id": "snap",
+  "who": "N",
+  "text": "Snap!"
+ },
+ {
+  "id": "freeze",
+  "who": "N",
+  "text": "Now freeze.",
+  "pause": 1.0
+ },
+ {
+  "id": "never",
+  "who": "N",
+  "text": "The claw never touched him."
+ },
+ {
+  "id": "what",
+  "who": "N",
+  "text": "So what did?"
+ },
+ {
+  "id": "closer",
+  "who": "N",
+  "text": "Look closer."
+ },
+ {
+  "id": "plug",
+  "who": "N",
+  "text": "There’s a plug on top, and a socket below."
+ },
+ {
+  "id": "slam",
+  "who": "N",
+  "text": "When the claw slams shut, the plug punches the water out."
+ },
+ {
+  "id": "jet",
+  "who": "N",
+  "text": "That jet is so fast, it leaves a bubble behind it."
+ },
+ {
+  "id": "crush",
+  "who": "N",
+  "text": "Then the ocean crushes the bubble."
+ },
+ {
+  "id": "boom",
+  "who": "N",
+  "text": "Boom!"
+ },
+ {
+  "id": "sun",
+  "who": "N",
+  "text": "For a split second, it’s almost as hot as the surface of the sun."
+ },
+ {
+  "id": "sound",
+  "who": "N",
+  "text": "That’s the snap you hear."
+ },
+ {
+  "id": "notclaw",
+  "who": "N",
+  "text": "Not the claw. The bubble."
+ },
+ {
+  "id": "andcarl",
+  "who": "N",
+  "text": "And Carl?"
+ },
+ {
+  "id": "lights",
+  "who": "N",
+  "text": "Lights out.",
+  "pause": 0.4
+ },
+ {
+  "id": "war",
+  "who": "N",
+  "text": "In World War Two, shrimp were so loud, the Navy struggled to hear enemy submarines."
+ },
+ {
+  "id": "ohcave",
+  "who": "N",
+  "text": "Oh, and the cave?",
+  "pause": 0.35
+ },
+ {
+  "id": "lobster",
+  "who": "N",
+  "text": "A lobster shows up."
+ },
+ {
+  "id": "dont",
+  "who": "C",
+  "text": "“Don’t do it,”"
+ },
+ {
+  "id": "says2",
+  "who": "N",
+  "text": "says Carl."
+ },
+ {
+  "id": "trust",
+  "who": "C",
+  "text": "“Trust me.”",
+  "pause": 0.3
+ }
+]
