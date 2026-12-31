@@ -42,6 +42,19 @@ def carlpos(t):
     v=t-UNF;u=min(1,v/(LAND-UNF));y=.20+1.7*u-1.9*u*u
     if v>LAND-UNF:w=v-(LAND-UNF);y=.10*abs(sin(w*12))*exp(-w*6)
     return V(1.90+1.25*(1-(1-u)**2),max(0,y),.15)
+def soft(f,t,n=6,fence=()):
+    """average a pose vector over a few frames, never across a fence: no one-frame snaps"""
+    W_=0.;o=0.
+    for i in range(-n,n+1):
+        u=t+i/60
+        if any((t<c)!=(u<c) for c in fence):continue
+        w=1-abs(i)/(n+1);o=o+np.asarray(f(u),'d')*w;W_+=w
+    return o/W_
+def penny_num(t):p=penny_act(None,None,t);return [*p['head'],*p['claw'][0],p['yaw'],p['lean'],p['_r'][0],p['_r'][1]]
+def carl_num(t):
+    p=carl_act(None,None,t);v=[p['yaw'],p['stalk'],p['roll'],p['lean'],p['limp']]
+    for s_ in(-1,1):v+=[*p['arms'][s_][0],*p['arms'][s_][1]]
+    return v
 def penny_act(d,T,t):
     s=simtime(t);aim,blow=penny_state(t);yaw=.95+.62*aim;hd=[-.10,0,0];f=dict(mouth='smirk',lid=max(.40,blink(t)),brow=(.2,.2),gaze=(.55,.45))
     rest=(V(.62,.62,.30),-1.2,.25);c=mix(rest[0],CLAWL,aim);ry=-1.2-.37*aim;rz=.25*(1-aim);bob=.012*sin(s*2.2);sm=((-.44,.52,.26),(-1.9,0,.3));lean=0.
@@ -61,7 +74,9 @@ def penny_act(d,T,t):
         bl=.55<t-OUT<1.0 or 0.20<t-OUT<.5;f=dict(mouth='O' if bl else 'smirk',mw=.55 if bl else 1,mh=.6 if bl else 1,lid=.55 if bl else (.95,.3),brow=(.3,.1),gaze=(.3,-.1));hd=[-.42+.35*blow,.02,.0]
     ry_=ry+(-.25)*blow;c=mix(c,V(.30,.98,.66),blow);rz=rz*(1-blow)+1.05*blow
     o=openk(t);plug=ramp(t,W('plug',2)-.05,W('plug',2)+.2)*(1-ramp(t,PUNCH+.1,PUNCH+.4))
-    p=dict(pos=(PX,0,PZ),yaw=yaw,scale=PS,t=s,face=f,head=tuple(hd),claw=(c,rot(ry_,0,rz)),open=o,plug=plug,small=sm,bob=bob if aim<.05 else 0.,lean=lean)
+    p=dict(pos=(PX,0,PZ),yaw=yaw,scale=PS,t=s,face=f,head=tuple(hd),claw=(c,rot(ry_,0,rz)),open=o,plug=plug,small=sm,bob=bob*(1-aim),lean=lean);p['_r']=(ry_,rz)
+    if T is None:return p
+    q=soft(penny_num,t,6,(SNAP,));p.update(head=tuple(q[:3]),claw=(V(*q[3:6]),rot(q[8],0,q[9])),yaw=q[6],lean=q[7]);yaw=q[6];c=V(*q[3:6]);ry_,rz=q[8],q[9]
     penny(T,p)
     if blow>.6:
         with T.pose(PX,0,PZ,yaw=yaw,scale=PS):tip=T.world(*(c+rot(ry_,0,rz)@V(.72,.02,0)))
@@ -86,6 +101,8 @@ def carl_act(d,T,t):
     elif t<LAND:v=(t-UNF)/(LAND-UNF);f=dict(mouth='worry',wide=1.,lid=0.,brow=(1.,-1.2),gaze=(0,.3),mw=1.2);yaw=-1.05+.3*v;lean=.20-.95*v;A=up(.30-.5*v,-.3);roll=.3*sin(v*3)
     else:
         v=t-LAND;f=dict(mouth='flat' if v<.3 else 'smile',lid=1. if v>.12 else .4,happy=-1 if v>.12 else 1,brow=(.6,-1.),mw=.9);yaw=-.45;lean=-.50;roll=.22;limp=1.;stars=v>.2;A={s_:((s_*1.15,.42,.30),(-pi/2-s_*.9,0,-.3)) for s_ in(-1,1)}
+    if T is None:return dict(yaw=yaw,stalk=st,roll=roll,lean=lean,limp=limp,arms=A)
+    q=soft(carl_num,t,6,(UNF,));yaw,st,roll,lean,limp=q[:5];A={-1:(tuple(q[5:8]),tuple(q[8:11])),1:(tuple(q[11:14]),tuple(q[14:17]))}
     crab(T,dict(pos=tuple(P+V(0,-.12*limp,0)),yaw=yaw,scale=CS,t=s if t<LAND else t,face=f,stalk=st,run=run,roll=roll,lean=lean,twist=twist,arms=A,band=1,limp=limp,bob=0. if t>=FZ else None or .015*sin(s*2.8)))
     if stars:
         for i in range(5):
@@ -199,6 +216,8 @@ def ending(d,T,t):
         f=merge(lips(t,'C','flat',.8),lid=max(.55,blink(t)),brow=(.3,-1.),gaze=(.5,.4) if t<T0('trust')-.15 else (.2,.3));yaw=.55-.15*ramp(t,T0('trust')-.2,T0('trust'));A={1:((1.02,1.15+.03*sin(t*7),.75),(-pi/2+.2,0,.9))}
         if t<T0('trust')-.2:A[1]=((1.02,1.15+.10*sin((t-T0('dont'))*8)*(t<T1('dont')),.75),(-pi/2+.2,0,.9))
     if t>POP+.45:f=dict(mouth='smirk',lid=.5,brow=(.4,-.1),gaze=(-.3,.0));A={}
+    k_=ramp(t,T0('dont')-.12,T0('dont')+.12)*(1-ramp(t,POP+.35,POP+.62));wv=.10*sin((t-T0('dont'))*8)*(1-ramp(t,T1('dont')-.1,T1('dont')+.1))*k_
+    A={1:(tuple(mix((1.05,.86,.52),(1.02,1.15+wv,.75),k_)),(-pi/2-.35+.55*k_,0,.35+.55*k_))};yaw=.15+.45*ramp(t,LOU+.2,LOU+.6)-.15*ramp(t,T0('trust')-.2,T0('trust'))
     crab(T,dict(pos=tuple(cp),yaw=yaw,scale=.70,t=t,face=f,doorman=1,arms=A))
     # lobster
     a=ramp(t,LOU,LOU+.62);x=5.2-2.95*a;hop=abs(sin((t-LOU)*9))*.10*(1-a)*(a>0);sc=ramp(t,POP+.22,POP+.34);go=max(0,t-POP-.62);x+=3.2*go*go*1.6+.5*go
