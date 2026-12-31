@@ -182,7 +182,7 @@ class Kahani(TB):
         """Miku sits on the straw, Nana stands at the right with the pot on the box beside her"""
         p,h=s.NM,PI*.5+.70;A=[('nana',{**khada(t),**({'hR':dict(p=(.10,.34,.80),hand='flat',dir=(-.6,.5,.2),z='top'),'hL':dict(p=(-.12,.34,.80),hand='flat',dir=(.6,.5,.2),z='top')} if bolt else {}),**nq},nf,p,h)]
         if kn:A.append(s.km(t,kq,kf))
-        E_=[s.dbb.at((.05,-.35,0),k=.9)] if soup else []
+        E_=[s.stand.at((.05,-.35,0),k=1.07)] if soup else []
         if soup:E_.append(s.sp.at((.05,-.35,.452)))
         if bolt:E_.append(s.bp.at(tuple(own(p,h,0,.36,.72)),k=.8))
         return s.mill(t,W,H,keys,A,E_+list(ex),**k)
@@ -193,7 +193,7 @@ class Kahani(TB):
     def u4(s,t,T,W,H):
         w=at('k7')+.16-s.t0;a=math.exp(-3*max(t-w,0));b=t>w;return s.two(t,W,H,[(0,((-.3,-2.9,1.35),(-.45,.8,.95),50,-.03))],{'lean':.40*a if b else -.15,'head':(0,-.25*a if b else .2,0),'hL':dict(p=(-.30,-.02,.70),hand='fist'),'hR':dict(p=(.30,-.02,.70),hand='fist')},face('dard',mouth='shout',k=1.) if b and t<w+.35 else face('hairan',eyes='half' if not b else 'wide',mouth='o',k=.5),{},face('normal',eyes='dot',mouth='line'))
     def u5(s,t,T,W,H):return s.two(t,W,H,[(0,((.1,-3.0,1.7),(-.4,.9,1.05),54,.03))],{'head':(.5*S_(t*3.4),.18,0),'hL':dict(p=(-.17,.30,.86),hand='fist',dir=(.3,.2,1)),'hR':dict(p=(.17,.30,.86),hand='fist',dir=(-.3,.2,1))},face('hairan',eyes='wide',look=(.5*S_(t*3.4),-.5),mouth='o',k=.4),{},face('khush',eyes='dot',mouth='smirk'))
-    def u6(s,t,T,W,H):return s.mill(t,W,H,[(0,((.35,-1.55,.95),(.05,-.35,.60),34,-.04))],[],[s.dbb.at((.05,-.35,0),k=.9),s.sp.at((.05,-.35,.452)),dhund([((.05+.05*S_(t*2+i*2),-.35,.78+((i*.09+t*.25)%.42)),.036*(1-((i*.09+t*.25)%.42)*1.6)) for i in range(5)],'#ffffff',.42)])
+    def u6(s,t,T,W,H):return s.mill(t,W,H,[(0,((.35,-1.55,.95),(.05,-.35,.60),34,-.04))],[],[s.stand.at((.05,-.35,0),k=1.07),s.sp.at((.05,-.35,.452)),dhund([((.05+.05*S_(t*2+i*2),-.35,.78+((i*.09+t*.25)%.42)),.036*(1-((i*.09+t*.25)%.42)*1.6)) for i in range(5)],'#ffffff',.42)])
     # ------------------------------------------------------------- the truth
     def v1(s,t,T,W,H):m=s.m('g2');return s.two(t,W,H,[(0,((-.05,-1.6,1.38),(.48,.7,1.12),44,.03))],{},face('normal'),{'head':(.05,-.05,.04*m)},face('dukhi',eyes='dot',look=(-.3,.1),**talk(m)),kn=False)
     def v2(s,t,T,W,H):

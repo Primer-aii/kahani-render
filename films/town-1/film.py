@@ -204,7 +204,7 @@ class Kahani(TB):
     def w1(s,t,T,W,H):
         w=wt('n18','blow')-s.t0+.10;l=1-E3((t-w-.1)/.35);im=s.bday(t,W,H,[(0,((.35,-1.95,2.05),(0,.75,1.40),45,.04))],kq=saans(1,t) if t<w else {**khada(t),'lean':.36,'head':(0,-.05,0)},kf=face('khush',eyes='closed',mouth='o',k=.9 if t<w else .45),lit=l,f=face('dara'),q=lambda i:girna((t-w-.35)/.25,t,i));return im
     def nch(s,t,W,H,keys,u=1.,kf=None,kq=None,**k):return s.bday(t,W,H,keys,lit=0.,f=face('dara'),q=lambda i:neeche(t,i) if u>=1 else blend(khada(t,i),neeche(t,i),E3(u)),kf=kf or face('hairan',mouth='o',k=.3),kq=kq,**k)
-    def w2(s,t,T,W,H):return s.nch(t,W,H,[(0,((0,-6.0,1.5),(0,.6,.95),58,-.03))],min(1,(t+.1)/.25),kq={'head':(.5*S_(t*2),-.05,0)},guests=True)
+    def w2(s,t,T,W,H):return s.nch(t,W,H,[(0,((1.5,-5.9,1.6),(.15,.6,.95),58,-.03))],min(1,(t+.1)/.25),kq={'head':(.5*S_(t*2),-.05,0)},guests=True)
     def w3(s,t,T,W,H):return s.nch(t,W,H,[(0,((1.7,-2.6,.55),(2.4,.9,.52),54,.05))],1,free=True,kp=False)
     def w4(s,t,T,W,H):return s.nch(t,W,H,[(0,((-2.1,-2.4,.60),(-2.6,.6,.55),46,-.04))],1,A=[('mayorH',{**neeche(t),'hL':dict(p=(-.02,.42,.70),hand='hold',dir=(0,.3,1),z='top',over=ghadi),'hR':dict(p=(.26,.38,.72),hand='thumb',dir=(0,.3,1),z='top')},face('ghamand',eyes='happy',mouth='smile'),(-2.55,-.62),PI)],kp=False,free=True,guests=True) if False else s.sabz(t,W,H)
     def sabz(s,t,W,H):
@@ -212,7 +212,7 @@ class Kahani(TB):
     def x1(s,t,T,W,H):return s.bday(t,W,H,[(0,((.6,-3.8,1.8),(0,.8,1.25),56,.03))],kf=face('khush',eyes='happy',mouth='open',k=.5),lit=0.,L='shaam',f=lambda i:face('khush',eyes='wide',sweat=1,mouth='shout',k=.35+.5*abs(S_(t*7+i))),q=lambda i:{**khada(t,i),'side':.08*S_(t*5)})
     def x2(s,t,T,W,H):return s.bday(t,W,H,[(0,((-2.9,-2.4,1.6),(-1.6,.9,1.25),52,-.04))],kf=face('hasna'),lit=0.,L='shaam',q=lambda i:taali(t+i*.17))
     def x3(s,t,T,W,H):
-        w=wt('n19','exactly')-s.t0;v=max(0,t-.9);return s.bday(t,W,H,[(0,((0,-5.6,2.3),(0,1.2,1.2),62,.03))],kf=face('hairan',eyes='dot',mouth='o',k=.4,look=(.5,0)),kq={'head':(.4*S_(t*3),0,0)},lit=0.,L='shaam',f=face('khush',eyes='wide',mouth='grin',sweat=1),guests=False,A=[(n+'H',bhaag(t*2.4+i*.3) if v>0 else khada(t,i),face('khush',eyes='wide',mouth='grin',sweat=1),(x+(4.6*v*(1 if x>0 else -1)),1.35+.2*(i%2)),(PI*1.5 if x>0 else PI*.5) if v>0 else PI) for i,(n,x) in enumerate(zip(s.GS,s.GX))])
+        w=wt('n19','exactly')-s.t0;v=max(0,t-.9);return s.bday(t,W,H,[(0,((-1.5,-5.5,2.3),(-.1,1.2,1.2),62,.03))],kf=face('hairan',eyes='dot',mouth='o',k=.4,look=(.5,0)),kq={'head':(.4*S_(t*3),0,0)},lit=0.,L='shaam',f=face('khush',eyes='wide',mouth='grin',sweat=1),guests=False,A=[(n+'H',bhaag(t*2.4+i*.3) if v>0 else khada(t,i),face('khush',eyes='wide',mouth='grin',sweat=1),(x+(4.6*v*(1 if x>0 else -1)),1.35+.2*(i%2)),(PI*1.5 if x>0 else PI*.5) if v>0 else PI) for i,(n,x) in enumerate(zip(s.GS,s.GX))])
     def x4(s,t,T,W,H):return s.bday(t,W,H,[(0,((.4,-6.4,2.6),(0,1.,1.0),56,-.02))],kf=face('normal',eyes='dot',mouth='line'),lit=0.,L=NIGHT(expo=1.5),guests=False)
     def x5(s,t,T,W,H):return s.bday(t,W,H,[(0,((-.4,-2.0,2.05),(0,.8,1.40),44,.03))],kf=face('dukhi',eyes='dot',look=(0,.3),mouth='line'),kq={'head':(0,-.14,0),'lean':.08},lit=0.,L=NIGHT(expo=1.55),guests=False)
     # ------------------------------------------------------------- the question

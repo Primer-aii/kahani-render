@@ -190,9 +190,9 @@ class Kahani(TB):
     def tur(s,t,W,H,keys,u,z,kf,hd=(0,0,0),j=0.):
         b=np.array([.9,.42-.12*z,1.18]);a=.13;c1_,s1_=math.cos(u),math.sin(u);return s.pet_(t,W,H,keys,[('k15',{**khada(t),'lean':.10,'head':hd,'hL':dict(world=tuple(b+[a*c1_,0,a*s1_*.8]),hand='fist',dir=(.2,1,.2),z='top'),'hR':dict(world=tuple(b+[-a*c1_,0,-a*s1_*.8]),hand='fist',dir=(-.2,1,.2),z='top'),'hip':(j,0,-.03)},kf,(.32,.18),PI*1.5+.35)],u,z)
     def u2(s,t,T,W,H):
-        w=wt('n18','stuck')-s.t0;j=.012*S_(t*42);return s.tur(t,W,H,[(0,((-.2,-2.3,1.35),(.55,.5,1.16),46,.04))],.10*S_(t*20) if t<w+.4 else 0,0,face('dard',mouth='grit') if t<w+.4 else face('hairan',eyes='dot',mouth='o',k=.4),j=j)
+        w=wt('n18','stuck')-s.t0;j=.012*S_(t*42);return s.tur(t,W,H,[(0,((-.2,-2.3,1.35),(.55,.5,1.16),46,.04))],.10*S_(t*20) if t<w+.4 else 0,0,face('dard',mouth='grit') if t<w+.4 else face('hairan',eyes='dot',mouth='o',k=.4),hd=(.55,0,0),j=j)
     def u3(s,t,T,W,H):
-        w=wt('n18','moves')-s.t0;u=0 if t<w-.05 else (t-w+.05)*3.6;return s.tur(t,W,H,[(0,((.2,-1.9,1.30),(.70,.5,1.18),42,-.04))],u,min(u/6,.9),face('dard',mouth='grit') if t<w else face('hasna'),j=.012*S_(t*42)*(t<w))
+        w=wt('n18','moves')-s.t0;u=0 if t<w-.05 else (t-w+.05)*3.6;return s.tur(t,W,H,[(0,((.2,-1.9,1.30),(.70,.5,1.18),42,-.04))],u,min(u/6,.9),face('dard',mouth='grit') if t<w else face('hasna'),hd=(.55,0,0),j=.012*S_(t*42)*(t<w))
     def u4(s,t,T,W,H):
         w=wt('n18','right')-s.t0;u=min(max((t-.10)/.55,0),1);tp=np.array([.7,-.6,1.45]);p=tp*(1-u)+np.array([.5,-2.6,0])*u;p[2]=1.0*(1-u*u);A=[s.bar(t,chaunk(max(t-.45,0)) if t>.45 else khada(t),face('hairan',mouth='o',k=.8,look=(.4,.4)),(-.55,-1.9),PI*1.5-.6)]
         if u>0:A.append(('k15',{**zameen(t),'hip':(0,0,-.52+(.12 if u<1 else 0)),'air':1 if u<1 else 0,'hL':dict(p=(-.36,.05,.80+.3*(1-u)),hand='open',dir=(-.4,0,1)),'hR':dict(p=(.36,.05,.80+.3*(1-u)),hand='open',dir=(.4,0,1))},face('hairan',mouth='shout',k=.7) if u<1 else face('hairan',mouth='o',k=.4),tuple(p),PI+.1))
