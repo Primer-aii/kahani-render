@@ -165,6 +165,8 @@ def niyam_card(L,W=1150,H=440):
         q=im.copy();likho_(q,t,60,85+i*132,66,(248,246,232),'l');x=int(60+(W-60)*min(k,1));im[:,:x]=q[:,:x]
     return im
 # ------------------------------------------------------------------ poses
+_blend0=blend
+def blend(a,b,k):return _blend0({'string':0.,'skirt':0.,**a},{'string':0.,'skirt':0.,**b},k)
 def jhuk(t=0.,s=0.):
     """down on the ground in two seconds: crouched, hands on the helmet"""
     j=.006*S_(t*50+s);return dict(hip=(j,-.06,-.40),lean=.95,head=(0,-.05,j*3),hL=dict(p=(-.20,.05,.30),**{'from':'head'},hand='flat',dir=(.8,.2,.3),z='top',pole=(-1,.4,.2)),hR=dict(p=(.20,.05,.30),**{'from':'head'},hand='flat',dir=(-.8,.2,.3),z='top',pole=(1,.4,.2)),fL=dict(p=(-.14,.10,0)),fR=dict(p=(.14,-.06,0)),string=0.)
