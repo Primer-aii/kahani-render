@@ -1,0 +1,43 @@
+name: OneTake watermark
+
+# bani hui film par MIKU FILMS ka logo, dobara render ke baghair
+on:
+  workflow_dispatch:
+    inputs:
+      films:
+        description: 'JSON list, maslan ["bus-stop","all-safe"]'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  mark:
+    name: mark ${{ matrix.film }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        film: ${{ fromJSON(inputs.films) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FILM: ${{ matrix.film }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { sparse-checkout: onetake/tools }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.11" }
+      - run: |
+          for n in 1 2 3; do
+            sudo timeout -k 5 100 apt-get update -qq && sudo timeout -k 5 160 apt-get install -y -qq --no-install-recommends ffmpeg && exit 0
+            sudo dpkg --configure -a || true; sleep 5
+          done; exit 1
+      - run: pip install -q numpy pillow
+      - run: |
+          gh release download "onetake-$FILM" -p "$FILM-2K60.mp4" -D in
+          python onetake/tools/brand.py "in/$FILM-2K60.mp4" "$FILM-MIKU-2K60.mp4"
+          n() { ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 "$1"; }
+          test "$(n in/$FILM-2K60.mp4)" = "$(n $FILM-MIKU-2K60.mp4)"
+          ffmpeg -v error -xerror -i "$FILM-MIKU-2K60.mp4" -f null -
+          gh release upload "onetake-$FILM" "$FILM-MIKU-2K60.mp4" --clobber
