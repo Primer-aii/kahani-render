@@ -32,7 +32,7 @@ def lit(t,i):
     for c,j in zip(HIT0,SHT):
         if i==j:k=max(k,ramp(t,c+.05,c+.12)*(1-ramp(t,T0('place')-.3,T0('place'))))
     if i==DI:k=max(k,ramp(t,T0('notme')-.45,T0('notme')-.35)*(1-ramp(t,T0('place')-.3,T0('place'))))
-    c=WAKE+.13*ORD[i];k=max(k,ramp(t,c,c+.06)*(1-ramp(t,OFF,OFF+.15)))
+    c=WAKE+.13*ORD[i];k=max(k,ramp(t,c,c+.06)*(1-ramp(t,OFF+.02,OFF+.16)))
     if i==RI:k=max(k,ramp(t,SCR1-.25,SCR1-.18)*(1-ramp(t,DUCK-.1,DUCK+.1)),ramp(t,LIT,LIT+.06)*(1-ramp(t,T0('who')-.1,T0('who')+.1)))
     return k*.95
 def soft(f,t,n=6,fence=()):
@@ -113,33 +113,39 @@ def mary(t):
     if RAIN+.12<=t<VANM:                     # walking off into the morning
         u=(t-RAIN-.12);p.update(pos=(3.6+1.15*u,0,4.3-.10*u),yaw=1.25,feet=walk(t,7,.2),head=(-.7,-.02,.03*sin(t*7)),hands={-1:((-.32,.14,.10+.14*sin(t*7)),(0,0,0)),1:((.26,.44,.30),(0,0,0))});f.update(mouth='smile',lid=max(.35,blink(t,2)),brow=(.5,-.5),gaze=(-.4,0));p['_wand']=.5;return p
     return None
-def lying(d,T,who,x,t,br,f,tilt=.72):
-    y,z=UP+.04,FZ-1.75;Zc=V(0,cos(tilt),sin(tilt));Yc=V(-1,0,0);Xc=np.cross(Yc,Zc);R=np.stack([Xc,Yc,Zc],1)
-    with T.pose(x+.62,y+.80,z+.02,R=R):person(T,who,dict(pos=(0,0,0),yaw=0,face=f,coat='9FD0E8' if who=='D' else 'F6E2F0',head=(0,.05,.10),hands={-1:((-.30,.36,.22),'mitt',(0,0,0)),1:((.26,.40,.26),'mitt',(0,0,0))},breath=br))
+def lying(d,T,who,x,t,br,f,tilt=.72,u=0.,end=None):
+    """on the back, face tipped to us; u swings the whole body up to sitting at end"""
+    y,z=UP+.04,FZ-1.75;th=u*pi/2;Yc=V(-cos(th),sin(th),0);Zc=mix(V(0,cos(tilt),sin(tilt)),V(0,0,1),u);Zc=unit(Zc-Yc*(Zc@Yc));R=np.stack([np.cross(Yc,Zc),Yc,Zc],1);o=V(x+.62,y+.80,z+.02)
+    if u>0:o=mix(o,end,u)
+    with T.pose(*o,R=R):person(T,who,dict(pos=(0,0,0),yaw=0,face=f,coat='9FD0E8' if who=='D' else 'F6E2F0',head=(0,.05*(1-u),.10*(1-u)),feet={k_:tuple(mix((k_*.15,0,.02),(k_*.16,-.05,.50),u)) for k_ in(-1,1)},hands={-1:(tuple(mix((-.30,.36,.22),(-.34,.3,.2),u)),'mitt',(0,0,0)),1:(tuple(mix((.26,.40,.26),(.34,.3,.2),u)),'mitt',(0,0,0))},breath=br))
 def rosie(t):
     f=dict(mouth='smile',lid=max(.2,blink(t,1)),brow=(.3,.1),gaze=(0,0));p=dict(face=f,breath=.2*sin(t*2.1))
     def win(c,k):
-        u=ramp(t,c,c+.16)+.10*spring(t-c-.14,4,8)*(t>c+.14);p.update(pos=(0,UP+.11-.75*(1-u),FZ-.03),yaw=0,coat='F6E2F0')
-    if HIT0[0]+.18<t<T0('place')-.2:win(HIT0[0]+.18,0);f.update(mouth='O' if t<HIT0[0]+.8 else 'smile',lid=.6 if t<1.3 else .3);p.update(head=(.1*sin(t),.12,.05),hands={1:((.44,.62+.08*sin(t*12),.30),(0,0,-.3)),-1:((-.24,.26,.34),(0,0,0))});return p
-    if WAKE+.45<t<OFF+.12:win(WAKE+.45,0);f.update(mouth='frown',lid=.55,brow=(.2,.4));p.update(head=(-.3,.05,.12),hands={-1:((-.30,.70,.24),(0,0,.4)),1:((.24,.26,.34),(0,0,0))});return p
+        u=ramp(t,c,c+.20)+.08*spring(t-c-.18,4,8)*(t>c+.18)
+        if k:u*=1-ramp(t,k-.24,k-.02)
+        p.update(pos=(0,UP+.11-.55*(1-u),FZ-.03-.95*(1-min(1,u))),yaw=0,coat='F6E2F0')
+    if HIT0[0]+.12<t<T0('place')-.2:win(HIT0[0]+.12,T0('place')-.2);f.update(mouth='O' if t<HIT0[0]+.8 else 'smile',lid=.6 if t<1.3 else .3);p.update(head=(.1*sin(t),.12,.05),hands={1:((.44,.62+.08*sin(t*12),.30),(0,0,-.3)),-1:((-.24,.26,.34),(0,0,0))});return p
+    if WAKE+.45<t<OFF+.12:win(WAKE+.45,OFF+.12);f.update(mouth='frown',lid=.55,brow=(.2,.4));p.update(head=(-.3,.05,.12),hands={-1:((-.30,.70,.24),(0,0,.4)),1:((.24,.26,.34),(0,0,0))});return p
     if OPN-.1<t<SHUT+.42:
         if t<RUP:return None
         v=t-RUP;j=.30*sin(pi*lim(v/.26));a=ramp(t,RUP+.05,RUP+.28);p.update(pos=(-.42,UP+.20,FZ-1.45),yaw=.12,sit=True,feet={-1:(-.16,-.10,.52),1:(.16,-.10,.52)},jump=j,coat='F6E2F0',head=(.05,-.16*a,.08*sin(t*3)),hands={-1:(tuple(mix((-.30,.2,.2),(-.46,.98,.06),a)),(0,0,.3)),1:(tuple(mix((.30,.2,.2),(.46,.98,.06),a)),(0,0,-.3))});f.update(mouth='laugh' if v<.9 else 'grin',lid=1. if v<.75 else .1,brow=(.7,0));return p
-    if SHOW<t<T0('who')+.05:win(SHOW,0);w=sin(t*15);f.update(mouth='grin',lid=max(.1,blink(t,1)),brow=(.6,0),gaze=(.25,-.4));p.update(head=(.12,.14,.06*w),hands={1:((.46,.74+.05*w,.28),(0,0,-.3+.4*w)),-1:((-.24,.26,.34),(0,0,0))});return p
+    if SHOW<t<T0('who')+.05:win(SHOW,T0('who')+.05);w=sin(t*15);f.update(mouth='grin',lid=max(.1,blink(t,1)),brow=(.6,0),gaze=(.25,-.4));p.update(head=(.12,.14,.06*w),hands={1:((.46,.74+.05*w,.28),(0,0,-.3+.4*w)),-1:((-.24,.26,.34),(0,0,0))});return p
     if T0('noon')-.2<t:
         g=V(2.35,0,1.15);tg=V(4.,WY+.05,FZ);e=V(2.35,1.9,1.15);dl=tg-e;pitch=-atan2(dl[1],np.hypot(dl[0],dl[2]));p.update(pos=tuple(g),yaw=face_to(g,tg),coat='2BA89C',hands=HIPS,head=(0,-.24,0));f.update(mouth='flat',lid=.35,brow=(.3,.2),gaze=(0,.25))
-        if FLIP-.25<t<AIM:p['hands']={-1:HIPS[-1],1:((.34,.74,.36),(0,-.2,-.2),(1,-.5,0))};p['_coin']=1;p['face']=merge(lips(t,'R','smirk',.9),lid=max(.38,blink(t,1)),brow=(.5,-.1),gaze=(0,.2));p['head']=(0,-.26,-.05)
-        if t>=AIM:k=puffc(t,[S3]);p['head']=(0,pitch*.9,0);p['hands']=aimhands(p);p['_tube']=1;f.update(mouth='O',mw=.55,mh=.45,lid=(.95,.1),brow=(.4,.5),gaze=(0,0))
+        if FLIP-.25<t<AIM-.06:p['hands']={-1:HIPS[-1],1:((.34,.74,.36),(0,-.2,-.2),(1,-.5,0))};p['_coin']=1;p['face']=merge(lips(t,'R','smirk',.9),lid=max(.38,blink(t,1)),brow=(.5,-.1),gaze=(0,.2));p['head']=(0,-.26,-.05)
+        if t>=AIM-.06:k=puffc(t,[S3]);p['head']=(0,pitch*.9,0);p['hands']=aimhands(p);p['_tube']=1;f.update(mouth='O',mw=.55,mh=.45,lid=(.95,.1),brow=(.4,.5),gaze=(0,0))
         return p
     return None
 def dale(t):
     f=dict(mouth='smirk',lid=max(.3,blink(t)),brow=(.35,.4),gaze=(0,0),cap=1);p=dict(face=f,breath=.2*sin(t*2.2))
-    def win(c):
-        u=ramp(t,c,c+.16)+.10*spring(t-c-.14,4,8)*(t>c+.14);p.update(pos=(4.,UP+.11-.8*(1-u),FZ-.03),yaw=0,coat='9FD0E8')
+    def win(c,k=0):
+        u=ramp(t,c,c+.20)+.08*spring(t-c-.18,4,8)*(t>c+.18)
+        if k:u*=1-ramp(t,k-.24,k-.02)
+        p.update(pos=(4.,UP+.11-.55*(1-u),FZ-.03-.95*(1-min(1,u))),yaw=0,coat='9FD0E8')
     fold={-1:((.13,.34,.27),(.9,0,0),(-1,-.3,0)),1:((-.13,.40,.29),(-.9,0,0),(1,-.3,0))}
     if T0('notme')-.42<t<T0('place')-.05:win(T0('notme')-.42);p['face']=merge(lips(t,'D','smirk',1.1),cap=1,lid=.35,brow=(.5,.3),gaze=(0,0));p.update(head=(.08*sin(t*3),-.08,.09),hands=fold);return p
     if WAKE+.13*3+.12<t<OFF+.12:
-        win(WAKE+.13*3+.12);z=t>T0('exactly')-.25;p['hands']={-1:((-.46,.92,.06),(0,0,.3)),1:((.46,.92,.06),(0,0,-.3))} if CHEER-.2<t<T0('exactly')-.35 else fold if not z else {-1:fold[-1],1:((.36,.74,.34),(0,0,-.3))}
+        win(WAKE+.13*3+.12,OFF+.12);z=t>T0('exactly')-.25;p['hands']={-1:((-.46,.92,.06),(0,0,.3)),1:((.46,.92,.06),(0,0,-.3))} if CHEER-.2<t<T0('exactly')-.35 else fold if not z else {-1:fold[-1],1:((.36,.74,.34),(0,0,-.3))}
         p['face']=merge(lips(t,'D','grin' if t>CHEER else 'O',1.15),cap=1,lid=(.95,.15) if t>T1('exactly')+.02 else .3,brow=(.6,.3),gaze=(0,0));p['head']=(0,-.06,.10 if z else .06*sin(t*8));return p
     if JOLT<t<SHUT2+.34:
         v=t-JOLT;p.update(pos=(4-.55,UP+.20,FZ-1.70),yaw=.15,sit=True,feet={-1:(-.16,.0,.50),1:(.16,.0,.50)},coat='9FD0E8',jump=.34*sin(pi*lim(v/.28)),head=(.25*(v>.35),-.05,0),hands={-1:((-.48,.66,.20),(0,0,.5)),1:((.48,.66,.20),(0,0,-.5))});f.update(mouth='gasp',lid=0,wide=1.,brow=(1.2,-.8),gaze=(.3*(v>.35),.1));return p
@@ -182,8 +188,8 @@ def act(d,T,C,t):
             c=WAKE+.13*ORD[i]+.12
             if c<t<OFF+.12:on=c
             if on is None:continue
-            u=ramp(t,on,on+.16)+.10*spring(t-on-.14,4,8)*(t>on+.14);ch=t>CHEER and i!=CI
-            extra(C,40+i,x+.05,FZ-.03,0,t,1. if ch and i%2 else -1. if t>WAKE and not ch and i!=CI else 0.,.9 if ch else 0.,-.1,UP-.02-.7*(1-u),legs=False)
+            u=(ramp(t,on,on+.20)+.08*spring(t-on-.18,4,8)*(t>on+.18))*(1-ramp(t,OFF-.10,OFF+.10)*(t>WAKE));ch=t>CHEER and i!=CI
+            extra(C,40+i,x+.05,FZ-.03-.9*(1-min(1,u)),0,t,1. if ch and i%2 else -1. if t>WAKE and not ch and i!=CI else 0.,.9 if ch else 0.,-.1,UP-.02-.45*(1-u),legs=False)
     # shots
     M=mary(t);mz=None
     m=draw(T,'S',mary,t,(SH0[0]+.5,SH0[1]+.45,T0('pay')-.22,T0('place'),PUFF,T0('door')-.1,DUCK-.45,S1-.34,LIT+.25,T0('rosie')-.2,T0('who')-.18,RAIN+.12,VANM)) if M else None
@@ -266,7 +272,7 @@ def act(d,T,C,t):
         if on<.01:continue
         dl=who=='D';bed(d,x,dl);br=sin(t*2.6)
         up=(t>RUP and t<SHUT2) if not dl else (JOLT<t<SHUT2+.5)
-        if not up:lying(d,T,who,x,t,br,dict(mouth='O' if br>0 else 'flat',mw=.6,mh=.5,lid=1.,happy=-1,brow=(.1,-.1),gaze=(0,0),cap=1))
+        if not up:lying(d,T,who,x,t,br,dict(mouth='O' if br>0 else 'flat',mw=.6,mh=.5,lid=1.,happy=-1,brow=(.1,-.1),gaze=(0,0),cap=1),u=ramp(t,JOLT-.15,JOLT) if dl else ramp(t,RUP-.15,RUP),end=V(4-.55,UP+.20,FZ-1.70) if dl else V(-.42,UP+.20,FZ-1.45))
         cover(d,x,dl,br if not up else 0.,1. if up else 0.)
         y,z=UP+.04,FZ-1.75;d.b(x+1.62,y+.36,z-.9,.5,.72,.5,'7A4A30',WOOD);d.cyl(x+1.62,y+.86,z-.9,.08,.3,.08,GOLD,METAL);wk=(.25+1.2*(t>RUP)) if not dl else .05;d.put('taper',x+1.62,y+1.12,z-.9,.44,.36,.44,'FFE2A0',wk)
         d.b(x+.3,y+2.0,FZ-3.35,.9,.7,.05,'7A4A30',WOOD);d.b(x+.3,y+2.0,FZ-3.32,.76,.56,.03,'E8A33A' if dl else '7FBF9A',.1)
@@ -306,10 +312,10 @@ def act(d,T,C,t):
             y=max(.07,1.2-6*v*v)
             for q_ in range(6):u=q_/6;rod(T,(M_[0]-.5+1.0*u,y+.10*sin(u*6)*.3,M_[2]+.15*sin(u*5)),(M_[0]-.5+1.0*(u+1/6),y+.03*sin(u*6+1),M_[2]+.15*sin(u*5+.8)),.085,'C8553C',CLOTH)
             for j in range(7):d.ball(M_[0]-.6+1.3*hsh(j),max(.10,1.0-5*v*v+.25*abs(sin(v*12+j))*exp(-4*v)),M_[2]+.2+.5*hsh(j+4),.12,.12,.12,'9BD04A',.1)
-    e=draw(T,'R',rosie,t,(HIT0[0]+.18,T0('place')-.2,WAKE+.45,OFF+.12,RUP,SHUT+.42,SHOW,T0('who')+.05,T0('noon')-.2,AIM)) if rosie(t) else None
+    e=draw(T,'R',rosie,t,(HIT0[0]+.12,T0('place')-.2,WAKE+.45,OFF+.12,RUP,SHUT+.42,SHOW,T0('who')+.05,T0('noon')-.2)) if rosie(t) else None
     if e:
         if e.get('_coin'):h=np.array(e['hands'][1][0]);sixpence(T,_w(e,h+V(0,.19,.06)),.34,e['yaw']+.25*sin(t*6))
-        if e.get('_tube'):drawtube(T,e)
+        if e.get('_tube'):drawtube(T,e,L=max(.05,1.25*ramp(t,AIM-.06,AIM+.14)))
     g=draw(T,'D',dale,t,(T0('notme')-.42,T0('place')-.05,WAKE+.13*3+.12,OFF+.12,JOLT,SHUT2+.34,LEAN)) if dale(t) else None
     if t>S3-.02:
         a=V(2.35,1.75,1.15);b_=(V(*g['_head'])+V(-.05,-.03,.52)) if g is not None and '_head' in g else V(4,5,-1.6);pea(d,T,a+unit(b_-a)*1.5,b_,t,S3,NOSE-S3)
