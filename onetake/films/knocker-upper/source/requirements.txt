@@ -1,0 +1,7 @@
+bpy==4.5.3
+numpy==1.26.4
+moderngl
+pillow
+scipy
+pycairo
+scikit-image
