@@ -168,8 +168,8 @@ def act(d,T,C,t):
             extra(C,30+i,CX[s]+x*1.02,FZ-.02,.1*sin(i),t,hi*(i%2),hi*.8,-.1,y-.56,legs=False)
         # customers
         if t>T0('glass')-.6:
-            for i in range(4):
-                u=((t-T0('glass'))*.36+i*.27)
+            for i in range(2):
+                u=(t-T0('glass'))*.17+.10+.32*i
                 if 0<u<1:z=mix(2.5,-.75,u);extra(C,60+i,3.15+.05*i,z,pi,t,0,0,0,(BASE+LF)*lim((2.25-z)/2.3)+.0)
         for i,(x,z) in enumerate(((-6.0,3.6),(-5.1,4.2),(-7.3,3.9),(7.6,3.0),(8.6,3.5),(6.9,3.9))):
             if T0('screws')<t<T0('dale')-.3 or t<T0('year')-1.2:extra(C,70+i,x,z,pi+.3*(1 if x<0 else -1),t,0.,1. if T0('glass')<t<T0('dale') else 0.,.35)
@@ -208,8 +208,12 @@ def act(d,T,C,t):
         H=e.get('_head')
         if e.get('_mud') and H is not None:
             hd=rot(e['yaw']+e['head'][0],e['head'][1],e['head'][2])
-            for x,y,w_,h_ in((-.27,-.12,.20,.13),(.30,.02,.16,.11),(.16,-.33,.20,.10),(-.10,.33,.24,.10),(-.34,.16,.13,.16),(.24,.30,.13,.09)):z=.445*sqrt(max(.05,1-(x/.46)**2-(y/.46)**2));T.put('ball',*(H+hd@V(x,y,z)),w_,h_,.07,'5E3E28',0,R=hd)
-            for i in range(7):T.ball(*_w(e,V(-.20+.40*hsh(i),.10+.44*hsh(i+5),.30-.12*abs(hsh(i)-.5)-.06*(hsh(i+5)>.6))),.10+.08*hsh(i+2),.08+.06*hsh(i+3),.06,'5E3E28',0)
+            for j,(x,y,k) in enumerate(((-.27,-.10,1.),(.30,.00,.8),(.17,-.33,.9),(-.08,.34,1.),(-.35,.17,.8),(.25,.31,.7))):
+                for q in range(7):      # a flat splat: a middle, drops round it, one long drip
+                    a_=q*1.05+j;r_=0 if q==0 else .055*k*(.8+.6*hsh(j*7+q));X,Y=x+r_*cos(a_),y+r_*sin(a_)-(.05*k if q==4 else 0);z=.446*sqrt(max(.05,1-(X/.46)**2-(Y/.46)**2));n=unit(V(X,Y,z));g=.13*k if q==0 else .055*k*(.7+.7*hsh(q+j));d.put('ball',*(H+hd@V(X,Y,z)),g*1.15,g,.022,'5E3E28',0,R=hd@rot(atan2(n[0],n[2]),-np.arcsin(n[1])))
+            for i in range(26):
+                yy=.06+.50*hsh(i);a_=-1.1+2.2*hsh(i+9);rr=np.interp(yy,[0,.14,.34,.52,.64],[.325,.317,.258,.212,.167])+.012;g=.035+.075*hsh(i+4)**2
+                d.put('ball',*_w(e,V(rr*sin(a_),yy,rr*cos(a_)*.84)),g*1.2,g,g*.8,'5E3E28',0)
         if e.get('_drip') and H is not None:
             for i in range(9):a=i*.75;T.ball(H[0]+.40*cos(a),H[1]+.42*sin(a)*.5+.25,H[2]+.25,.16,.11,.12,'7F8F3A',.05)
     if t>FALL:

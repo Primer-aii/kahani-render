@@ -147,7 +147,7 @@ def row(d,L,tilt=0.):
             p=V(CX[1]+WID/2,BASE+L,0);R=rot(0,0,-.105*tilt);stamp(d,SH[i],p+R@V(CX[i]-p[0]-.10*tilt,0,0),R)
         else:stamp(d,SH[i],(CX[i],BASE+L,0))
 def crack(d,T,L,k):
-    x0=CX[1]+WID/2;P=[(x0+.30*(-1)**j*(.4+hsh(j)),BASE+L+.3+j*.95,FZ+.24) for j in range(12)];n=int(11*lim(k))
+    x0=CX[1]+WID/2;P=[(x0+.30*(-1)**j*(.4+hsh(j)),BASE+L+.3+j*.95,FZ+.185) for j in range(12)];n=int(11*lim(k))
     for a,b_ in zip(P[:n],P[1:n+1]):rod(d,a,b_,.13,'1B0E14',0);rod(d,b_,V(*b_)+V(.45*(-1)**int(a[1]*3),.30,0),.05,'1B0E14',0)
 def gable(d,T,t,op,L):
     """Dale's own front door"""
