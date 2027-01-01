@@ -30,10 +30,11 @@ class Kahani(SB):
     # ------------------------------------------------------------- the silly game; everybody on the floor of the living room
     def bt(s,t,W,H,keys,A,ex=(),L='shaam',gr=True,**k):
         B,P=s.dadi(t,(2.3,.95),PI-.35);return s.go(t,W,H,'baithak',look('ghar_shaam',expo=1.16) if L=='shaam' else look('ghar_raat',mul=(1.,.95,.98),expo=1.32) if L=='raat' else L,keys,A+(B if gr else []),list(ex)+(P if gr else []),**k)
+    _legs=False
     def tin(s,t,who,nap,mf=None,df=None,bf=None,mq=None,dq=None,bq=None):
         """mom left, baby middle, dad right, on the rug; nap = 0..1 napkin over the face of who"""
         C="chest";up=lambda k:{'hL':dict(p=(-.20,.38,.02+.16*k),**{'from':C},hand='hold',dir=(.3,.1,1),z='top'),'hR':dict(p=(.20,.38,.02+.16*k),**{'from':C},hand='hold',dir=(-.3,.1,1),z='top')}
-        lg={'aage':.85};A=[('mom',{**zameen(t),**(lg if nap<=0 or who!='mom' else {}),**(up(1) if who=='mom' and nap>0 else {}),**(mq or {})},mf or face('khush',eyes='happy'),(-.78,.10,0),PI+.45),('dad',{**zameen(t+1),**(lg if nap<=0 or who!='dad' else {}),**(up(1) if who=='dad' and nap>0 else {}),**(dq or {})},df or face('khush',eyes='happy'),(.82,.10,0),PI-.45),s.baby(t,bf or face('khush',eyes='happy'),bq or {},(0,-.28,0),PI,'b12',False)]
+        lg={'aage':.85} if s._legs else {};s._legs=False;A=[('mom',{**zameen(t),**(lg if nap<=0 or who!='mom' else {}),**(up(1) if who=='mom' and nap>0 else {}),**(mq or {})},mf or face('khush',eyes='happy'),(-.78,.10,0),PI+.45),('dad',{**zameen(t+1),**(lg if nap<=0 or who!='dad' else {}),**(up(1) if who=='dad' and nap>0 else {}),**(dq or {})},df or face('khush',eyes='happy'),(.82,.10,0),PI-.45),s.baby(t,bf or face('khush',eyes='happy'),bq or {},(0,-.28,0),PI,'b12',False)]
         ex=[]
         if nap>0:
             p,h,z=((-.78,.10),PI+.45,.98) if who=='mom' else ((.82,.10),PI-.45,1.07);ex=[s.rum.at(own(p,h,0,.37*z,.64*z+ (1-nap)*.5),Rz(h-PI)@Rx(.06),1.55*z)]
@@ -45,7 +46,7 @@ class Kahani(SB):
         if not hasattr(s,'_ck'):T=Thing();T.cyl(0,0,0,.26,.02,'#ffffff',n=30);T.cyl(0,0,.02,.22,.13,'#ff9fc0',n=30,bevel=.02);T.cyl(0,0,.15,.15,.09,'#fff6e6',n=26,bevel=.015);T.cyl(0,0,.24,.016,.11,'#2f7de0',n=10);s._ck=roshan(T,.3)
         F=Thing();F.ball(0,0,.385,.030,'#ffd23a',sub=2,sq=(.8,.8,1.7+.3*S_(t*19)),em=1.6);return [s._ck.at(p),F.at(p)]
     def a2(s,t,T,W,H):return s.bt(t,W,H,[(0,((.15,-3.6,1.30),(.06,.4,.70),62,-.03))],[('momP',{**haath_hilao(t),'head':(-.2,0,0)},face('neend',mouth='o',k=.7) if t>.9 else face('khush'),(-.95,.5),PI+.3),('dadP',{**sir_pakad(t) ,**khada(t),'hL':dict(p=(-.30,.10,1.50),hand='fist',dir=(-.3,0,1)),'hR':dict(p=(.34,.10,1.45),hand='fist',dir=(.3,0,1)),'head':(.2,.1,0)},face('neend',mouth='open',k=.7),(.95,.5),PI-.3),s.baby(t,face('ghamand',eyes='half',look=(.8*S_(t*2.5),0)),{'head':(-.4*S_(t*2.5),0,0)},(0,-.15,0),PI,'b12',False)],L='raat')
-    def a3(s,t,T,W,H):A,ex=s.tin(t,'mom',0);return s.bt(t,W,H,[(0,((.1,-3.1,1.05),(.05,.2,.52),58,.03))],A,ex)
+    def a3(s,t,T,W,H):s._legs=True;A,ex=s.tin(t,'mom',0);return s.bt(t,W,H,[(0,((.1,-3.1,1.05),(.05,.2,.52),58,.03))],A,ex)
     def a4(s,t,T,W,H):m=s.m('m1');u=E3(t/.2);A,ex=s.tin(t,'mom',u,bf=face('chamak',eyes='dot',look=(-.5,-.2),mouth='grin'),df=face('khush',eyes='happy',mouth='grin'),bq={'head':(.45,.12,0)},mq={'head':(0,0,.10*S_(t*6))});return s.bt(t,W,H,[(0,((.45,-2.1,.95),(-.45,.05,.68),48,-.04))],A,ex)
     def b1(s,t,T,W,H):A,ex=s.tin(t,'mom',1,bf=face('chamak',eyes='dot',look=(-.5,-.2),mouth='o',k=.3),bq={'head':(.45,.12,0)},mq={'head':(0,0,.10*S_(t*6))});return s.bt(t,W,H,[(0,((-.15,-2.0,.95),(-.72,.10,.76),46,.04))],A,ex,gr=False)
     def khich(s,t,W,H,keys,who='mom',m=0.,w=.30):
@@ -54,12 +55,12 @@ class Kahani(SB):
         p,h,z=((-.78,.10),PI+.45,.98) if who=='mom' else ((.82,.10),PI-.45,1.07);P0=own(p,h,0,.37*z,.64*z);P1=np.array([sg*.20,-.62,.42]);P=P0*(1-u)+P1*u;return s.bt(t,W,H,keys,A,[s.rum.at(P,Rz((h-PI)*(1-u))@Rx(.06+.5*u)@Ry(.9*u*sg),1.55*z*(1-.35*u))],gr=False)
     def b2(s,t,T,W,H):return s.khich(t,W,H,[(0,((.30,-2.1,.95),(-.40,.05,.68),48,-.03))],'mom',0,wt('n2','pull')-s.t0)
     def b3(s,t,T,W,H):m=s.m('m2');A,ex=s.tin(t,'mom',0,mf=face('khush',eyes='happy',**talk(m,'open')),bf=face('hasna'),bq={'head':(.45,.10,0)},mq={'head':(-.1,.02,.06*m),'hL':dict(p=(-.42,.10,.10),**{'from':'chest'},hand='open',dir=(-.3,.1,1)),'hR':dict(p=(.42,.10,.10),**{'from':'chest'},hand='open',dir=(.3,.1,1))});return s.bt(t,W,H,[(0,((-.20,-1.75,.95),(-.62,.10,.80),44,.05))],A,ex,gr=False)
-    def c1(s,t,T,W,H):return s.khich(t,W,H,[(0,((-.25,-2.15,.95),(.45,.05,.70),48,.04))],'dad',0,.62)
+    def c1(s,t,T,W,H):return s.khich(t,W,H,[(0,((-.25,-2.25,.98),(.45,.05,.78),50,.04))],'dad',0,.62)
     def c2(s,t,T,W,H):return s.khich(t,W,H,[(0,((.30,-2.1,.95),(-.40,.05,.68),48,-.04))],'mom',0,.62)
-    def c3(s,t,T,W,H):A,ex=s.tin(t,'dad',1,mf=face('hasna'),bf=face('hasna'),dq={'head':(0,0,.14*S_(t*7))});return s.bt(t,W,H,[(0,((.0,-3.1,1.1),(.1,.2,.62),54,.02))],A,ex)
+    def c3(s,t,T,W,H):s._legs=True;A,ex=s.tin(t,'dad',1,mf=face('hasna'),bf=face('hasna'),dq={'head':(0,0,.14*S_(t*7))});return s.bt(t,W,H,[(0,((.0,-3.1,1.1),(.1,.2,.62),54,.02))],A,ex)
     def c4(s,t,T,W,H):
         v=t/1.6;z=4.9-1.25*t;L=look('raat',expo=1.40,mul=(.92,.88,1.02));F=lambda i:{**khada(t,i),'air':1,'lean':.45,'hL':dict(p=(-.55,.1,1.1+.05*S_(t*20+i)),hand='open',dir=(-1,.2,.2)),'hR':dict(p=(.55,.1,1.1-.05*S_(t*20+i)),hand='open',dir=(1,.2,.2)),'fL':dict(p=(-.16,-.25,.20)),'fR':dict(p=(.16,-.30,.26)),'head':(0,.12,0)};return s.go(t,W,H,'sadak',L,[(0,((.1,-2.4,1.7),(.1,3.,3.2),66,.06))],[('momM',F(0),face('khush',mouth='grin'),(-.95,2.6,z+.3),PI+.2),('dadM',F(1),face('khush',mouth='grin'),(1.1,2.6,z),PI-.2)],free=True)
-    def c5(s,t,T,W,H):A,ex=s.tin(t,'mom',0,mf=face('hasna'),df=face('hasna'),bf=face('hasna'),mq={'head':(0,0,.08*S_(t*9))},dq={'head':(0,0,.08*S_(t*9+1))},bq={'hL':dict(p=(-.3,.1,.10+.06*S_(t*12)),**{'from':'chest'},hand='open',dir=(-.3,0,1)),'hR':dict(p=(.3,.1,.10-.06*S_(t*12)),**{'from':'chest'},hand='open',dir=(.3,0,1))});return s.bt(t,W,H,[(0,((.1,-2.7,.95),(.02,.1,.66),50,-.03))],A,ex)
+    def c5(s,t,T,W,H):s._legs=True;A,ex=s.tin(t,'mom',0,mf=face('hasna'),df=face('hasna'),bf=face('hasna'),mq={'head':(0,0,.08*S_(t*9))},dq={'head':(0,0,.08*S_(t*9+1))},bq={'hL':dict(p=(-.3,.1,.10+.06*S_(t*12)),**{'from':'chest'},hand='open',dir=(-.3,0,1)),'hR':dict(p=(.3,.1,.10-.06*S_(t*12)),**{'from':'chest'},hand='open',dir=(.3,0,1))});return s.bt(t,W,H,[(0,((.1,-2.7,.95),(.02,.1,.66),50,-.03))],A,ex)
     # ------------------------------------------------------------- the banana
     HC=(.05,-.30)
     def high(s,p=None,h=0.):
@@ -236,7 +237,7 @@ class Kahani(SB):
     def p3_(s,t,T,W,H):
         W0=[wt('n16',q)-s.t0 for q in('rope','hooks','mints')];B=np.array([.60,-.30,.30]);ex=s.bag((.60,-.30));Q=[s.coil(),s.hk,s.mint]
         for i,(w,o) in enumerate(zip(W0,Q)):
-            d=t-w+.22;u=max(d-.30,0)/.28;h0=own((.55,.42),PI-.1,.16,.56,.98)
+            d=t-w+.22;u=max(d-.30,0)/.28;h0=own((.55,.42),PI-.1,.16,.56,.98 if i!=1 else .74)
             if 0<d and u<1:hold=True;ex.append(o.at(h0*(1-u)+np.array([.60,-.30,.30])*u+[0,0,-.05*u],Rz((1.57 if i==1 else .3)+2*u),1.3 if i==2 else .85 if i==0 else 1.1))
         return s.fr(t,W,H,[(0,((.95,-2.3,1.35),(.52,.0,.72),48,-.04))],[s.dp(t,q={'hL':dict(p=(-.30,.50,.74),hand='open',dir=(0,1,-.1),z='top'),'hR':dict(p=(.16,.46,.90),hand='hold',dir=(0,1,.2),z='top')},p=(.55,.42),h=PI-.1)],ex,gr=False)
     def coil(s):

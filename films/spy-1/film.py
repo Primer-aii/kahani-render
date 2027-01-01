@@ -138,7 +138,7 @@ class Kahani(SB):
     def j4(s,t,T,W,H):
         u=t/T;return s.gl_(t,W,H,[(0,((0,-4.0,1.5),(0,.2,1.05),72,.02))],[('momM',{**chal(t*1.5),'lean':.2},face('ghamand',eyes='dot'),(-3.5+1.3*u,.15+1.2*(1-min(u*2.2,1))),PI+1.25),('dadM',{**chal(t*1.5),'lean':.2},face('ghamand',eyes='dot'),(3.5-1.3*u,.15+1.2*(1-min(u*2.2,1))),PI-1.25)])
     def j5(s,t,T,W,H):
-        w=wt('n14','spit')-s.t0;u=min(max((t-w)/.5,0),1);p=np.array([.0,.28,.86])+u*np.array([.48,-.35,.02])+[0,0,.16*S_(PI*u)];on=t<w;return s.bc(t,W,H,[(0,((.25,-1.35,1.1),(0,.55,.90),46,.05))],[s.baby(t,face('gussa',eyes='dot') if on else face('hairan',eyes='half',mouth='o',k=.6),{'head':(-(0),-.05 if on and t>w-.3 else .05,0)},pac=on)],[] if on or u>=1 else [s.ch3.at(tuple(p),Rx(7*u)@Rz(4*u),.95)])
+        w=wt('n14','spit')-s.t0;u=min(max((t-w)/.5,0),1);p=np.array([.0,.04,.86])+u*np.array([.46,-.20,.02])+[0,0,.16*S_(PI*u)];on=t<w;return s.bc(t,W,H,[(0,((.25,-1.35,1.1),(0,.55,.90),46,.05))],[s.baby(t,face('gussa',eyes='dot') if on else face('hairan',eyes='half',mouth='o',k=.6),{'head':(-(0),-.05 if on and t>w-.3 else .05,0)},pac=on)],[] if on or u>=1 else [s.ch3.at(tuple(p),Rx(7*u)@Rz(4*u),.95)])
     def j6(s,t,T,W,H):
         w=at('w2')-s.t0;k=(t>w)*max(.25,math.exp(-1.2*max(t-w,0)));im=s.bc(t,W,H,[(0,((-.05,-.9,.98),(0,.55,.90),44,-.05))],[s.baby(t,face('rona',eyes='squeeze',mouth='shout',k=.9+.1*S_(t*30)) if t>w else face('hairan',eyes='squeeze',mouth='o',k=.6),{'head':(-(0),.14,.03*S_(t*26))},pac=False)],shake_=.03*(t>w));return FX.speedlines(im,960,500,.55*k,1+int(t*14),46,470) if t>w else im
     def k1_(s,t,T,W,H):
@@ -167,13 +167,16 @@ class Kahani(SB):
     def l5(s,t,T,W,H):
         a=.9*t;im=s.tzo(t,W,H,[(0,((-.95,-1.65,.55),(-1.02,-.3,.36),40,.05))],{'lean':.20,'hR':dict(p=(.3,.2,.5),hand='fist')},a=1.9*E3(t/.7)+.5*E3((t-.75)/.2));return im
     def l6(s,t,T,W,H):m=s.m('m4');w=wt('m4','stop')-s.t0;return s.tzo(t,W,H,[(0,((-.35,-1.65,1.35),(-.90,.25,1.20),46,-.04))],{'lean':.12,'head':(-(.35),-.02,.05*m),'hL':dict(p=(-.34,.30,.06 if t>w-.1 else -.15),**{'from':'chest'},hand='stop' if t>w-.1 else 'flat',dir=(0,.3,1),z='top')},face('hairan' if t>w-.1 else 'normal',eyes='dot',look=(.5,.1),**talk(m,'smile')))
+    def ring_p(s,p,z,u):
+        """from his hand, over the top of the pole, down"""
+        a=np.array([p[0]+.25,p[1]+.16,p[2]+.30]);b=np.array([p[0],p[1],p[2]+.44]);c=np.array([p[0],p[1],p[2]+z]);return tuple(a*(1-u/.5)+b*(u/.5) if u<.5 else b+(c-b)*((u-.5)/.5)**1.5)
     def girna_(s,t,w,p,i):
         """ring i drops on the pole at w"""
-        u=inn(min(max((t-w+.30)/.30,0),1),1.5);z=.035+.062*i;return s.chl[i].at((p[0]+.34*(1-u),p[1]-.06*(1-u),p[2]+z+.30*S_(PI*min(u*1.0,1))*(1-u)+.34*(1-u)),Ry(.35*(1-u)))
+        u=min(max((t-w+.36)/.36,0),1);z=.035+.062*i;return s.chl[i].at(s.ring_p(p,z,u),Ry(.25*(1-u)))
     def rr(s,t,W,H,i,w,keys):
-        u=min(max((t-w+.30)/.30,0),1);hz=.50+.30*(1-u);return s.tzo(t,W,H,keys,bf=face('khush',eyes='closed',mouth='line'),bq={'head':(-(.25),-.06,.12),'hL':dict(p=(-.19,.42,-.16-.12*(1-u)),**{'from':'chest'},hand='open',dir=(.3,1,-.2),z='top'),'hR':dict(p=(.19,.42,-.16-.12*(1-u)),**{'from':'chest'},hand='open',dir=(-.3,1,-.2),z='top')},n=i,ex=[s.girna_(t,w,(.55,-.42,0),i)])
-    def m1_(s,t,T,W,H):w=wt('n18','click')-s.t0;im=s.rr(t,W,H,0,w,[(0,((.25,-1.95,.80),(.55,-.05,.42),42,.05))]);return FX.pop(im,*s.px((.55,-.42,.10)),t-w,240) if 0<=t-w<.4 else im
-    def m2_(s,t,T,W,H):w=wt('n18','click',2)-s.t0;im=s.rr(t,W,H,1,w,[(0,((.95,-1.85,.70),(.55,-.05,.42),42,-.05))]);return FX.pop(im,*s.px((.55,-.42,.16)),t-w,240) if 0<=t-w<.4 else im
+        u=min(max((t-w+.36)/.36,0),1);hz=0;v_=min(u/.5,1);HL=dict(world=tuple(np.array(s.ring_p((.55,-.42,0),.035+.062*i,min(u,.5)))*(1-E3((u-.5)/.5))+np.array([.72,-.22,.22])*E3((u-.5)/.5)+np.array([.10*(1-E3((u-.5)/.5)),.05,-.01])),hand='hold',dir=(-.8,-.3,.2),z='top');return s.tzo(t,W,H,keys,bf=face('khush',eyes='closed',mouth='line'),bq={'head':(-(.25),-.06,.12),'hL':HL,'hR':dict(p=(.19,.42,-.16-.12*(1-u)),**{'from':'chest'},hand='open',dir=(-.3,1,-.2),z='top')},n=i,ex=[s.girna_(t,w,(.55,-.42,0),i)])
+    def m1_(s,t,T,W,H):w=wt('n18','click')-s.t0;im=s.rr(t,W,H,0,w,[(0,((.25,-1.95,1.25),(.56,-.12,.30),50,.04))]);return FX.pop(im,*s.px((.55,-.42,.10)),t-w,240) if 0<=t-w<.4 else im
+    def m2_(s,t,T,W,H):w=wt('n18','click',2)-s.t0;im=s.rr(t,W,H,1,w,[(0,((.90,-1.90,1.20),(.56,-.12,.30),50,-.04))]);return FX.pop(im,*s.px((.55,-.42,.16)),t-w,240) if 0<=t-w<.4 else im
     def m3_(s,t,T,W,H):
         u=E3((t-.25)/.2);return s.tzo(t,W,H,[(0,((0,-3.0,1.15),(-.22,.3,.82),54,.03))],{'lean':.22,'head':(-(0),-.15,0)},face('dard',eyes='squeeze',mouth='side',sweat=1),{'hL':dict(p=(-.42,.05,-.2+.62*u),**{'from':'chest'},hand='open',dir=(-.3,0,1)),'hR':dict(p=(.42,.05,-.2+.62*u),**{'from':'chest'},hand='open',dir=(.3,0,1))},face('khush',eyes='happy'))
     def m4_(s,t,T,W,H):
@@ -208,7 +211,7 @@ class Kahani(SB):
         q=ghutno(t*v,1.,up)
         if pac:q['extra']=chusni
         if ck:q['hR']=dict(p=(.24,.62,.62),hand='hold',dir=(0,1,.5),z='top',over=biskut)
-        return s.gl_(t,W,H,keys,[('b9',q,f or face('gussa',eyes='dot'),(x,s.LANE),h)]+list(A),s.btk(n,lambda a,b:abs(b-s.LANE)<.22 or (b<s.LANE and (v>3 or abs(a-x)<.62)))+list(ex),L=L)
+        return s.gl_(t,W,H,keys,[('b9',q,f or face('gussa',eyes='dot'),(x,s.LANE),h)]+list(A),s.btk(n,lambda a,b:abs(b-s.LANE)<(.22 if v>3 else .17) or (b<s.LANE and (v>3 or abs(a-x)<.62)))+list(ex),L=L)
     def o1(s,t,T,W,H):return s.crl(t*.25,W,H,[(0,((.0,-2.75,.55),(-.22,-.66,.50),46,-.04))],-.5,face('ghamand',eyes='dot',look=(.2,0)),h=PI-.35,up=-.1)
     def o2(s,t,T,W,H):
         w=wt('n20','duck')-s.t0;u=E3((t-w+.35)/.25);p=(-.6,.35);return s.gl_(t,W,H,[(0,((.4,-3.2,1.35),(0,.0,.72),54,.03))],[('dad',{**khada(t),'lean':.45*u,'hip':(0,0,-.16*u),'head':(-(.1),-.1,0),'hR':dict(p=(.18,.40,.80-.58*u),hand='hold',dir=(0,1,-.2),z='top'),'hL':dict(p=(-.25,.1,.72),hand='fist')},face('khush',eyes='dot',look=(.2,.6),mouth='grin'),p,PI+.15)],s.btk(40)+[s.dk_.at(tuple(own(p,PI+.15,.18,.46,(.72-.60*u))) if t<w+.05 else tuple(own(p,PI+.15,.18,.46,.12)-np.array([0,0,.12*min((t-w)*8,1)])),Rz(.3),.85)],L='ghar_din')
