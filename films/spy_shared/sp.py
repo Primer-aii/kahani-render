@@ -54,7 +54,7 @@ def pack():
     return roshan(T,.25)
 def lapta():
     """rolled carpet 1.5 long along x, r .17, centre at the origin"""
-    T=Thing();T.cyl(-.75,0,0,.17,1.5,'#c22f45',axis='x',n=28,bevel=.02);[T.cyl(-.75+a,0,0,.174,.06,'#ffcf3a',axis='x',n=28) for a in(.10,.72,1.34)];[T.cyl(q*.752-.005,0,0,R,.01,c_,axis='x',n=24) for q in(-1,1) for R,c_ in((.14,'#ffe0a8'),(.105,'#c22f45'),(.07,'#ffe0a8'),(.035,'#c22f45'))];return roshan(T,.2)
+    T=Thing();T.cyl(0,0,0,.17,1.5,'#c22f45',axis='x',n=28,bevel=.02);[T.cyl(a,0,0,.174,.06,'#ffcf3a',axis='x',n=28) for a in(-.62,0,.62)];[T.cyl(q*.752-.005,0,0,R,.01,c_,axis='x',n=24) for q in(-1,1) for R,c_ in((.14,'#ffe0a8'),(.105,'#c22f45'),(.07,'#ffe0a8'),(.035,'#c22f45'))];return roshan(T,.2)
 def qalin():
     """flat carpet 1.5 x 1.9"""
     T=Thing();T.box(0,0,0,1.5,1.9,.025,'#c22f45','cloth',.005);T.box(0,0,.02,1.3,1.7,.012,'#ffcf3a','cloth',0);T.box(0,0,.027,1.2,1.6,.012,'#a8243a','cloth',0);[T.cyl(0,y,.036,.20,.008,'#ffcf3a',n=4) for y in(-.5,0,.5)];[T.box(x*.72/6.,s_*.99,.004,.05,.09,.01,'#ffe0a8',bevel=0) for x in range(-6,7) for s_ in(-1,1)];return roshan(T,.2)
@@ -221,7 +221,7 @@ class SB(TB):
     # ------------------------------------------------ actors
     def baby(s,t,f=None,q=None,p=None,h=PI,n='b4',pac=True,z=.42,ex=None):
         """sits in the crib (p None) or anywhere"""
-        p=p or (s.CR[0],s.CR[1]+.02,z);q={**zameen(t),**(q or {})};F=[x for x in(chusni if pac else None,ex) if x]
+        p=p or (s.CR[0],s.CR[1]+.02,z);q=dict(q) if (q or {}).get('hip') is not None and q['hip'][2]>-.2 else {**zameen(t),**(q or {})};F=[x for x in(chusni if pac else None,ex) if x]
         if F:q['extra']=saath(*F)
         return (n,q,f or face('normal',blink=blink(t)),p,h)
     def palna_(s,p=None,h=0.,k=1.):p=p or s.CR;return s.cr.at((p[0],p[1],0),Rz(h)@np.diag([1.22,1.12,1.]),k)

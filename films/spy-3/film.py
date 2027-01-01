@@ -215,7 +215,7 @@ class Kahani(SB):
     BX0=(0.,.35)
     def gir(s,t,p,n,h,u,sg=1):
         """tumbles down"""
-        return (n,{**khada(t),'ulta':True,'air':1,'roll':sg*PI*(1-u),'pivot':(0,0,.95*(1-u)+.4*u)} if u<1 else {**zameen(t)},face('dard'),p,h)
+        return (n,{**khada(t),'ulta':True,'air':1,'roll':sg*PI*(1-u),'pivot':(0,0,.95*(1-u)+.4*u)} if u<1 else {**zameen(t),'aage':.85},face('dard'),p,h)
     def k2_(s,t,T,W,H):
         u=inn(min(t/.42,1),1.6);k=t-.42;A=[s.gir(t,(-.55-.5*S_(PI*u),.35,.52*(1-u)),'momS',PI+.3,u,-1),s.gir(t,(.57+.5*S_(PI*u),.38,.52*(1-u)),'dadS',PI-.3,u)];im=s.hall(t,W,H,[(0,((-.3,-3.5,1.15),(0,.3,.75),54,-.04))],A,[s.gard((0,.3,0),k,10,1.2,.16,'#cfd6f5',.3) if k>0 else None],hr=False,shake_=.05*(0<k<.3));return im
     def bax(s,t,W,H,keys,y=.35,z=0.,mq=None,dq=None,mf=None,df=None,mn='momS',dn='dadS',A=(),ex=(),x=0.,inside=True,gl=True,track=False,hm=PI+.2,hd=PI-.2,arm=None,**k):
@@ -246,14 +246,14 @@ class Kahani(SB):
     def l7(s,t,T,W,H):
         m=s.m('v2');A,P=s.vl(t,{'hL':dict(p=(-.30,.34,1.0),hand='point',dir=(-.1,.2,1),z='top'),'head':(0,0,.05*m)},face('ghamand',eyes='dot',**talk(m,'grin')),(2.35,.6),PI-.2);return s.hall(t,W,H,[(0,((2.0,-1.9,1.2),(2.25,.6,1.30),48,.04))],A,P,hr=False,track=True)
     # ------------------------------------------------ one person left
-    SB_=(.95,-.95)
+    SB_=(.70,-.76)
     def mj(s,t,f=None,q=None,sock=True,p=None,h=PI,pac=True):
         p=p or (*s.SB_,0);q={**khada(t),**({'hR':dict(p=(.22,.26,.84),hand='hold',dir=(0,.4,1),z='top')} if sock else {}),**(q or {})};return s.baby(t,f,q,p,h,'b12',pac),([s.mz_.at(own(p,h,.22*.7,.33*.7,1.08*.7),Rz(h-PI),1.25)] if sock else [])
     def m1_(s,t,T,W,H):
         u=E3((t-.1)/.3);return s.vv(t,W,H,[(0,((2.15,-1.0,.55),(2.30,.6,1.35),50,.05))],{'head':(.2,-.45*u,0),'lean':.15*u},face('ghamand',eyes='dot',look=(-.3,.8*u),mouth='smirk') if t<.6 else face('hairan',eyes='dot',look=(-.3,.8),mouth='line'),p=(2.35,.6),h=PI-.25,hr=False,track=True,free=True)
     def m2_(s,t,T,W,H):
         A,P=s.vl(t,{'head':(.3,-.4,0)},face('hairan',eyes='dot',look=(-.5,.7),mouth='line'),(2.45,-.6),PI-1.0);B,Q=s.mj(t,face('normal',eyes='dot',look=(.6,-.5)),{'head':(-.4,.2,0)},False);return s.hall(t,W,H,[(0,((1.0,-5.0,2.3),(1.5,-.4,.85),56,-.02))],A+[B],P+Q,hr=False,track=True)
-    def m3_(s,t,T,W,H):A,P=s.mj(t,face('normal',eyes='dot',look=(-.4,.5),blink=blink(t+2.)),{'head':(.15,-.10,0)});return s.hall(t,W,H,[(0,((.85,-2.9,.90),(.95,-.95,.78),44,.03))],[A],P,hr=False,track=True)
+    def m3_(s,t,T,W,H):A,P=s.mj(t,face('normal',eyes='dot',look=(-.4,.5),blink=blink(t+2.)),{'head':(.15,-.10,0)});return s.hall(t,W,H,[(0,((.60,-2.7,.90),(.70,-.76,.78),44,.03))],[A],P,hr=False,track=True)
     def m4_(s,t,T,W,H):
         m=s.m('v3');A,P=s.vl(t,{'lean':.42,'head':(.1,-.05,.05*m),**{k:v for k,v in kamar(t).items() if k in('hL','hR')}},face('hasna',**talk(m,'open')),(2.05,-.75),PI-1.15);B,Q=s.mj(t,face('normal',eyes='dot',look=(.6,-.4)),{'head':(-.5,.18,0)});return s.hall(t,W,H,[(0,((.95,-3.3,1.05),(1.45,-.8,1.05),50,-.04))],A+[B],P+Q,hr=False,track=True)
     DB=(3.92,4.30)
@@ -265,7 +265,7 @@ class Kahani(SB):
     def n3_(s,t,T,W,H):
         m=s.m('m7');hit={'hL':dict(p=(-.32,.34,1.15+.04*S_(t*18)),hand='fist',dir=(0,.3,1),z='top'),'hR':dict(p=(.32,.34,1.15-.04*S_(t*18)),hand='fist',dir=(0,.3,1),z='top'),'head':(0,0,.05*m)};w=wt('m7','like')-s.t0
         if t<w-.1:return s.bahar(t,W,H,[(0,((.1,-12.4,32.9),(-.15,-8.4,32.85),46,.04))],face('gusse_me_chillana',eyes='dot',**talk(m,'shout')),face('dara'),hit,{'hL':dict(p=(-.3,.3,1.1),hand='flat',dir=(0,.2,1),z='top')})
-        R=[s.km3.at((-.55,-.95,1.55),k=1.)] if False else [];A,P=s.mj(t,face('chamak',eyes='dot'),None,False);return s.hall(t,W,H,[(0,((.9,-2.3,.98),(.95,-.95,.92),42,-.04))],[A],P,hr=False,track=True)
+        R=[s.km3.at((-.55,-.95,1.55),k=1.)] if False else [];A,P=s.mj(t,face('chamak',eyes='dot'),None,False);return s.hall(t,W,H,[(0,((.65,-2.1,.98),(.70,-.76,.92),42,-.04))],[A],P,hr=False,track=True)
     def kn(s,t,hd=None,a=0.):
         """ear at the door, one hand at the knob"""
         return {'hL':dict(world=(4.44,4.60,1.00),hand='fist',dir=(.8,.6,0),z='back'),'hR':dict(p=(.26,.10,.66),hand='fist'),'side':-.12 if False else 0.,'head':(hd if hd is not None else 0.,0,.0)}
