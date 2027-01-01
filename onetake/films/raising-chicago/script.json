@@ -1,0 +1,137 @@
+[
+ {
+  "id": "hook",
+  "who": "N",
+  "text": "Six hundred men are about to lift all of these buildings."
+ },
+ {
+  "id": "hand",
+  "who": "N",
+  "text": "By hand."
+ },
+ {
+  "id": "inside",
+  "who": "N",
+  "text": "With everyone still inside."
+ },
+ {
+  "id": "told",
+  "who": "D",
+  "text": "“Nobody told me!”"
+ },
+ {
+  "id": "sd1",
+  "who": "N",
+  "text": "says Dale."
+ },
+ {
+  "id": "year",
+  "who": "N",
+  "text": "This is Chicago, 1860{eighteen sixty}."
+ },
+ {
+  "id": "flat",
+  "who": "N",
+  "text": "The city is so flat, filthy water has nowhere to go."
+ },
+ {
+  "id": "cholera",
+  "who": "N",
+  "text": "Six years ago, cholera killed one in seventeen people."
+ },
+ {
+  "id": "need",
+  "who": "N",
+  "text": "Sewers need a slope."
+ },
+ {
+  "id": "dig",
+  "who": "N",
+  "text": "But this ground is too low to dig."
+ },
+ {
+  "id": "dont",
+  "who": "R",
+  "text": "“Then we don’t dig,”"
+ },
+ {
+  "id": "sr1",
+  "who": "N",
+  "text": "says Rosie."
+ },
+ {
+  "id": "plan",
+  "who": "N",
+  "text": "Put the pipes on top. Bury them under a new street."
+ },
+ {
+  "id": "hole",
+  "who": "D",
+  "text": "“But my shop will be in a hole!”"
+ },
+ {
+  "id": "lift",
+  "who": "R",
+  "text": "“Not if we lift it.”"
+ },
+ {
+  "id": "screws",
+  "who": "N",
+  "text": "Six thousand giant screws go under the walls. Ten for every man."
+ },
+ {
+  "id": "crack",
+  "who": "N",
+  "text": "Lift one side too fast, and it cracks."
+ },
+ {
+  "id": "signal",
+  "who": "N",
+  "text": "One signal."
+ },
+ {
+  "id": "turn",
+  "who": "N",
+  "text": "Quarter turn."
+ },
+ {
+  "id": "rise",
+  "who": "N",
+  "text": "Thirty-five thousand tons rise a fraction of an inch."
+ },
+ {
+  "id": "again",
+  "who": "N",
+  "text": "Again. And again."
+ },
+ {
+  "id": "five",
+  "who": "N",
+  "text": "Five days later, the whole row is almost five feet higher."
+ },
+ {
+  "id": "glass",
+  "who": "N",
+  "text": "Not one window broke. The shops never even closed."
+ },
+ {
+  "id": "city",
+  "who": "N",
+  "text": "Building by building, Chicago climbed out of the mud."
+ },
+ {
+  "id": "dale",
+  "who": "N",
+  "text": "Then Dale opens his front door."
+ },
+ {
+  "id": "who",
+  "who": "D",
+  "text": "“Rosie! Who moved the street?”"
+ },
+ {
+  "id": "you",
+  "who": "R",
+  "text": "“Nobody. We moved you.”"
+ }
+]
