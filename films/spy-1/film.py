@@ -32,8 +32,8 @@ class Kahani(SB):
     def a1(s,t,T,W,H):
         d=E3((t-1.2)/.2)-E3((t-1.95)/.2);return s.bc(t,W,H,[(0,((.05,-1.15,1.05),(0,.55,.88),44,.04))],[s.baby(t,face('normal',look=(-.9*d,0),blink=blink(t+1.9)),{'head':(-(-.25*d),0,0)})])
     def a2(s,t,T,W,H):
-        r=rassi((-2.5,2.9,2.5),(-2.5,2.45,.9));m=('momM',{**khada(t),'head':(-(.35),0,0),'hR':dict(p=(.05,.25,1.15),hand='fist',dir=(0,0,1),z='top'),'hL':dict(p=(-.05,.25,.95),hand='fist',dir=(0,0,1),z='top')},face('ghamand',eyes='dot'),(-1.72,1.20),PI+.15);d=('dadM',{**khada(t+1),**kamar(t),'head':(-(-.35),0,0)},face('ghamand',eyes='dot'),(1.72,1.20),PI-.15)
-        k=E3((t-.05)/.3);return s.bc(t,W,H,[(0,((0,-3.5+.3*k,1.35),(0,.9,1.12),62,0))],[m,d,s.baby(t,face('thaka',eyes='half',look=(0,0)))],s.jet((1.72,1.20),PI-.15,t,False))
+        r=rassi((-2.5,2.9,2.5),(-2.5,2.45,.9));m=('momM',{**khada(t),'head':(-(.35),0,0),'hR':dict(p=(.05,.25,1.15),hand='fist',dir=(0,0,1),z='top'),'hL':dict(p=(-.05,.25,.95),hand='fist',dir=(0,0,1),z='top')},face('ghamand',eyes='dot'),(-1.06,1.05),PI+.15);d=('dadM',{**khada(t+1),**kamar(t),'head':(-(-.35),0,0)},face('ghamand',eyes='dot'),(1.02,1.05),PI-.15)
+        k=E3((t-.05)/.3);return s.bc(t,W,H,[(0,((0,-2.45+.25*k,1.25),(0,.7,1.10),58,0))],[m,d,s.baby(t,face('thaka',eyes='half',look=(0,0)))],s.jet((1.02,1.05),PI-.15,t,False))
     def a3(s,t,T,W,H):return s.bc(t,W,H,[(0,((1.5,-2.5,1.5),(0,.55,.80),46,-.03))],[s.baby(t,face('normal',eyes='dot',blink=blink(t+2.2)))])
     def a4(s,t,T,W,H):return s.bc(t,W,H,[(0,((.95,.9,1.22),(.45,2.3,1.06),38,.05))],[],[s.cl3.at((.42,2.28,.86+.004*S_(t*60)),Rz(-.25),1.25)])
     def nq(s,t,W,H,n,x,keys,k,A=()):
@@ -63,7 +63,7 @@ class Kahani(SB):
     def c2(s,t,T,W,H):return s.hs(t,W,H,[(0,((-.25,-1.0,1.35),(0,.70,1.16),44,-.04))],[s.hb(t,face('normal',eyes='dot',mouth='o',k=.25,blink=blink(t+2.)))])
     def c3(s,t,T,W,H):u=min(max((t-.2)/.9,0),1);return s.hs(t,W,H,[(0,((.45,-1.3,1.3),(0,.70,1.14),48,.03))],[s.hb(t,face('soch',look=(.3-.6*u,-.5),mouth='side'),{'head':(-(.2-.4*u),.10,0)})])
     def c4(s,t,T,W,H):return s.hs(t,W,H,[(0,((0,-2.3,1.45),(0,.9,1.22),52,-.03))],[('mom',{**bol(t,.8),'head':(-(.55),-.02,.04*S_(t*9))},face('khush',mouth='talk' if S_(t*13)>-.2 else 'smile',k=.6),(-.85,1.35),PI+.45),('dad',{**bol(t+.5,.8),'head':(-(-.55),-.02,.04*S_(t*8))},face('khush',mouth='talk' if S_(t*11+1)>-.1 else 'smile',k=.6),(.85,1.4),PI-.45),s.hb(t,face('hairan',eyes='wide',look=(.8*S_(t*3.2),-.3),mouth='line'),{'head':(-(.35*S_(t*3.2)),.06,0)})])
-    def c5(s,t,T,W,H):m=s.m('m1');return s.hs(t,W,H,[(0,((.55,-1.35,1.35),(-.28,.95,1.20),48,.04))],[('mom',{**khada(t),'lean':.38,'head':(-(.35),-.12,.04*m),'hL':dict(p=(-.02,.42,.72),hand='open',dir=(.4,.8,.1),z='top')},face('khush',eyes='dot',look=(.4,.4),**talk(m,'smile')),(-.80,1.30),PI+.55),s.hb(t,face('khush',eyes='dot',look=(-.5,-.4),mouth='smile'),{'head':(-(-.35),.14,0)})])
+    def c5(s,t,T,W,H):m=s.m('m1');return s.hs(t,W,H,[(0,((.45,-1.45,1.35),(-.36,.95,1.20),50,.04))],[('mom',{**khada(t),'lean':.38,'head':(-(.35),-.12,.04*m),'hL':dict(p=(-.02,.42,.72),hand='open',dir=(.4,.8,.1),z='top')},face('khush',eyes='dot',look=(.4,.4),**talk(m,'smile')),(-.98,1.28),PI+.55),s.hb(t,face('khush',eyes='dot',look=(-.5,-.4),mouth='smile'),{'head':(-(-.35),.14,0)})])
     def c6(s,t,T,W,H):return s.hs(t,W,H,[(0,((.1,-.75,1.25),(0,.70,1.16),42,-.04))],[s.hb(t,face('hairan',eyes='squeeze' if t>.25 else 'dot',mouth='o',k=.5),{'head':(-(0),.10*E3(t/.3),0)})])
     def c7(s,t,T,W,H):
         w=.20;k=math.exp(-4*max(t-w,0))*(t>w);im=s.hs(t,W,H,[(0,((-.1,-1.5,1.35),(0,.9,1.18),50,.04))],[('dad',(chaunk(max(t-w,0)) if t>w else khada(t)),face('hairan',eyes='wide',mouth='o',k=.6),(.75,1.4),PI-.4),s.hb(t,face('rona',eyes='squeeze',mouth='shout',k=.9) if t>w else face('hairan',eyes='squeeze',mouth='o',k=.5),{'head':(-(0),.16,0)})],shake_=.05*k);return FX.speedlines(im,*s.px(np.array(s.HB)+[0,0,.45]),.5*k,2,40,380) if t>w else im
@@ -87,7 +87,7 @@ class Kahani(SB):
     def e3(s,t,T,W,H):
         w=wt('n9','library')-s.t0;u=E3((t-w)/.3);p=(-1.15,.45);B=own(p,PI+.2,0,.40,.86);return s.bc(t,W,H,[(0,((-.75,-1.75,1.40),(-1.15,.45,1.14),46,.04))],[('momS',dono(.84,.34,.20 if u>.5 else .12,t=t,q={**khada(t),'head':(-(0),-.18,0)}),face('ghamand',eyes='dot',look=(0,.5),mouth='smirk'),p,PI+.2)],[s.kr.at(tuple(B),Rz(-.2)@Rx(.5),.95*max(u,.05)) if u>.5 else s.kr0.at(tuple(B-[0,0,.17]),Rz(-.2),1.05)])
     def e4(s,t,T,W,H):
-        u=E3((t-.35)/.45);p=(-1.15,.45);B=own(p,PI+.2,0,.40,.84);b=B+np.array([.15,0,.10]);return s.bc(t,W,H,[(0,((-.95,-1.25,1.75),(-1.10,.30,1.06),46,-.05))],[('momS',{**dono(.82,.34,.20,t=t,q={**khada(t),'head':(-(0),-.22,0)}),'hR':dict(p=(.10,.34,.96+.34*u),hand='fist',dir=(0,.2,1),z='top')} if u>.02 else dono(.82,.34,.20,t=t,q={**khada(t),'head':(-(0),-.22,0)}),face('ghamand',eyes='dot',look=(0,.5),mouth='smirk'),p,PI+.2)],[s.kr.at(tuple(B),Rz(-.2)@Rx(.45),.95)]+([rassi(b,own(p,PI+.2,.10,.35,(.94+.34*u)*.98),.018)] if u>.02 else []),free=True)
+        u=E3((t-.35)/.45);p=(-1.15,.45);B=own(p,PI+.2,0,.40,.84);b=B+np.array([.15,0,.10]);return s.bc(t,W,H,[(0,((-.95,-1.25,1.75),(-1.10,.30,1.06),46,-.05))],[('momS',{**dono(.82,.34,.20,t=t,q={**khada(t),'head':(-(0),-.22,0)}),'hR':dict(p=(.10,.34,.96+.20*u),hand='fist',dir=(0,.2,1),z='top')} if u>.02 else dono(.82,.34,.20,t=t,q={**khada(t),'head':(-(0),-.22,0)}),face('ghamand',eyes='dot',look=(0,.5),mouth='smirk'),p,PI+.2)],[s.kr.at(tuple(B),Rz(-.2)@Rx(.45),.95)]+([rassi(b,own(p,PI+.2,.10,.35,(.94+.20*u)*.98),.018)] if u>.02 else []),free=True)
     def mbol(s,t,W,H,keys,m,f=None,q=None,bf=None,L_=()):
         return s.bc(t,W,H,keys,[('momS',{**khada(t),'lean':.30,'head':(-(.05),-.06,.05*m),**(q or {})},f or face('normal',eyes='dot',look=(.4,.3),**talk(m)),(-.74,.95),PI+.85),s.baby(t,bf or face('normal',look=(-.6,-.4)),{'head':(-(-.4),.12,0)})])
     def e5(s,t,T,W,H):m=s.m('m2');return s.mbol(t,W,H,[(0,((.60,-1.55,1.35),(-.32,.72,1.02),52,.04))],m)
@@ -107,7 +107,7 @@ class Kahani(SB):
     def f6(s,t,T,W,H):m=s.m('d2');return s.db(t,W,H,[(0,((-.5,-1.6,1.25),(.34,.7,1.02),52,.04))],{'lean':.32,'head':(-(-.05),-.06,.05*m),'hL':dict(p=(.02,.30,1.06),hand='flat',dir=(.2,.1,1),z='top')},face('normal',eyes='dot',look=(-.4,.3),**talk(m)))
     CP=(.95,-.55)
     def f7(s,t,T,W,H):
-        u=E3((t-.25)/.6);y0=.25;p=(.95,.55);R=s.ql;return s.bc(t,W,H,[(0,((-.6,-3.1,1.5),(.7,-.1,.65),54,.04))],[('dadP',{**khada(t),'lean':.55,'hip':(0,-.05,-.16),'hL':dict(p=(-.25,.50,.30),hand='flat',dir=(0,1,0),z='top'),'hR':dict(p=(.25,.50,.30),hand='flat',dir=(0,1,0),z='top')},face('ghamand',eyes='dot',mouth='smirk'),p,PI),s.baby(t,face('hairan',eyes='wide',look=(.7,-.2)),{'head':(-(.55),0,0)})],[R.at((.95,.15-.90*u,.004),np.diag([1,max(u,.06),1])),s.lp_.at((.95,.05-1.75*u,.17*(1-.65*u)),Rx(-5*u),1-.55*u)] if u<.98 else [R.at((.95,-.75,.004))])
+        u=E3((t-.25)/.6);y0=.25;p=(.95,.55);R=s.ql;return s.bc(t,W,H,[(0,((-.6,-3.1,1.5),(.7,-.1,.65),54,.04))],[('dadP',{**khada(t),'lean':.55,'hip':(0,-.05,-.16),'hL':dict(p=(-.25,.50,.30),hand='flat',dir=(0,1,0),z='top'),'hR':dict(p=(.25,.50,.30),hand='flat',dir=(0,1,0),z='top')},face('ghamand',eyes='dot',mouth='smirk'),p,PI),s.baby(t,face('hairan',eyes='wide',look=(.7,-.2)),{'head':(-(.55),0,0)})],[R.at((.95,-.12-.63*u,.004),np.diag([1,max(u,.06),1])),s.lp_.at((.95,-.22-1.48*u,.17*(1-.65*u)),Rx(-5*u),1-.55*u)] if u<.98 else [R.at((.95,-.75,.004))])
     def f8(s,t,T,W,H):
         u=float(back(min(t/.3,1)));return s.bc(t,W,H,[(0,((.45,-2.35,1.15),(.95,-.55,.45),44,-.05))],[],[s.ql.at((.95,-.75,.004)),s.pk.at((.95,-.75,.40*u),Rz(.3),1.1*max(u,.1))])
     def g1(s,t,T,W,H):
@@ -123,8 +123,7 @@ class Kahani(SB):
         A,P=s.dadi(t);x=S_(t*2.4)*.10;T_=Thing();z=.27;q=(1.42+.38,1.0,1.28);im=s.bc(t,W,H,[(0,((1.75,-.75,1.25),(1.46,1.05,1.08),40,.04))],A,P+s.makri());return im
     def makri(s):
         """a spider's web from her hair to the chair"""
-        T=Thing();a,b,c_=(1.70,1.02,1.42),(1.90,1.33,1.30),(1.66,1.28,1.05);[T.tube([p,q],.004,'#ffffff',4) for p,q in((a,b),(b,c_),(a,c_))]
-        for u in(.25,.5,.75):P=[np.array(a)*(1-u)+np.array(q)*u for q in(b,c_)];T.tube([P[0],(P[0]+P[1])/2+[0,0,.03],P[1]],.004,'#ffffff',4)
+        T=Thing();c_=np.array([1.80,1.06,1.37]);N_=9;pt=lambda i,r:c_+np.array([math.cos(2*PI*i/N_+.2)*r*1.05,.10*math.cos(2*PI*i/N_)*r,math.sin(2*PI*i/N_+.2)*r]);[T.tube([c_,pt(i,.235+.03*(i%2))],.0026,'#ffffff',4) for i in range(N_)];[T.tube([pt(i,r),pt(i+.5,r*.90),pt(i+1,r)],.0024,'#ffffff',4) for i in range(N_) for r in(.06,.11,.16,.21)]
         T.ball(1.80,1.15,1.28,.018,'#33304a',sub=2);return [roshan(T,.5).at()]
     def i1(s,t,T,W,H):return s.bc(t,W,H,[(0,((-.3,-1.25,1.05),(0,.55,.88),46,-.04))],[s.baby(t,face('gussa',eyes='dot'),{'head':(-(0),.03,0)})],L='ghar_din')
     def i2(s,t,T,W,H):
@@ -196,7 +195,7 @@ class Kahani(SB):
             T=Thing();T.box(0,0,0,.66,.42,.34,'#d9a566','wood',.012);T.box(0,-.214,.10,.66,.006,.10,'#e5383b',bevel=0);s._bd=roshan(T,.15)
         return cat_mesh([s._bd.at(p)]+[s.dk_.at((p[0]-.21+.21*i,p[1]+.08*(i%2)-.05,p[2]+.22),Rz(.5*i-.5),.75) for i in range(3)])
     def n2_(s,t,T,W,H):
-        n=int(min(40,6+t*44));return s.gl_(t,W,H,[(0,((0,-4.1,2.5),(0,-.1,.35),66,.02))],[('dad',{**bhaag(t*2.),'lean':.3},face('khush',eyes='dot',mouth='grin'),(-3.4+min(t*5.5,7.4),.98),PI*1.5)],s.btk(n),L='ghar_din')
+        n=int(min(40,6+t*44));return s.gl_(t,W,H,[(0,((0,-4.1,2.3),(0,-.1,.58),66,.02))],[('dad',{**bhaag(t*2.),'lean':.3},face('khush',eyes='dot',mouth='grin'),(-3.4+min(t*5.5,7.4),.40),PI*1.5)],s.btk(n),L='ghar_din',free=True)
     def n3_(s,t,T,W,H):return s.gl_(t,W,H,[(0,((-.9+.25*t,-2.1,.42),(.1+.2*t,-.3,.25),54,-.05))],[],s.btk(40),L='ghar_din')
     def sam(s,t,W,H,keys,m,dq=None,df=None,bf=None,bq=None):return s.gl_(t,W,H,keys,[('dad',{**khada(t),'hip':(0,-.05,-.28),'lean':.28,'fL':dict(p=(-.16,.16,0)),'fR':dict(p=(.16,-.06,0)),'head':(-(.45),-.05,.05*m),'hL':dict(p=(-.24,.30,-.30),**{'from':'chest'},hand='flat',dir=(.2,1,0),z='top'),'hR':dict(p=(.30,.36,-.02),**{'from':'chest'},hand='point',dir=(.1,1,-.1),z='top'),**(dq or {})},df or face('normal',eyes='dot',look=(.5,.2),**talk(m)),(-4.30,-.55),PI+.55),s.baby(t,bf or face('normal',look=(-.6,-.4)),bq or {'head':(-(-.5),.14,0)},(-3.45,-.80,0),PI-.1,'b9')],s.btk(40,lambda x,y:x<-2.95),L='ghar_din',free=True)
     def n4_(s,t,T,W,H):m=s.m('d5');return s.sam(t,W,H,[(0,((-3.1,-3.8,1.15),(-3.80,-.6,.84),50,.03))],m)
