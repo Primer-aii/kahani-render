@@ -48,7 +48,7 @@ class Kahani(TB):
     def b3(s,t,T,W,H):
         im=s.naak_lal(s.sq(t,W,H,[(0,((-.45,-2.75,1.0),(.02,-1.2,.95),38,.05))],[('k5',{**khada(t),'hip':(.008*S_(t*40),0,0),'head':(0,-.03,.03*S_(t*20)),'hR':ICE},face('thaka',mouth='wavy'),(0,-1.3),PI)],tw='up'),'k5',1.15);return im
     def b4(s,t,T,W,H):
-        w=at('k1')+.38-s.t0;return s.naak_lal(s.sq(t,W,H,[(0,((.2,-3.5,.95),(0,-1.2,.92),44,-.04))],[('k5',{**ck(t,w,1.,.9),'hR':{**ICE,'p':(.26,.26,.86)}},cf(t,w),(0,-1.3),PI)],tw='up'),'k5')
+        w=at('k1')+.56-s.t0;return s.naak_lal(s.sq(t,W,H,[(0,((.2,-3.5,.95),(0,-1.2,.92),44,-.04))],[('k5',{**ck(t,w,1.,.9),'hR':{**ICE,'p':(.26,.26,.86)}},cf(t,w),(0,-1.3),PI)],tw='up'),'k5')
     def c1(s,t,T,W,H):
         w=wt('n3','falls')-s.t0;a=1.42*inn((t-w+.45)/.95,2.3);im=s.sq(t,W,H,[(0,((1.5,-5.6,.55),(.1,5,3.5),70,.05))],[('k5',{**khada(t),'hR':ICE},face('normal',eyes='dot',look=(.1,0),mouth='o',k=.3),(.55,-1.2),PI)],[s.gard((0,14,0),t-w-.5,20,5.,1.8)],tw=('fall',a) if a<1.4 else 'malba',shake_=.10 if t>w+.45 else 0.);return s.naak_lal(im,'k5')
     def c2(s,t,T,W,H):
@@ -73,9 +73,9 @@ class Kahani(TB):
     def e2(s,t,T,W,H):return s.sb(t,W,H,[(0,((-.6,-3.5,2.3),(.1,2.4,1.25),64,.04))],[('mayor',{**khada(t),'head':(.2*S_(t*3),0,0)},face('dara'),(1.55,2.35,.22),PI)])
     def e3(s,t,T,W,H):w=wt('n5','three')-s.t0;return s.sb(t,W,H,[(0,((-.9,-.9,1.5),(1.0,2.4,1.45),52,-.05))],[('mayor',{**khada(t),'hL':dict(p=(-.24,.26,1.24),hand='peace' if t<w else 'open',dir=(0,.2,1),z='top'),'hR':dict(p=(.16,.24,.84),hand='fist',dir=(-1,.3,0),z='top')},face('dara',mouth='flat'),(1.35,2.3,.22),PI)],rows=False)
     def f1(s,t,T,W,H):
-        m=s.m('y2');w=wt('y2','nobody')-s.t0;return s.sb(t,W,H,[(0,((-.2,-1.9,1.7),(.10,2.9,1.62),58,.03))],[('mayor',{**khada(t),'hR':dict(world=(1.05,3.0,2.25),hand='point',dir=(-1,.3,.2)),'head':(-.2,.02,.05*m)},face('gussa',eyes='dot',sweat=1,**talk(m)),(1.75,2.5,.22),PI+.25)],((t-w)/1.0,0,0),rows=False)
+        m=s.m('y2');w=wt('y2','nobody')-s.t0;return s.sb(t,W,H,[(0,((-.2,-1.9,1.7),(.10,2.9,1.62),58,.03))],[('mayor',{**khada(t),'hR':dict(world=(1.05,3.0,2.25),hand='point',dir=(-1,.3,.2)),'head':(-.2,.02,.05*m)},face('gussa',eyes='dot',sweat=1,**talk(m)),(1.75,2.5,.22),PI+.25)],((t-w)/.55,0,0),rows=False)
     def f2(s,t,T,W,H):
-        m=s.m('y2');w=wt('y2','nobody',2)-s.t0;return s.sb(t,W,H,[(0,((0,-3.3,2.1),(.1,2.8,1.45),60,-.03))],[('mayor',{**bol(t,.7),'head':(0,.02,.05*m)},face('dara',**talk(m)),(1.75,2.4,.22),PI)],(1,(t-w)/.8,0),q=lambda i:{**baitha(t+i,.45),'head':(0,-.12+.12*S_(t*9+i),0)})
+        m=s.m('y2');w=wt('y2','nobody',2)-s.t0;return s.sb(t,W,H,[(0,((0,-3.3,2.1),(.1,2.8,1.45),60,-.03))],[('mayor',{**bol(t,.7),'head':(0,.02,.05*m)},face('dara',**talk(m)),(1.75,2.4,.22),PI)],(1,(t-w+.1)/.45,0),q=lambda i:{**baitha(t+i,.45),'head':(0,-.12+.12*S_(t*9+i),0)})
     def f3(s,t,T,W,H):m=s.m('y2');u=E3(t/.8);return s.sb(t,W,H,[(0,((2.3,-.55,1.55),(1.95,2.2,1.38),40,.05))],[('mayor',{**khada(t),'lean':.22*u,'head':(0,.05,.03*m),'hR':dict(p=(.15,.30,1.16),hand='point',dir=(-.1,.2,1),z='top')},face('dara',**talk(m,'line')),(1.9,2.2,.22),PI)],(1,1,0),rows=False)
     def f4(s,t,T,W,H):w=wt('y2','sneeze')-s.t0;return s.sb(t,W,H,[(0,((-.4,3.2,2.5),(.05,-.2,.75),76,-.04))],[],(1,1,1),f=face('dara'),q=lambda i:{**baitha(t+i,.45),'lean':.45*E3((t-w+.15-.03*i)/.18),'hL':dict(p=(-.20,.05,.30),**{'from':'head'},hand='flat',dir=(.8,.2,.3),z='top') if t>w-.05 else dict(p=(-.15,.25,.65)),'hR':dict(p=(.20,.05,.30),**{'from':'head'},hand='flat',dir=(-.8,.2,.3),z='top') if t>w-.05 else dict(p=(.15,.25,.65))},hide=None)
     # ------------------------------------------------------------- the next morning
@@ -238,7 +238,7 @@ def music(M):
 def sound(A_):
     a=at;w=wt;e=lambda k:_L[k][1];steps=lambda t0,n,d,g=.24,s='concrete':[A_(f'footstep_{s}_00{i%3}',t0+d*i,g) for i in range(n)]
     steps(.1,5,.36);A_('gasp-1',w('n1','terrified')-.08,.36);[A_('impactSoft_medium_00%d'%(i%2),w('n1','terrified')+.10*i,.26,(i%3-1)*.5) for i in range(4)];A_('sting-playful-short',w('n1','told')-.05,.24)
-    A_.amb('bird-1',a('n2'),a('k1'),.06);A_('squish-1',w('n2','ice')-.05,.26);A_('drip-1',w('n2','cold')-.05,.34);A_('breath-1',w('n2','sneeze')-.1,.50);A_('impact-light-soft',a('k1')+.30,.34)
+    A_.amb('bird-1',a('n2'),a('k1'),.06);A_('squish-1',w('n2','ice')-.05,.26);A_('drip-1',w('n2','cold')-.05,.34);A_('breath-1',w('n2','sneeze')-.1,.50);A_('impact-light-soft',a('k1')+.54,.34)
     f=w('n3','falls');A_('creak3',f-.45,.60);A_('cinematic-slam-massive',f+.46,.62);A_('explosionCrunch_000',f+.48,.55);A_('ground_slam-1',w('n3','a')+.3,.50);A_('lowFrequency_explosion_000',w('n3','three')-.05,.55);[A_('impactMining_00%d'%(i%2),w('n3','three')+.22*i,.30,(i%3-1)*.5) for i in range(6)];A_.amb('wind-1',w('n3','three'),a('n4')+.3,.14);A_('impactBell_heavy_000',w('n3','in')-.1,.36)
     A_('sting-minimal-short',a('k2')-.1,.20);A_('crow-1',a('n4')+.3,.26);A_('whoosh-fast-soft',w('n4','look')+.12,.34);A_('whoosh-fast-medium',w('n4','you')-.45,.38);A_('gasp-2',a('y1')-.2,.28);A_('pop-1',w('y1','another')+.2,.32);A_('shimmer-short-sparkle',w('y1','ice'),.32)
     A_.amb('crickets-1',a('n5')-.1,w('n5','the'),.14);A_('snore-1',a('n5')+.2,.30);A_('doorClose_000',w('n5','the')-.05,.36);A_('gavel-1',w('n5','mayor')-.05,.46)

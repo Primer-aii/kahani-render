@@ -214,12 +214,12 @@ def pate(z=.62):
 def tali(t,s=0.):return taali(t+s*.37)
 JM=dict(p=(.16,.40,1.10))
 KHUTE=lambda c_,col:(c_[:,1]<-6.15)&(c_[:,1]>-6.65)&(c_[:,2]>.02)&(c_[:,2]<1.5)&(np.abs(c_[:,0])<14)          # posts at the edge of the square, when the camera stands between them
-def todo(SH,END,L,mx=3.9):
+def todo(SH,END,L,mx=3.9,skip=()):
     """a scene longer than mx gets a second, closer camera at a word near its middle"""
     W=[w[2] for w in _json_words(L)];o=[]
     for i,(n,a) in enumerate(SH):
         b=SH[i+1][1] if i+1<len(SH) else END;o.append((n,a))
-        if b-a>mx:
+        if b-a>mx and n not in skip:
             m=min([w-.10 for w in W if a+1.5<w-.10<b-1.3] or [(a+b)/2],key=lambda q:abs(q-(a+b)/2));o.append((n+'__b',round(m,3)));TB.ADHA[n+'__b']=(n,a)
     return o
 def _json_words(D):

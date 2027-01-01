@@ -17,7 +17,7 @@ SH=[('a1',0.),('a2',W_('n1','the')),('a3',W_('n1',"you've")),('a4',W_('n1','ever
  ('v1',at('g2',-.12)),('v2',W_('g2','i',2)),('v3',W_('g2','and',1)),('v4',W_('g2','so')),('w1',at('k8',-.12)),('w2',at('g3',-.12)),('w3',at('k9',-.12)),('x1',at('g4',-.12)),('x2',W_('g4','but')),('x3',W_('g4','and',2)),('x4',W_('g4','so',2)),
  ('y1',at('n21',-.12)),('y2',at('n22',-.12)),('y3',W_('n22','or')),('y4',W_('n22','and')),('y5',at('k10',-.12)),('y6',at('g5',-.12))]
 END_=round(_L['g5'][1]+.45,2)
-SH=todo(SH,END_,_D)
+SH=todo(SH,END_,_D,skip=('p3',))
 GRI=lambda **k:face('khush',eyes='wide',mouth='grin',sweat=1,**k)
 def cup3():
     T=Thing();T.cyl(0,0,0,.11,.05,'#8a5a3c',n=20,bevel=.01);T.cyl(0,0,.05,.025,.09,BR,n=12);T.lathe(0,0,.13,[(.03,0),(.11,.06),(.13,.20),(.115,.20),(.09,.06)],'#ffcf3a',n=24);[T.tube([(q*.12,0,.31),(q*.19,0,.29),(q*.18,0,.20),(q*.10,0,.18)],.014,'#ffcf3a',7) for q in(-1,1)];return roshan(T,.3)
@@ -136,7 +136,7 @@ class Kahani(TB):
     def p1(s,t,T,W,H):
         tx=s.foto();return s.pg(t,W,H,tx,.03)
     def p2(s,t,T,W,H):tx=s.foto();x,y=s.BX;w=wt('n14','a',2)-s.t0;return s.pg(t,W,H,tx,0,cam=[(0,((x+.26,y-.20,1.28),(x+.2585,y+.055,.665),42,.04)),(w-.1,((x+.25,y-.15,1.10),(x+.2585,y+.035,.665),36,-.03))])
-    def p3(s,t,T,W,H):tx=s.foto();x,y=s.BX;return s.pg(t,W,H,tx,0,cam=[(0,((x+.26,y-.62,1.12),(x+.2585,y-.17,.665),34,.02))])
+    def p3(s,t,T,W,H):tx=s.foto();x,y=s.BX;return s.pg(t,W,H,tx,0,cam=[(0,((x+.26,y-.62,1.12),(x+.2585,y-.15,.665),45,.02))])
     def p4(s,t,T,W,H):m=s.m('k5');return s.bk_(t,W,H,[(0,((-.45,-.3,1.12),(-.42,1.5,1.08),34,.0))],{'head':(0,-.06,.05*m)},face('dukhi',eyes='cry' if t>.4 else 'dot',look=(0,.2),**talk(m,'wavy')),{},face('dukhi'),op=True)
     # ------------------------------------------------------------- everything looks different
     ML=dict(mul=(.86,.86,1.0))
