@@ -212,7 +212,7 @@ def chup(t,side='R'):
     sg=1 if side=='R' else -1;return {**khada(t),'h'+side:dict(p=(.04*sg,.30,1.10),hand='point',dir=(-.12*sg,.05,1),z='top')}
 def kaan(t):
     """fingers in the ears"""
-    return {**khada(t),'hL':dict(p=(-.335,.02,.0),**{'from':'head'},hand='point',dir=(1,0,.05),z='top',pole=(-1,.1,-.3)),'hR':dict(p=(.335,.02,.0),**{'from':'head'},hand='point',dir=(-1,0,.05),z='top',pole=(1,.1,-.3))}
+    return {**khada(t),'hL':dict(p=(-.455,.0,-.05),**{'from':'head'},hand='point',dir=(1,0,.12),z='top',pole=(-1,.1,-.3)),'hR':dict(p=(.455,.0,-.05),**{'from':'head'},hand='point',dir=(-1,0,.12),z='top',pole=(1,.1,-.3))}
 # ------------------------------------------------------------------ base
 class SB(TB):
     CR=(0.,.55);KU=(1.45,1.15)
