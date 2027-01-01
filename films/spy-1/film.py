@@ -138,7 +138,7 @@ class Kahani(SB):
     def j4(s,t,T,W,H):
         u=t/T;return s.gl_(t,W,H,[(0,((0,-4.0,1.5),(0,.2,1.05),72,.02))],[('momM',{**chal(t*1.5),'lean':.2},face('ghamand',eyes='dot'),(-3.5+1.3*u,.15+1.2*(1-min(u*2.2,1))),PI+1.25),('dadM',{**chal(t*1.5),'lean':.2},face('ghamand',eyes='dot'),(3.5-1.3*u,.15+1.2*(1-min(u*2.2,1))),PI-1.25)])
     def j5(s,t,T,W,H):
-        w=wt('n14','spit')-s.t0;u=min(max((t-w)/.5,0),1);p=np.array([.0,.04,.86])+u*np.array([.46,-.20,.02])+[0,0,.16*S_(PI*u)];on=t<w;return s.bc(t,W,H,[(0,((.25,-1.35,1.1),(0,.55,.90),46,.05))],[s.baby(t,face('gussa',eyes='dot') if on else face('hairan',eyes='half',mouth='o',k=.6),{'head':(-(0),-.05 if on and t>w-.3 else .05,0)},pac=on)],[] if on or u>=1 else [s.ch3.at(tuple(p),Rx(7*u)@Rz(4*u),.95)])
+        w=wt('n14','spit')-s.t0;u=min(max((t-w)/.5,0),1);p=np.array([.0,.04,.86])+u*np.array([.52,-.20,-.10])+[0,0,.03*S_(PI*u)];on=t<w;return s.bc(t,W,H,[(0,((.25,-1.35,1.1),(0,.55,.90),46,.05))],[s.baby(t,face('gussa',eyes='dot') if on else face('hairan',eyes='half',mouth='o',k=.6),{'head':(-(0),-.05 if on and t>w-.3 else .05,0)},pac=on)],[] if on or u>=1 else [s.ch3.at(tuple(p),Ry(9*u),.85)])
     def j6(s,t,T,W,H):
         w=at('w2')-s.t0;k=(t>w)*max(.25,math.exp(-1.2*max(t-w,0)));im=s.bc(t,W,H,[(0,((-.05,-.9,.98),(0,.55,.90),44,-.05))],[s.baby(t,face('rona',eyes='squeeze',mouth='shout',k=.9+.1*S_(t*30)) if t>w else face('hairan',eyes='squeeze',mouth='o',k=.6),{'head':(-(0),.14,.03*S_(t*26))},pac=False)],shake_=.03*(t>w));return FX.speedlines(im,960,500,.55*k,1+int(t*14),46,470) if t>w else im
     def k1_(s,t,T,W,H):
@@ -216,7 +216,7 @@ class Kahani(SB):
     def o2(s,t,T,W,H):
         w=wt('n20','duck')-s.t0;u=E3((t-w+.35)/.25);p=(-.6,.35);return s.gl_(t,W,H,[(0,((.4,-3.2,1.35),(0,.0,.72),54,.03))],[('dad',{**khada(t),'lean':.45*u,'hip':(0,0,-.16*u),'head':(-(.1),-.1,0),'hR':dict(p=(.18,.40,.80-.58*u),hand='hold',dir=(0,1,-.2),z='top'),'hL':dict(p=(-.25,.1,.72),hand='fist')},face('khush',eyes='dot',look=(.2,.6),mouth='grin'),p,PI+.15)],s.btk(40)+[s.dk_.at(tuple(own(p,PI+.15,.18,.46,(.72-.60*u))) if t<w+.05 else tuple(own(p,PI+.15,.18,.46,.12)-np.array([0,0,.12*min((t-w)*8,1)])),Rz(.3),.85)],L='ghar_din')
     def o3(s,t,T,W,H):
-        w=[wt('n20','forty-one')-s.t0,wt('n20','forty-two')-s.t0,wt('n20','fifty')-s.t0];Q=[(-.9,-1.28),(.9,-1.22)]+[(-1.7+.48*i,-1.55-.14*(i%2)) for i in range(8)];ex=[]
+        w=[wt('n20','forty-one')-s.t0,wt('n20','forty-two')-s.t0,wt('n20','fifty')-s.t0];Q=[(-.9,-1.28),(.9,-1.22)]+[((-1.95,-1.55,-1.15,-.74,.74,1.15,1.55,1.95)[i],-1.55-.14*(i%2)) for i in range(8)];ex=[]
         for i,(x,y) in enumerate(Q):
             a=w[min(i,2)]+(.05*(i-2) if i>2 else 0);u=(t-a+.22)/.22
             if u>0:u=min(u,1);ex.append(s.dk_.at((x,y,1.5*(1-u*u)),Rz(i*1.3+2*(1-u)),.85*(1+.12*math.exp(-8*max(t-a,0))*S_((t-a)*30)*(u>=1))))
