@@ -20,6 +20,7 @@ SH=[('a1',0.),('a2',W_('n1','he',2)),('a3',W_('n1','and')),('a4',W_('n1','it',1)
  ('F1',at('n28',-.12)),('F2',W_('n28','and',1)),('F3',W_('n28','and',2)),('F4',W_('n28','the',3)),('F5',W_('n28','and',3)),('G1',at('k11',-.45)),('G2',at('n29',-.12)),('G3',W_('n29','and')),
  ('E1',at('n30',-.12)),('E2',W_('n30','but')),('E3',W_('n30','slowly')),('E4',W_('n30','and',2)),('E5',at('g4',-.12))]
 END_=round(_L['g4'][1]+2.1,2)
+SH=todo(SH,END_,_D)
 ALLP=('mayorP','barberP','goalP','dentP','c0P','c1P','c2P','c5P','c4P','c8P','c6P','bakerP')
 TIP0=(1.5,-.2,1.5)
 class Kahani(TB):

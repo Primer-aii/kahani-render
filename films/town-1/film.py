@@ -18,6 +18,7 @@ SH=[('a1',0.),('a2',W_('n1','terrified')),('a3',W_('n1','and')),('b1',at('n2',-.
  ('w1',at('n18',-.15)),('w2',W_('n18','and')),('w3',W_('n18','in')),('w4',W_('n18',"they've")),('x1',at('n19',-.15)),('x2',W_('n19','they',2)),('x3',W_('n19','and')),('x4',W_('n19','nobody')),('x5',W_('n19','nobody',2)),
  ('y1',at('k6',-.15)),('z1',at('n20',-.15)),('z2',W_('n20','she',1)),('z3',W_('n20','and')),('z4',W_('n20','she',3))]
 END_=round(_L['n20'][1]+.45,2)
+SH=todo(SH,END_,_D)
 ALL=B10+('mayor','barber','goal','dent','baker')
 ICE=dict(p=(.17,.34,.98),hand='hold',dir=(-.05,.25,1),z='top',over=aiskareem())
 ICE2=dict(p=(-.17,.34,.98),hand='hold',dir=(.05,.25,1),z='top',over=aiskareem((.60,.86,1.)))

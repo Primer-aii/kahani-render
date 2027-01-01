@@ -214,7 +214,31 @@ def pate(z=.62):
 def tali(t,s=0.):return taali(t+s*.37)
 JM=dict(p=(.16,.40,1.10))
 KHUTE=lambda c_,col:(c_[:,1]<-6.15)&(c_[:,1]>-6.65)&(c_[:,2]>.02)&(c_[:,2]<1.5)&(np.abs(c_[:,0])<14)          # posts at the edge of the square, when the camera stands between them
+def todo(SH,END,L,mx=3.9):
+    """a scene longer than mx gets a second, closer camera at a word near its middle"""
+    W=[w[2] for w in _json_words(L)];o=[]
+    for i,(n,a) in enumerate(SH):
+        b=SH[i+1][1] if i+1<len(SH) else END;o.append((n,a))
+        if b-a>mx:
+            m=min([w-.10 for w in W if a+1.5<w-.10<b-1.3] or [(a+b)/2],key=lambda q:abs(q-(a+b)/2));o.append((n+'__b',round(m,3)));TB.ADHA[n+'__b']=(n,a)
+    return o
+def _json_words(D):
+    import json;return json.load(open(D+'/awaaz.json'))['words']
 class TB(PB):
+    ADHA={};_hf=False
+    def __getattr__(s,n):
+        if n.endswith('__b') and n in TB.ADHA:
+            base,a=TB.ADHA[n]
+            def f(t,T,W,H):
+                k=s.t0;s.t0=a;s._hf=True
+                try:return getattr(s,base)(t+k-a,T,W,H)
+                finally:s.t0=k;s._hf=False
+            return f
+        raise AttributeError(n)
+    def go(s,t,W,H,place,L,keys,*a,**k):
+        if s._hf:
+            (e,l,f,r)=keys[-1][1];e,l=np.asarray(e,float),np.asarray(l,float);keys=[(0,(tuple(e+(l-e)*.16+np.array([.35,0,.05])*np.linalg.norm(l-e)*.12),tuple(l),f*.84,-r))]
+        return super().go(t,W,H,place,L,keys,*a,**k)
     FN=(-3.6,3.2,0);BN=(3.6,3.7,0);TWP=(0,13.5,0);BK=(-9.2,7.0,0);SG=(8.6,7.02,3.02)
     def people(s):
         super().people();s.minar=minar();s.taal=suiyan(9,20);s.bp=bada_paich();s.bpn=bada_paich(naya=True);s.al=almari();s.pl=palla(-1);s.pr=palla(1);s.fw=fawara();s.bn=Thing();PT.bench(s.bn,0,0,0.);s.bk=bakery3();s.mb,s.mf=malba();s.mz2=lambi_mez();s.kk=kek();s.kb_=kitaab();s.ko=kitaab_khuli();s.sp=katora_soup();s.dbb=dibba();s.mr=mirch();s.gl=guldasta();s.br=bori();s.bal=baulti();s.kn=kursi_nai();s.tl_=telescope();s.gd2=gaind();s.trk=truck();s.pkh=pankh();s.gb=gobbler();s.ck_=chakka();s.dh=dher();s.nbd=Thing();s.nbd.box(0,.04,0,3.5,.10,1.16,'#33226a',bevel=.03)
