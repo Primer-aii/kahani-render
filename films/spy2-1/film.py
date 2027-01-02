@@ -30,16 +30,24 @@ def daraar_b(p,T):
             c.stroke()
             for q in(.10,.17):c.move_to(x+math.cos(.35)*q*R,y+math.sin(.35)*q*R);[c.line_to(x+math.cos(a)*q*R,y+math.sin(a)*q*R) for a in(1.25,2.3,3.3,4.2)];c.stroke()
     c.restore()
-def aks(p,T,x,y):
-    """a masked visitor passes by, small, in both pupils"""
-    c=p.c;R=T['HR']
+_AK={}
+def _mahman(T):
+    """mom with her mask on the rope, drawn small once: the picture in the baby's eyes"""
+    if 'm' not in _AK:
+        import cairo;from engine.toon import Pen;from engine.render import cam as _cam
+        C=_cam((0,-4.6,1.0),(0,0,1.0),31,360,528);q={**khada(.2),'air':1,'head':(0,0,0),'hL':dict(p=(-.16,.10,1.78),hand='fist',dir=(0,0,1),z='top'),'hR':dict(p=(.16,.10,1.78),hand='fist',dir=(0,0,1),z='top'),'fL':dict(p=(-.10,.12,.20)),'fR':dict(p=(.12,-.10,.10))};p=Pen(360,528,3);T['momM'].draw(p,C,q,face('ghamand',eyes='dot',mouth='smirk'),(0,0,0),PI);a=p.array().copy();_AK['m']=(cairo.ImageSurface.create_for_data(a,cairo.FORMAT_ARGB32,a.shape[1],a.shape[0]),a)
+    return _AK['m'][0]
+def aks(p,T,x,y,cast=None):
+    """the window and the masked visitor in it, small, in both pupils"""
+    c=p.c;R=T['HR'];S=_mahman(cast);w,h=S.get_width(),S.get_height()
     for sg in(-1,1):
-        ex,ey,d=s_on(T,sg*.36,-.02)
+        ex,ey,d=s_on(T,sg*.392,-.02)
         if d<.1:continue
-        c.save();c.translate(ex,ey);c.save();c.scale(.125*R,.225*R);c.arc(0,0,1,0,7);c.restore();c.clip();k=.115*R;c.translate(x*.17*R,-.015*R+y*.10*R);c.set_line_width(.012*R);c.set_source_rgba(.95,.80,.55,.9);c.move_to(0,-.4*R);c.line_to(0,0);c.stroke()
-        c.set_source_rgb(.24,.26,.52);c.move_to(-.30*k,.45*k);c.line_to(.30*k,.45*k);c.line_to(.62*k,1.9*k);c.line_to(-.62*k,1.9*k);c.close_path();c.fill();c.set_source_rgb(.72,.22,.33);c.arc(0,0,.62*k,0,7);c.fill();c.set_source_rgb(.96,.90,1.);c.arc(0,.10*k,.47*k,0,7);c.fill();c.set_source_rgb(.06,.04,.16);c.rectangle(-.56*k,-.08*k,1.12*k,.30*k);c.fill();c.set_source_rgb(1,1,1)
-        for q in(-.2,.2):c.arc(q*k,.07*k,.085*k,0,7);c.fill()
-        c.restore()
+        c.save();c.translate(ex,ey);c.save();c.scale(.117*R,.208*R);c.arc(0,0,1,0,7);c.restore();c.clip();W_2,H_2=.098*R,.178*R
+        g=__import__('cairo').LinearGradient(0,-H_2,0,H_2);g.add_color_stop_rgba(0,.46,.60,1.,1);g.add_color_stop_rgba(1,.24,.26,.70,1);c.set_source(g);c.move_to(-W_2,-H_2);c.curve_to(-W_2*.4,-H_2*1.10,W_2*.4,-H_2*1.10,W_2,-H_2);c.line_to(W_2*.94,H_2);c.curve_to(W_2*.4,H_2*1.08,-W_2*.4,H_2*1.08,-W_2*.94,H_2);c.close_path();c.fill()
+        c.save();c.rectangle(-W_2,-H_2*1.06,2*W_2,2.10*H_2);c.clip();X=x*.085*R;c.translate(X,y*R);c.set_source_rgb(.86,.66,.38);c.set_line_width(.010*R);c.move_to(0,-.5*R);c.line_to(0,0);c.stroke();k=.54*R/h;c.scale(k,k);c.set_source_surface(S,-w/2,-h/2);c.paint();c.restore()
+        c.set_source_rgb(.10,.02,.36);c.set_line_width(.011*R);c.move_to(-W_2,-.045*R);c.line_to(W_2,-.045*R);c.stroke() if 0 else c.new_path();c.restore()
+        c.set_source_rgb(1,1,1);c.arc(ex-.042*R,ey-.078*R,.038*R,0,7);c.fill()
 def nikal(a,e):
     """behind the wall he goes on along the line of sight, so that the window shows him"""
     x,y,z=a[3];k=max(y-2.15,0);d=(x-e[0])/(2.62-e[1]);return (*a[:3],(x+d*k,y,z),*a[4:])
@@ -59,7 +67,7 @@ class Kahani(SB):
         return (who,{**q,'air':1},face('gussa',eyes='dot',mouth='line'),p,h)
     # ------------------------------------------------------------- three in the morning
     def a1(s,t,T,W,H):
-        u=min(t/T,1);s._ak=(-.62+1.35*u,-.25+.10*math.sin(u*9));return s.bc(t,W,H,[(0,((.01,-.62,.99),(0,.55,1.03),21,.03))],[s.baby(t,face('hairan',eyes='dot',look=(-.55+1.1*E3(u),-.1),brow=(-.05,0)),{'head':(.10-.20*E3(u),0,0)},ex=lambda p,T_:aks(p,T_,*s._ak))],free=True,nz=dict(blur=1.2))
+        u=min(t/T,1);s._ak=(.20+.26*u,-.045+.080*u+.006*math.sin(u*14));return s.bc(t,W,H,[(0,((.01,-.62,.99),(0,.55,1.03),21,.03))],[s.baby(t,face('hairan',eyes='dot',look=(0,0),brow=(-.05,0)),{'head':(.05-.10*E3(u),0,0)},ex=lambda p,T_:aks(p,T_,*s._ak,s.T))],free=True,nz=dict(blur=1.2))
     def a2(s,t,T,W,H):
         """they smile at each other and hide the masks behind their backs; only the baby sees"""
         k=E3((t-.55)/.35);mp,dp=(-.80,1.30),(.82,1.34);mh,dh=-PI/2+.10,PI/2-.10;q=dict(hL=dict(p=(-.06,-.40,.92),hand='hold',dir=(.2,-.5,.6)),hR=dict(p=(.20,-.36,.92),hand='hold',dir=(-.2,-.5,.6),z='top'));q2=dict(hR=dict(p=(.06,-.40,.92),hand='hold',dir=(-.2,-.5,.6)),hL=dict(p=(-.20,-.36,.92),hand='hold',dir=(.2,-.5,.6),z='top'));z1,z2=s.T['momM'].size,s.T['dadM'].size
